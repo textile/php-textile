@@ -28,7 +28,7 @@ ifeq (,$(wildcard build/php-textile))
 	cd build && git clone "$(PROJECT_REPOSITORY)" php-textile
 endif
 
-	cd build/php-textile && git checkout "$(PROJECT_TAG)"
+	cd build/php-textile && git checkout "$(PROJECT_TAG)" > /dev/null
 
 build-api-docs: vendor build-phpdoc
 	$(PHP) php scripts/generate-docs.php
