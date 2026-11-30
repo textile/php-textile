@@ -1,7 +1,6 @@
 .*
 !.editorconfig
 !.gitignore
-!.travis.yml
 /build/
 /vendor/
 /output_*/

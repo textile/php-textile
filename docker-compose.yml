@@ -1,0 +1,26 @@
+services:
+  php:
+    build: ./docker/image/php
+    volumes:
+      - .:/app
+      - ${COMPOSER_HOME:-$HOME/.composer}:/composer
+    networks:
+      - app
+    environment:
+      - XDEBUG_CONFIG
+      - XDEBUG_MODE
+      - XDEBUG_TRIGGER
+      - PHP_IDE_CONFIG
+      - COMPOSER_ROOT_VERSION=dev-master
+      - COMPOSER_HOME=/composer
+
+  phpdoc:
+    image: phpdoc/phpdoc
+    volumes:
+      - .:/data
+    networks:
+      - app
+
+networks:
+  app:
+    driver: bridge

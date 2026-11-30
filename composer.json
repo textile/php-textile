@@ -15,23 +15,9 @@
         }
     },
     "require": {
-        "sculpin/sculpin": "2.1.*@dev",
-        "dflydev/embedded-composer": "@dev",
-        "composer/composer": "@dev",
-        "phpdocumentor/phpdocumentor": "2.9.*",
-        "jms/serializer": ">=0.12 < 1.8.0"
+        "sculpin/sculpin": "3.3.2"
     },
     "scripts": {
-        "post-install-cmd": [
-            "npm install",
-            "@docs-download",
-            "@build"
-        ],
-        "post-update-cmd": [
-            "npm update",
-            "@docs-download",
-            "@build"
-        ],
         "docs-download": [
             "rm -rf .php-textile && git clone https://github.com/textile/php-textile.git .php-textile"
         ],
@@ -39,13 +25,17 @@
             "./vendor/bin/phpdoc",
             "@php scripts/generate-docs.php"
         ],
-        "sculpin-generate": [
-            "./vendor/bin/sculpin generate"
-        ],
+        "sculpin-generate": "sculpin generate",
+        "sculpin-serve": "sculpin serve",
         "build": [
             "@docs-generate",
             "@sculpin-generate",
             "npm run-script build"
         ]
+    },
+    "config": {
+        "allow-plugins": {
+            "sculpin/sculpin-theme-composer-plugin": true
+        }
     }
 }
