@@ -7,12 +7,11 @@ services:
     networks:
       - app
     environment:
-      - XDEBUG_CONFIG
-      - XDEBUG_MODE
-      - XDEBUG_TRIGGER
-      - PHP_IDE_CONFIG
       - COMPOSER_ROOT_VERSION=dev-master
       - COMPOSER_HOME=/composer
+    command: vendor/bin/sculpin serve --port=8000
+    ports:
+      - "127.0.0.1:8000:8000"
 
   phpdoc:
     image: phpdoc/phpdoc

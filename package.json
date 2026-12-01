@@ -22,7 +22,8 @@
         "requirejs": "2.3.*"
     },
     "scripts": {
-        "build": "grunt build"
+        "build": "grunt build",
+        "watch": "grunt watch"
     },
     "private": true
 }

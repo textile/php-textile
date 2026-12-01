@@ -18,6 +18,6 @@ bc. $ make build
 
 h2. Development
 
-For all available command, see:
+For list of all available commands, run:
 
 bc. $ make help

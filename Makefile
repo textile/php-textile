@@ -1,4 +1,4 @@
-.PHONY: all build build-api-docs build-phpdoc build-frontend build-sculpin clean docker-build help shell
+.PHONY: all build build-once build-api-docs build-phpdoc build-frontend build-sculpin clean docker-build help shell start stop
 
 ENVIRONMENT ?= dev
 PROJECT_REPOSITORY ?= https://github.com/textile/php-textile.git
@@ -12,6 +12,11 @@ PHPDOC = docker compose run --rm -u $(HOST_UID):$(HOST_GID) phpdoc
 all: help
 
 build: build-api-docs build-sculpin build-frontend
+
+build-once:
+ifeq (,$(wildcard output_dev))
+	@$(MAKE) build
+endif
 
 node_modules:
 	npm install
@@ -46,8 +51,18 @@ build-sculpin:
 shell:
 	$(PHP) bash
 
+start: node_modules vendor build-once
+	docker compose up -d php
+	@$(MAKE) watch
+
+stop:
+	docker compose stop
+
 docker-build:
 	docker compose build php
+
+watch:
+	npm run watch
 
 help:
 	@echo "Manage project"
@@ -64,20 +79,23 @@ help:
 	@echo "  $$ make build"
 	@echo "  Build documentation"
 	@echo ""
-	@echo "  $$ make shell"
-	@echo "  Login into the container"
-	@echo ""
 	@echo "  $$ make clean"
 	@echo "  Delete installed dependencies"
 	@echo ""
-	@echo "  $$ make vendor"
-	@echo "  Install dependencies"
-	@echo ""
-	@echo "  $$ make docker-images"
-	@echo "  Lists available Docker images"
-	@echo ""
 	@echo "  $$ make docker-build"
 	@echo "  Re-builds the Docker image"
+	@echo ""
+	@echo "  $$ make shell"
+	@echo "  Login into the container"
+	@echo ""
+	@echo "  $$ make start"
+	@echo "  Start development server"
+	@echo ""
+	@echo "  $$ make stop"
+	@echo "  Stop development server"
+	@echo ""
+	@echo "  $$ make vendor"
+	@echo "  Install dependencies"
 	@echo ""
 	@echo "Environment variables:"
 	@echo ""
