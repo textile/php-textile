@@ -13,7 +13,7 @@ jobs:
     steps:
 
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
 
       - name: Changelog
         id: changelog
@@ -24,6 +24,6 @@ jobs:
 
       - name: Create Release
         id: create_release
-        uses: shogo82148/actions-create-release@v1
+        uses: shogo82148/actions-create-release@c172624cc9dcd7e0a2211b7337e6860b882fc030 #v1.9.3
         with:
           body: ${{ steps.changelog.outputs.contents }}
