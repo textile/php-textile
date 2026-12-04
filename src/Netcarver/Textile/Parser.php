@@ -3613,7 +3613,7 @@ class Parser
                     (?P<atts>{$this->cls})
                     (?!$tag)
                     (?::(?P<cite>\S+[^$tag]{$this->regex_snippets['space']}))?
-                    (?P<content>(?:(?!$tag{$this->regex_snippets['space']}|{$tag}[}\]]).)+)
+                    (?P<content>(?:(?!$tag{$this->regex_snippets['space']}|{$this->regex_snippets['space']}$tag|{$tag}[}\]]).)+)
                     (?P<end>[$pnct]*)
                     $tag
                     (?P<after>$|[\[\]}<]|(?=[$pnct]{1,2}[^0-9]|\s|\)))

@@ -1,0 +1,38 @@
+Span tags after each other containing class attribute:
+  input: |
+    %(classname)word%, %(classname)other word%
+
+    _(classname)word_, _(classname)other word_
+    
+    *(classname)word*, *(classname)other word*
+
+  expect: |
+    <p><span class="classname">word</span>, <span class="classname">other word</span></p>
+    
+    <p><em class="classname">word</em>, <em class="classname">other word</em></p>
+    
+    <p><strong class="classname">word</strong>, <strong class="classname">other word</strong></p>
+
+Span tags after each other without any attributes:
+  input: |
+    %word%, %other word%
+
+    _word_, _other word_
+
+    *word*, *other word*
+  expect: |
+    <p><span>word</span>, <span>other word</span></p>
+    
+    <p><em>word</em>, <em>other word</em></p>
+    
+    <p><strong>word</strong>, <strong>other word</strong></p>
+
+Span tags with languages:
+  input: |
+    %[la]gentes%, %[el]έθνη%, %[lt]tautos%.
+  
+    %[grc]Ενετοι (Ηροδοτος),% %[la]Vennones% %[grc] (Στραβων),% etc.
+  expect: |
+    <p><span lang="la">gentes</span>, <span lang="el">έθνη</span>, <span lang="lt">tautos</span>.</p>
+
+    <p><span lang="grc">Ενετοι (Ηροδοτος),</span> <span lang="la">Vennones</span> <span lang="grc"> (Στραβων),</span> etc.</p>
