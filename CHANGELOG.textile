@@ -2,6 +2,8 @@ h1. Changelog
 
 Here's a summary of changes in each release. The list doesn't include some small changes or updates to test cases.
 
+h2. Version 4.1.14 - upcoming
+
 h2. "Version 4.1.13 - 2026/12/04":https://github.com/textile/php-textile/releases/tag/v4.1.13
 
 * Fix closing span tag handling regression introduced in PHP-Textile version 4.1.10. If a line contains two or more instances of the same span tag, the span tag will terminate on the next closing tag instance, rather than on the first one, like it did before version 4.1.10 (closes "#223":https://github.com/textile/php-textile/issues/223).
