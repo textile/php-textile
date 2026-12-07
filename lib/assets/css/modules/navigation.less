@@ -8,25 +8,20 @@
     top: 0;
     left: 0;
     right: 0;
-    background: #fff;
+    background: darken(@body-background, 5%);
     z-index: 5;
     padding: 0 10%;
 
     header {
-        .make-row();
+        display: flex;
+        column-gap: 2em;
     }
 
     h1 {
-        .make-column(3);
         font-size: 1em;
         letter-spacing: 0.2em;
         margin-top: 0;
         white-space: nowrap;
-    }
-
-    .navigation {
-        .make-column(8);
-        .make-column-offset(1);
     }
 
     h1, li {
@@ -70,38 +65,6 @@
             }
         }
     }
-
-    form {
-        display: inline-block;
-        position: relative;
-
-        .fa-search {
-            position: relative;
-            z-index: 6;
-            margin: 0 0 0 0.5em;
-            font-size: 0.857em;
-        }
-
-        input[type=search] {
-            position: absolute;
-            border-radius: 1.1em;
-            .box-shadow(inset 0 1px 3px rgba(0, 0, 0, 0.2));
-            .transition(all);
-            .transition-duration(0.5s);
-            top: 0;
-            left: 0;
-            opacity: 0;
-            padding-left: 1.6em;
-            font-size: 0.857em;
-            width: 3em;
-        }
-
-        &:hover input[type=search],
-        input[type=search]:focus {
-            opacity: 1;
-            width: 15em;
-        }
-    }
 }
 
 .menu-opened .header {
@@ -110,7 +73,7 @@
 }
 
 .menu-toggle {
-    .user-select(none);
+    user-select: none;
     display: none;
     position: fixed;
     top: 0;
@@ -123,11 +86,11 @@
     width: 10%;
 
     a {
+        box-shadow: 0 0 1px rgba(0, 0, 0, 0.3), 0 0.5em 0.8em rgba(0, 0, 0, 0.05);
         display: inline-block;
         color: inherit;
         text-decoration: none;
-        background: #fff;
-        .box-shadow(0 0 1px rgba(0, 0, 0, 0.3), 0 0.5em 0.8em rgba(0, 0, 0, 0.05););
+        background: darken(@body-background, 15%);
         border-radius: 0 0 0.25em 0.25em;
         padding: 0.4125em 0.5em;
         transition: padding 0.5s;
@@ -136,36 +99,4 @@
 
 .menu-opened .menu-toggle a {
     padding-top: 5.250em;
-}
-
-@media screen and (max-width: 768px) {
-    .menu-toggle {
-        z-index: 99;
-        font-size: 1em;
-        width: auto;
-
-        a {
-            border-radius: 0 0 0.25em 0;
-        }
-    }
-
-    .header nav {
-        display: none;
-    }
-
-    .menu-opened .header nav {
-        display: block;
-    }
-
-    .menu-opened .menu-toggle a {
-        padding: 0.5em;
-    }
-
-    .header h1,
-    .header nav,
-    .header nav li,
-    .header nav a {
-        float: none;
-        position: static;   
-    }
 }

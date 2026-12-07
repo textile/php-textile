@@ -7,11 +7,11 @@
  */
 
 .masthead(@color, @background-color) {
-    background: @background-color;
+    background: darken(@body-background, 15%);
     color: @color;
 
     h1 {
-        text-shadow: 0 2px 1px darken(@background-color, 15%);
+        text-shadow: 0 2px 1px rgba(0, 0, 0, 0.15);
     }
 
     .code {
@@ -23,17 +23,17 @@
         }
 
         .caption {
-            color: darken(@background-color, 30%);
-            #gradient > .vertical(lighten(@background-color, 2%), darken(@background-color, 5%));
+            background-image: linear-gradient(to bottom, lighten(@background-color, 2%), darken(@background-color, 5%));
             border: 1px solid darken(@background-color, 4%);
             border-bottom-color: darken(@background-color, 8%);
-            .box-shadow(inset 0 1px 0 lighten(@background-color, 3%));
+            box-shadow: inset 0 1px 0 lighten(@background-color, 3%);
+            color: darken(@background-color, 30%);
         }
     }
 
     .tabs {
         font-size: 0.5em;
-    
+
         a {
             border-radius: 0 0 0.5em 0.5em;
             background: darken(@background-color, 3%);
@@ -47,7 +47,7 @@
  */
 
 .masthead {
-    .masthead(#fff, @brand-color);
+    .masthead(@text-color, darken(@brand-color, 40%));
     padding: 2em 10%;
 
     a {

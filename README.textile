@@ -1,6 +1,6 @@
 h1. PHP-Textile website
 
-*Work-in-progress.* This is the source code for the PHP-Textile API documentation website. This repository is powered by "Sculpin":https://sculpin.io/, "Grunt":http://gruntjs.com/ and "phpDocumentor":http://www.phpdoc.org/.
+*Work-in-progress.* This is the source code for the PHP-Textile API documentation website. This repository is powered by "Sculpin":https://sculpin.io/ and "phpDocumentor":http://www.phpdoc.org/.
 
 h2. Requirements
 

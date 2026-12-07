@@ -1,16 +1,8 @@
 body {
-    background: #fff;
+    background: @body-background;
     color: @text-color;
     font-size: 1.75em;
     font-family: @font-family-sans-serif;
     line-height: 1.714; /* 28/48 */
     padding: 4.08em 0 0 0;
-}
-
-.user-select(@select) {
-    -webkit-touch-callout: @select;
-    -webkit-user-select: @select;
-    -moz-user-select: @select;
-    -ms-user-select: @select;
-    user-select: @select;
 }

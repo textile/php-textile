@@ -1,6 +1,7 @@
 .*
 !.editorconfig
 !.gitignore
+!.nvmrc
 /build/
 /vendor/
 /output_*/

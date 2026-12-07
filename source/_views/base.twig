@@ -39,7 +39,7 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap">
-    <link rel="stylesheet" href="{{ site.assets_url }}css/main.css">
+    <link rel="stylesheet" href="{{ site.assets_url }}main.css">
 </head>
 <body id="page-{{ page.name }}">
     <div class="header">
@@ -54,13 +54,6 @@
                         <li class="support"><a href="{{ site.url }}/support">Support</a></li>
                     </ul>
                 </nav>
-
-                <form role="search" action="http://www.google.com/cse">
-                    <label for="q"><i class="fa fa-search" for="q"></i></label>
-                    <input type="search" name="q" id="q">
-                    <input type="hidden" name="cx" value="">
-                    <input type="hidden" name="ie" value="UTF-8">
-                </form>
             </div>
         </header>
     </div>
@@ -83,6 +76,6 @@
         <p class="copy">&copy; PHP-Textile Team. PHP-Textile is released under the <a rel="nofollow" href="{{ site.github_url }}/master/LICENSE">BSD 3-Clause License</a>.</p>
     </footer>
 
-    <script data-main="{{ site.assets_url }}js/main.js" src="{{ site.assets_url }}js/require.js"></script>
+    <script src="{{ site.assets_url }}main.js"></script>
 </body>
 </html>

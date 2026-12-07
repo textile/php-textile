@@ -15,27 +15,28 @@
         }
     },
     "require": {
-        "sculpin/sculpin": "3.3.2"
+        "php": "^8.3",
+        "sculpin/sculpin": "^3.3.2",
+        "cweagans/composer-patches": "^1.0",
+        "symfony/filesystem": "^6.4",
+        "php-di/php-di": "^7.1",
+        "symfony/console": "^6.4",
+        "ext-simplexml": "*",
+        "symfony/yaml": "^6.4"
     },
     "scripts": {
-        "docs-download": [
-            "rm -rf .php-textile && git clone https://github.com/textile/php-textile.git .php-textile"
-        ],
-        "docs-generate": [
-            "./vendor/bin/phpdoc",
-            "@php scripts/generate-docs.php"
-        ],
         "sculpin-generate": "sculpin generate",
-        "sculpin-serve": "sculpin serve",
-        "build": [
-            "@docs-generate",
-            "@sculpin-generate",
-            "npm run-script build"
-        ]
+        "sculpin-serve": "sculpin serve --port=8000"
     },
     "config": {
+        "process-timeout": 0,
+        "preferred-install": "source",
         "allow-plugins": {
-            "sculpin/sculpin-theme-composer-plugin": true
+            "sculpin/sculpin-theme-composer-plugin": true,
+            "cweagans/composer-patches": true
         }
+    },
+    "extra": {
+        "patches-file": "patches.json"
     }
 }

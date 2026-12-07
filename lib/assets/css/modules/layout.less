@@ -5,16 +5,16 @@ main, footer {
 }
 
 .columns {
-    .make-row();
+    display: grid;
+    grid-template-columns: 25% minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-column-gap: 2em;
 
     .side-navigation {
-        .make-column(3);
+        grid-column: 1;
     }
 
     .main-content {
-        .make-column(8);
-        .make-column-offset(1);
-
         > h1:first-child {
             margin-top: 0.5em;
         }

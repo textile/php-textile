@@ -2,7 +2,7 @@
 
 ENVIRONMENT ?= dev
 PROJECT_REPOSITORY ?= https://github.com/textile/php-textile.git
-PROJECT_TAG ?= v4.1.12
+PROJECT_TAG ?= 99b93d815aece1cfa2cc1b50d8e6baa1e728b4e9
 HOST_UID ?= `id -u`
 HOST_GID ?= `id -g`
 IMAGE ?= php_8_6
@@ -36,7 +36,7 @@ endif
 	cd build/php-textile && git checkout "$(PROJECT_TAG)" > /dev/null
 
 build-api-docs: vendor build-phpdoc
-	$(PHP) php scripts/generate-docs.php
+	$(PHP) php bin/textile-website phpdoc:generate
 
 build-frontend: node_modules
 	npm run build

@@ -1,3 +1,18 @@
 sculpin_content_types:
   posts:
+    type: path
+    path: _posts
     permalink: blog/:filename/
+    taxonomies:
+      - tags
+      - categories
+
+  docs:
+    type: path
+    path: docs
+    permalink: pretty
+
+  root:
+    type: path
+    path: _root
+    permalink: :folder:basename.html

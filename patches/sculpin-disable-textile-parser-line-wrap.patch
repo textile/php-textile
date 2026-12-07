@@ -1,0 +1,10 @@
+--- src/Sculpin/Bundle/TextileBundle/TextileConverter.php	2026-12-03 23:11:14.023712200 +0200
++++ src/Sculpin/Bundle/TextileBundle/TextileConverter.php	2026-12-04 15:15:27.256955352 +0200
+@@ -45,6 +45,7 @@
+     {
+         $this->textileParser = $parser;
+         $this->extensions = $extensions;
++        $this->textileParser->setLineWrap(false);
+     }
+
+     /**

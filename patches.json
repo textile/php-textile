@@ -1,0 +1,7 @@
+{
+    "patches": {
+        "sculpin/sculpin": {
+            "Disable Textile line-wrapping": "./patches/sculpin-disable-textile-parser-line-wrap.patch"
+        }
+    }
+}

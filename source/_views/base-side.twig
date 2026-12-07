@@ -20,6 +20,19 @@
         <div class="main-content">
             <h1>{{ page.title }}</h1>
             {% block content %}{% endblock %}
+
+            {% if page.related %}
+                <div class="related">
+                    {% for items in page.related %}
+                        <h3>{{ items.name }}</h3>
+                        <ul>
+                            {% for item in items.value %}
+                                <li><a href="{{ site.url }}/{{ item.href }}">{{ item.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% endfor %}
+                </div>
+            {% endif %}
         </div>
     </div>
 {% endblock %}
