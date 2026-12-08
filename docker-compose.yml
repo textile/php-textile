@@ -9,7 +9,7 @@ services:
     environment:
       - COMPOSER_ROOT_VERSION=dev-master
       - COMPOSER_HOME=/composer
-    command: vendor/bin/sculpin serve --port=8000
+    command: vendor/bin/sculpin generate --watch --server --port=8000
     ports:
       - "127.0.0.1:8000:8000"
 

@@ -1,5 +1,6 @@
 import $ from 'jquery';
 import '../css/main.less';
+import '../img/textile-logomark.svg?no-inline';
 
 /**
  * Code block syntax highlighting.

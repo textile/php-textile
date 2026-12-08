@@ -51,7 +51,7 @@ build-sculpin:
 shell:
 	$(PHP) bash
 
-start: node_modules vendor build-once
+start: stop node_modules vendor build-once
 	docker compose up -d php
 	@$(MAKE) watch
 

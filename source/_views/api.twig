@@ -1,0 +1,65 @@
+{% extends "base-side.twig" %}
+
+{% set parent = data.docs|filter(item => item.signature == page.parent)|first %}
+{% set items = data.docs|filter(item => item.parent starts with page.parent) %}
+{% set classes = items|filter(item => item.type == 'class') %}
+{% set methods = items|filter(item => item.type == 'method') %}
+{% set constants = items|filter(item => item.type == 'constant') %}
+{% set see = data.docs|filter(item => page.see and item.signature in page.see) %}
+
+{% block side %}
+    <div class="context-navigation">
+        {% if parent %}
+            <h3><a href="{{ parent.url }}"><i class="fa-solid fa-arrow-left-long"></i> {{ parent.title }}</a></h3>
+        {% endif %}
+
+        {% if classes %}
+            <h3>Classes</h3>
+
+            <ul>
+                {% for item in classes %}
+                    <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if constants %}
+            <h3>Constants</h3>
+
+            <ul>
+                {% for item in constants %}
+                    <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if methods %}
+            <h3>Methods</h3>
+
+            <ul>
+                {% for item in methods %}
+                    <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block content_before %}
+    {% if parent %}
+        <h1><a href="{{ parent.url }}">{{ parent.title }}</a> / {{ page.title }}</h1>
+    {% endif %}
+{% endblock %}
+
+{% block content_after %}
+    {% if see %}
+        <div class="related">
+            <h3>See</h3>
+            <ul>
+                {% for item in see %}
+                    <li><a href="{{ item.url }}">{{ item.signature }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+{% endblock %}

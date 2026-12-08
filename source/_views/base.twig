@@ -44,7 +44,12 @@
 <body id="page-{{ page.name }}">
     <div class="header">
         <header>
-            <h1><a href="{{ site.url }}/">{{ site.title }}</a></h1>
+            <h1>
+                <a href="{{ site.url }}/">
+                    <img src="{{ site.assets_url }}/textile-logomark.svg" alt="" />
+                    {{ site.title }}
+                </a>
+            </h1>
 
             <div class="navigation">
                 <nav>
@@ -52,6 +57,14 @@
                         <li class="docs"><a href="{{ site.url }}/docs">Docs</a></li>
                         <li class="blog"><a href="{{ site.url }}/blog">Blog</a></li>
                         <li class="support"><a href="{{ site.url }}/support">Support</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="socials">
+                <nav>
+                    <ul>
+                        <li><a href="{{ site.github_url }}" aria-label="View PHP-Textile on GitHub" title="View PHP-Textile on GitHub"><i class="fa-brands fa-github"></i></a></li>
                     </ul>
                 </nav>
             </div>

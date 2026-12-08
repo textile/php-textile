@@ -12,6 +12,11 @@ sculpin_content_types:
     path: docs
     permalink: pretty
 
+  json:
+    type: path
+    path: _json
+    permalink: :folder:basename.json
+
   root:
     type: path
     path: _root

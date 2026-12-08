@@ -22,6 +22,17 @@
         letter-spacing: 0.2em;
         margin-top: 0;
         white-space: nowrap;
+
+        img {
+            border: 0;
+            width: auto;
+            height: 1.2em;
+            padding: 0;
+            vertical-align: middle;
+            display: inline-block;
+            margin-right: 1em;
+            fill-color: @brand-color;
+        }
     }
 
     h1, li {
@@ -60,10 +71,14 @@
 
                 &:hover,
                 &:focus {
-                    color: #000;
+                    color: @link-color;
                 }
             }
         }
+    }
+
+    .socials {
+        margin-left: auto;
     }
 }
 

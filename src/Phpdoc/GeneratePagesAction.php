@@ -6,7 +6,6 @@ namespace Netcarver\Textile\Website\Phpdoc;
 
 use Netcarver\Textile\Website\Phpdoc\Data\MethodArgument;
 use Netcarver\Textile\Website\Phpdoc\Data\MethodArgumentFactory;
-use Netcarver\Textile\Website\Sculpin\SiteConfigurationFactory;
 use SimpleXMLElement;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -20,8 +19,6 @@ readonly final class GeneratePagesAction
         private MethodArgumentFactory $methodArgumentFactory,
         private SanitizeFilePathAction $sanitizeFilePathAction,
         private Filesystem $filesystem,
-        private SiteConfigurationFactory $siteConfigurationFactory,
-        private GetPageUrlAction $getPageUrlAction,
         private BuildPageHeaderAction $buildPageHeaderAction,
     ) {
     }
@@ -60,67 +57,46 @@ readonly final class GeneratePagesAction
      */
     private function processClassNode(SimpleXMLElement $class, string $outputDirectory): void
     {
-        $header = [
-            'nav' => [
-                [
-                    'name' => 'Methods',
-                    'value' => [],
-                ],
-                [
-                    'name' => 'Constants',
-                    'value' => [],
-                ],
-            ],
-        ];
+        $canGenerate = false;
 
         foreach ($class->xpath('method') as $method) {
-            $url = $this->getNodeMethodPageUrl($method);
+            if ($this->isAllowedNode($method)) {
+                $this->processMethodNode(
+                    $class,
+                    $method,
+                    [
+                        'type' => 'method',
+                    ],
+                    $outputDirectory
+                );
 
-            if ($this->isAllowedNode($method) && $url) {
-                $header['nav'][0]['value'][] = [
-                    'href' => $url,
-                    'name' => (string) $method->name,
-                ];
+                $canGenerate = true;
             }
         }
 
         foreach ($class->xpath('constant') as $constant) {
-            $url = $this->getNodeMethodPageUrl($constant);
+            if ($this->isAllowedNode($constant)) {
+                $this->processMethodNode(
+                    $class,
+                    $constant,
+                    [
+                        'type' => 'constant',
+                    ],
+                    $outputDirectory
+                );
 
-            if ($this->isAllowedNode($constant) && $url) {
-                $header['nav'][1]['value'][] = [
-                    'href' => $url,
-                    'name' => (string) $constant->name,
-                ];
+                $canGenerate = true;
             }
         }
 
-        foreach ($header['nav'] as $index => $nav) {
-            if (!$header['nav'][$index]['value']) {
-                unset($header['nav'][$index]);
-                continue;
-            }
-
-            \usort(
-                $header['nav'][$index]['value'],
-                fn ($a, $b) =>  strcmp($a['name'], $b['name']),
-            );
-        }
-
-        if ($header['nav']) {
+        if ($canGenerate) {
             $this->generateClassPage(
                 $class,
-                $header,
+                [
+                    'type' => 'class',
+                ],
                 $outputDirectory
             );
-        }
-
-        foreach ($class->xpath('method|constant') as $method) {
-            $url = $this->getNodeMethodPageUrl($method);
-
-            if ($this->isAllowedNode($method) && $url) {
-                $this->processMethodNode($class, $method, $header, $outputDirectory);
-            }
         }
     }
 
@@ -144,7 +120,8 @@ readonly final class GeneratePagesAction
         $result = [
             $this->buildPageHeaderAction->execute([
                 'title' => (string) $class->name,
-                'signature' => $class->full_name,
+                'signature' => (string) $class->full_name,
+                'parent' => (string) $class['namespace'],
                 ...$header,
             ]),
             \sprintf('h2. %s', $class->full_name)
@@ -197,9 +174,9 @@ readonly final class GeneratePagesAction
 
         $result = [
             $this->buildPageHeaderAction->execute([
-                'title' => (string) $class->name,
-                'signature' => $method->full_name,
-                'parent' => $class->full_name,
+                'title' => (string) $method->name,
+                'signature' => (string) $method->full_name,
+                'parent' => (string) $class->full_name,
                 ...$header,
                 ...$this->getNodeLinks($method),
             ]),
@@ -236,18 +213,6 @@ readonly final class GeneratePagesAction
                 implode("\n\n", $result)."\n"
             );
         }
-    }
-
-    /**
-     * Gets node page path.
-     *
-     * @param SimpleXMLElement $node
-     *
-     * @return string|null
-     */
-    private function getNodeMethodPageUrl(SimpleXMLElement $node): ?string
-    {
-        return $this->getPageUrlAction->execute((string) $node->full_name);
     }
 
     /**
@@ -469,38 +434,15 @@ readonly final class GeneratePagesAction
      */
     private function getNodeLinks(SimpleXMLElement $node): array
     {
-        $header = [
-            'related' => [
-                [
-                    'name' => 'See',
-                    'value' => [],
-                ],
-            ],
-        ];
+        $see = [];
+        $header = [];
 
         foreach ($node->xpath('docblock/tag[@name="see"]') as $tag) {
-            $description = (string) ($tag['description'] ?? '');
-            $link = (string) ($tag['link'] ?? '');
-            $url = $this->getPageUrlAction->execute($link);
-
-            if ($url && $link) {
-                $header['related'][0]['value'][] = [
-                    'href' => $url,
-                    'name' => \trim(\sprintf('%s %s', $link, $description)),
-                ];
-            }
+            $see[] = (string) ($tag['link'] ?? '');
         }
 
-        foreach ($header['related'] as $index => $nav) {
-            if (!$header['related'][$index]['value']) {
-                unset($header['related'][$index]);
-                continue;
-            }
-
-            \usort(
-                $header['related'][$index]['value'],
-                fn ($a, $b) =>  strcmp($a['name'], $b['name']),
-            );
+        if ($see) {
+            $header['see'] = $see;
         }
 
         return $header;

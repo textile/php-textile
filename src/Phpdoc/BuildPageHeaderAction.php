@@ -23,8 +23,9 @@ EOF;
     public function execute(
         array $data
     ): string {
-        $data['layout'] = $data['layout'] ?? 'base-side';
+        $data['layout'] = $data['layout'] ?? 'api';
         $data['name'] = $data['name'] ?? 'docs';
+        $data['use'] = $data['use'] ?? ['docs'];
 
         return strtr(self::TEMPLATE, [
             '{{content}}' => Yaml::dump($data),

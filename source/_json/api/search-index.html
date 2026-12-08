@@ -1,0 +1,23 @@
+---
+layout: json.twig
+use:
+    - posts
+    - docs
+---
+
+{% set results = [] %}
+{% set items = [] %}
+
+{% set items = items|merge(data.posts)|merge(data.docs) %}
+
+{% for item in items %}
+    {% set results = results|merge([{
+        date: item.date|date('c'),
+        title: item.title,
+        description: item.content|striptags|slice(0, 255),
+        keywords: item.content|striptags|lower|split(' ')|sort|reduce((unique, item) => item in unique ? unique : unique|merge([item]), []),
+        url: item.url,
+    }]) %}
+{% endfor %}
+
+{{ results|json_encode|raw }}
