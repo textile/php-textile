@@ -326,7 +326,7 @@ namespace Netcarver\Textile;
  * exposing a simple public interface for you to use.
  *
  * The most basic use case would involve initialising an instance of the class
- * and calling the Parser::parse() method:
+ * and calling the {@see Parser::parse()} method:
  *
  * bc. $parser = new \Netcarver\Textile\Parser();
  * echo $parser->parse('h1. Hello World!');
@@ -359,7 +359,10 @@ namespace Netcarver\Textile;
  * {
  *     protected function configure()
  *     {
- *         $this->setImages(false)->setRestricted(true)->setLite(true);
+ *         $this
+ *             ->setImages(false)
+ *             ->setRestricted(true)
+ *             ->setLite(true);
  *     }
  * }
  *
@@ -636,7 +639,7 @@ class Parser
     /**
      * An array of built patterns.
      *
-     * @var   array<string, string>|null
+     * @var array<string, string>|null
      * @since 3.7.0
      */
     protected $patterns = null;
@@ -1076,7 +1079,7 @@ class Parser
      * $parser = new Parser(Parser::DOCTYPE_HTML5);
      * echo $parser->parse('HTML(HyperText Markup Language)");
      *
-     * As an alternative to the constructor, Parser::setDocumentType() method
+     * As an alternative to the constructor, {@see Parser::setDocumentType()} method
      * can be used. It also allows changing the document type after
      * initialization.
      *
@@ -1170,7 +1173,10 @@ class Parser
      * {
      *     protected function configure()
      *     {
-     *         $this->setImages(false)->setRestricted(true)->setLite(true);
+     *         $this
+     *             ->setImages(false)
+     *             ->setRestricted(true)
+     *             ->setLite(true);
      *     }
      * }
      *
@@ -1246,7 +1252,7 @@ class Parser
      *
      * If not set, document root defaults to the current working directory if
      * PHP-Textile is used via command-line. On server environments, DOCUMENT_ROOT or
-     * PATH_TRANSLATED server variables are used based on which ever is available.
+     * PATH_TRANSLATED server variables are used based on whichever is available.
      *
      * The following would configure /path/to/document/root/dir as root
      * directory path, from where all relative linked image paths are
@@ -1263,7 +1269,7 @@ class Parser
      * as long as image dimensions are enabled and GD library is able to
      * read the image.
      *
-     * Image dimensions can be disabled with Parser::setDimensionlessImages()
+     * Image dimensions can be disabled with {@see Parser::setDimensionlessImages()}
      * method, after which image dimension related file readings are not performed:
      *
      * bc. $parser = new \Netcarver\Textile\Parser();
@@ -1321,7 +1327,7 @@ class Parser
      *
      * This doesn't prevent unsafe input values. If you wish to parse untrusted
      * user-given Textile input, also enable the restricted parser mode with
-     * Parser::setRestricted().
+     * {@see Parser::setRestricted()}.
      *
      * bc. $parser = new \Netcarver\Textile\Parser();
      * echo $parser
@@ -1352,7 +1358,7 @@ class Parser
      *
      * @return bool TRUE if enabled, FALSE otherwise
      * @since 3.6.0
-     * @see  Parser::setLite()
+     * @see Parser::setLite()
      * @api
      */
     public function isLiteModeEnabled()
@@ -1746,7 +1752,7 @@ class Parser
      * normally replaces the x letter in 1920x1080, and similar
      * dimension-by-dimension, instances with &#215; HTML entity.
      *
-     * See Parser::getSymbol() to find out all available symbols.
+     * See {@see Parser::getSymbol()} to find out all available symbols.
      *
      * @param string  $name  Name of the symbol to assign a new value to
      * @param string|bool $value New value for the symbol, or FALSE to disable
@@ -1901,8 +1907,8 @@ class Parser
     /**
      * Sets base relative image and link directory path.
      *
-     * This method been deprecated in favor of Parser::setImagePrefix()
-     * and Parser::setLinkPrefix(), which allow setting different
+     * This method been deprecated in favor of {@see Parser::setImagePrefix()}
+     * and {@see Parser::setLinkPrefix()}, which allow setting different
      * prefixes for links and images.
      *
      * The given prefix is used when Textile is supplied with a relative image or
@@ -1914,7 +1920,7 @@ class Parser
      * bc. $parser = new \Netcarver\Textile\Parser();
      * $parser->setRelativeImagePrefix('https://example.com/');
      *
-     * @param  string $prefix The string to prefix all relative image paths with
+     * @param string $prefix The string to prefix all relative image paths with
      * @return Parser This instance
      * @deprecated in 3.7.0
      * @see Parser::setImagePrefix()
@@ -2034,23 +2040,23 @@ class Parser
      * bc. $parser = new \Netcarver\Textile\Parser();
      * echo $parser->parse('h1. Hello World!');
      *
-     * The above parses trusted input in full-feature mode, generating:
+     * The above parses trusted input in full-feature mode, generating
+     * the following HTML:
      *
      * bc. <h1>Hello World!</h1>
      *
-     * Additionally, the parser can be run in safe, restricted mode using the
-     * Parser::setRestricted() method.
+     * The parser can be also be run in restricted mode, allowing the parsing
+     * of untrusted user-input. The {@see Parser::setRestricted()} method can
+     * be used to enable restricted mode before parsing the Textile input:
      *
      * bc. $parser = new \Netcarver\Textile\Parser();
      * echo $parser
      *     ->setRestricted(true)
      *     ->parse('h1. Hello World!');
      *
-     * This enables restricted mode and allows safe parsing of untrusted input.
-     * PHP-Textile will disable unsafe attributes, links and escapes any raw
-     * HTML input. This option should be enabled when parsing untrusted user
-     * input.
-     *
+     * The above would parse the given input in restricted mode. PHP-Textile
+     * will disable unsafe attributes, links and escapes any raw HTML input.
+     * This option should be enabled when parsing untrusted user input.
      * If restricted mode is disabled, the parser allows users to mix raw HTML
      * and Textile markup.
      *
@@ -2121,7 +2127,7 @@ class Parser
     /**
      * Parses the given Textile input in un-restricted mode.
      *
-     * This method is deprecated, use Parser::parse() method instead.
+     * This method is deprecated, use {@see Parser::parse()} method instead.
      * This method is equivalent of:
      *
      * bc. $parser = new \Netcarver\Textile\Parser();
@@ -2178,9 +2184,9 @@ class Parser
     /**
      * Parses the given Textile input in restricted mode.
      *
-     * This method is deprecated, use Parser::parse() method with
-     * Parser::setRestricted() and Parser::setLite() enabled, and
-     * Parser::setImages() disabled.
+     * This method is deprecated, use {@see Parser::parse()} method with
+     * {@see Parser::setRestricted()} and {@see Parser::setLite()} enabled, and
+     * {@see Parser::setImages()} disabled.
      *
      * This method's defaults are identical to:
      *
@@ -2229,8 +2235,8 @@ class Parser
      *
      * This method performs common parse actions.
      *
-     * @param  string $text The input to parse
-     * @param  bool   $lite Enables lite mode
+     * @param string $text The input to parse
+     * @param bool $lite Enables lite mode
      * @return string Parsed input
      * @deprecated in 3.6.0
      */
@@ -2244,8 +2250,8 @@ class Parser
      * Output line break according to document type.
      *
      * @return string The break tag
-     * @since  4.0.0
-     * @see    Parser::getDocumentType()
+     * @since 4.0.0
+     * @see Parser::getDocumentType()
      */
     protected function getLineBreak()
     {
@@ -2419,7 +2425,7 @@ class Parser
      * Gets the maximum allowed link index.
      *
      * @return int Maximum link index
-     * @since  3.5.5
+     * @since 3.5.5
      */
     protected function getMaxLinkIndex()
     {
@@ -2505,14 +2511,14 @@ class Parser
      *
      * This method checks for presence of URL encoding in the value.
      * If the number encoded characters exceeds the threshold,
-     * the input is discarded. Otherwise the encoded
+     * the input is discarded. Otherwise, the encoded
      * instances are decoded.
      *
      * This method also strips any ", ' and = characters
      * from the given value. This method does not guarantee
      * valid HTML or full sanitization.
      *
-     * @param  string $in The input string
+     * @param string $in The input string
      * @return string Cleaned string
      */
     protected function cleanAttribs($in)
@@ -2541,10 +2547,10 @@ class Parser
     }
 
     /**
-     * Constructs a HTML tag from an object.
+     * Constructs an HTML tag from an object.
      *
      * This is a helper method that creates a new
-     * instance of \Netcarver\Textile\Tag.
+     * instance of {@see \Netcarver\Textile\Tag}.
      *
      * @param string $name The HTML element name
      * @param array<string, int|string> $atts HTML attributes applied to the tag
@@ -2559,12 +2565,12 @@ class Parser
     /**
      * Parses Textile attributes.
      *
-     * @param  string $in         The Textile attribute string to be parsed
-     * @param  string $element    Focus the routine to interpret the attributes as applying to a specific HTML tag
-     * @param  bool   $include_id If FALSE, IDs are not included in the attribute list
-     * @param  string $autoclass  An additional classes applied to the output
+     * @param string $in The Textile attribute string to be parsed
+     * @param string $element Focus the routine to interpret the attributes as applying to a specific HTML tag
+     * @param bool $include_id If FALSE, IDs are not included in the attribute list
+     * @param string $autoclass An additional classes applied to the output
      * @return string HTML attribute list
-     * @see    Parser::parseAttribsToArray()
+     * @see Parser::parseAttribsToArray()
      */
     protected function parseAttribs($in, $element = '', $include_id = true, $autoclass = '')
     {
@@ -2778,8 +2784,8 @@ class Parser
     /**
      * Checks whether the text block should be wrapped in a paragraph.
      *
-     * @param  string $text The input string
-     * @return bool   TRUE if the text can be wrapped, FALSE otherwise
+     * @param string $text The input string
+     * @return bool TRUE if the text can be wrapped, FALSE otherwise
      */
     protected function hasRawText($text)
     {
@@ -2805,7 +2811,7 @@ class Parser
     /**
      * Parses textile table structures into HTML.
      *
-     * @param  string $text The textile input
+     * @param string $text The textile input
      * @return string The parsed text
      */
     protected function tables($text)
@@ -2822,7 +2828,7 @@ class Parser
     /**
      * Constructs an HTML table from a textile table structure.
      *
-     * This method is used by Parser::tables() to process
+     * This method is used by {@see Parser::tables()} to process
      * found table structures.
      *
      * @param array<int|string, string> $matches
@@ -2990,7 +2996,7 @@ class Parser
     /**
      * Parses RedCloth-style definition lists into HTML.
      *
-     * @param  string $text The textile input
+     * @param string $text The textile input
      * @return string The parsed text
      */
     protected function redclothLists($text)
@@ -3003,9 +3009,9 @@ class Parser
     }
 
     /**
-     * Constructs a HTML definition list from a RedCloth-style definition structure.
+     * Constructs an HTML definition list from a RedCloth-style definition structure.
      *
-     * This method is used by Parser::redclothLists() to process
+     * This method is used by {@see Parser::redclothLists()} to process
      * found definition list structures.
      *
      * @param array<string|int, string> $m
@@ -3087,7 +3093,7 @@ class Parser
      * Searches for ordered, un-ordered and definition lists in the
      * textile input and generates HTML lists for them.
      *
-     * @param  string $text The input
+     * @param string $text The input
      * @return string The parsed text
      */
     protected function textileLists($text)
@@ -3100,9 +3106,9 @@ class Parser
     }
 
     /**
-     * Constructs a HTML list from a Textile list structure.
+     * Constructs an HTML list from a Textile list structure.
      *
-     * This method is used by Parser::textileLists() to process
+     * This method is used by {@see Parser::textileLists()} to process
      * found list structures.
      *
      * @param array<string|int, string> $m
@@ -3241,7 +3247,7 @@ class Parser
     /**
      * Determines the list type from the Textile input symbol.
      *
-     * @param  string $in Textile input containing the possible list marker
+     * @param string $in Textile input containing the possible list marker
      * @return string Either 'd', 'o', 'u'
      */
     protected function liType($in)
@@ -3257,8 +3263,8 @@ class Parser
     /**
      * Adds br tags within the specified container tag.
      *
-     * @param  string $tag The tag
-     * @param  string $in  The input
+     * @param string $tag The tag
+     * @param string $in The input
      * @return string
      */
     protected function doTagBr($tag, $in)
@@ -3276,7 +3282,7 @@ class Parser
     /**
      * Adds br tags to paragraphs and headings.
      *
-     * @param  string $in The input
+     * @param string $in The input
      * @return string
      */
     protected function doPBr($in)
@@ -3346,7 +3352,7 @@ class Parser
      * Blocks are separated by double line-break boundaries, and processed
      * the blocks one by one.
      *
-     * @param  string $text Textile source text
+     * @param string $text Textile source text
      * @return string Input text with blocks processed
      */
     protected function blocks($text)
@@ -3578,9 +3584,9 @@ class Parser
      *
      * Raw blocks will be shelved and left as is.
      *
-     * @param  string $text Block to check
-     * @return bool   TRUE if the block is raw, FALSE otherwise
-     * @since  3.7.0
+     * @param string $text Block to check
+     * @return bool TRUE if the block is raw, FALSE otherwise
+     * @since 3.7.0
      */
     protected function isRawBlock($text)
     {
@@ -3602,9 +3608,9 @@ class Parser
     /**
      * Formats a footnote.
      *
-     * @param  string $marker The marker
-     * @param  string $atts   Attributes
-     * @param  bool   $anchor TRUE, if its a reference link
+     * @param string $marker The marker
+     * @param string $atts Attributes
+     * @param bool $anchor TRUE, if its a reference link
      * @return string Processed footnote
      */
     protected function formatFootnote($marker, $atts = '', $anchor = true)
@@ -3637,7 +3643,7 @@ class Parser
      * This method finds HTML comments in the given input
      * and replaces them with reference tokens.
      *
-     * @param  string $text Textile input
+     * @param string $text Textile input
      * @return string $text Processed input
      */
     protected function getHTMLComments($text)
@@ -3851,7 +3857,7 @@ class Parser
     /**
      * Parses note lists in the given input.
      *
-     * This method should be ran after other blocks
+     * This method should be run after other blocks
      * have been processed, but before reference tokens
      * have been replaced with their replacements.
      *
@@ -4031,7 +4037,7 @@ class Parser
      * This method replaces note reference tags with
      * links.
      *
-     * @param  string $text Textile input
+     * @param string $text Textile input
      * @return string
      */
     protected function noteRefs($text)
@@ -4124,7 +4130,7 @@ class Parser
      * Checks whether a component part can be added to a URI.
      *
      * @param array<int, string> $mask An array of allowed component parts
-     * @param string $name  The component to add
+     * @param string $name The component to add
      * @param array<string, string> $parts An array of existing components to modify
      * @return bool TRUE if the component can be added
      */
@@ -4190,7 +4196,7 @@ class Parser
      * Formats and encodes them, and stores the created link
      * elements in cache.
      *
-     * @param  string $text Textile input
+     * @param string $text Textile input
      * @return string The input document with link pulled out and replaced with tokens
      */
     protected function links($text)
@@ -4200,11 +4206,11 @@ class Parser
     }
 
     /**
-     * Finds and marks the start of well formed links in the input text.
+     * Finds and marks the start of well-formed links in the input text.
      *
-     * @param  string $text String to search for link starting positions
+     * @param string $text String to search for link starting positions
      * @return string Text with links marked
-     * @see    Parser::links()
+     * @see Parser::links()
      */
     protected function markStartOfLinks($text)
     {
@@ -4319,9 +4325,9 @@ class Parser
     /**
      * Replaces links with tokens and stores them on the shelf.
      *
-     * @param  string $text The input
+     * @param string $text The input
      * @return string Processed input
-     * @see    Parser::links()
+     * @see Parser::links()
      */
     protected function replaceLinks($text)
     {
@@ -4601,7 +4607,7 @@ class Parser
      *
      * This operation happens before the actual link parsing takes place.
      *
-     * @param  string $text Textile input
+     * @param string $text Textile input
      * @return string The Textile document with any URI aliases removed
      */
     protected function getRefs($text)
@@ -4646,10 +4652,10 @@ class Parser
      * Stores away a URL fragments that have been parsed
      * and requires no more processing.
      *
-     * @param  string $text  The URL
-     * @param  string $type  The type
+     * @param string $text The URL
+     * @param string $type The type
      * @return string The fragment's unique reference ID
-     * @see    Parser::retrieveURLs()
+     * @see Parser::retrieveURLs()
      */
     protected function shelveURL($text, $type = null)
     {
@@ -4671,9 +4677,9 @@ class Parser
      * This method puts all shelved URLs back to the final,
      * parsed input.
      *
-     * @param  string $text The input
+     * @param string $text The input
      * @return string Processed text
-     * @see    Parser::shelveURL()
+     * @see Parser::shelveURL()
      */
     protected function retrieveURLs($text)
     {
@@ -4685,7 +4691,7 @@ class Parser
     }
 
     /**
-     * Retrieves an URL from the shelve.
+     * Retrieves an URL from the shelf.
      *
      * @param array<string|int, string> $m Options
      * @return string The URL
@@ -4710,11 +4716,11 @@ class Parser
      *
      * Checks are done according the used preferences to
      * determinate whether the URL should be accepted and
-     * essentially whether its safe.
+     * essentially whether it's safe.
      *
-     * @param  string $url The URL to check
-     * @return bool   TRUE if valid, FALSE otherwise
-     * @since  3.6.0
+     * @param string $url The URL to check
+     * @return bool TRUE if valid, FALSE otherwise
+     * @since 3.6.0
      */
     protected function isValidUrl($url)
     {
@@ -4741,8 +4747,8 @@ class Parser
      * or the URL starts with one of $this->url_schemes. Otherwise
      * the URL is prefixed.
      *
-     * @param  string $url  The URL
-     * @param  string $type The type
+     * @param string $url The URL
+     * @param string $type The type
      * @return string Absolute URL
      */
     protected function relURL($url, $type = null)
@@ -4779,11 +4785,11 @@ class Parser
      * Checks if an URL is relative.
      *
      * The given URL is considered relative if it
-     * start anything other than with '//' or a
+     * starts with anything other than '//' or a
      * valid scheme.
      *
-     * @param  string $url The URL
-     * @return bool   TRUE if relative, FALSE otherwise
+     * @param string $url The URL
+     * @return bool TRUE if relative, FALSE otherwise
      */
     protected function isRelURL($url)
     {
@@ -4808,7 +4814,7 @@ class Parser
      * generated img tag internally and replacing the Textile image with a
      * token to the cached tag.
      *
-     * @param  string $text Textile input
+     * @param string $text Textile input
      * @return string The input document with images pulled out and replaced with tokens
      */
     protected function images($text)
@@ -4835,10 +4841,10 @@ class Parser
     /**
      * Checks that the given path is under the document root.
      *
-     * @param  string $path Path to check
-     * @return bool   TRUE if path is within the image document root
-     * @see    Parser::images()
-     * @since  3.6.0
+     * @param string $path Path to check
+     * @return bool TRUE if path is within the image document root
+     * @see Parser::images()
+     * @since 3.6.0
      */
     protected function isInDocumentRootDirectory($path)
     {
@@ -4931,7 +4937,7 @@ class Parser
     /**
      * Parses code blocks in the given input.
      *
-     * @param  string $text The input
+     * @param string $text The input
      * @return string Processed text
      */
     protected function code($text)
@@ -4974,9 +4980,9 @@ class Parser
      * Stores away a fragment of the source text that have been parsed
      * and requires no more processing.
      *
-     * @param  string $val The content
+     * @param string $val The content
      * @return string The fragment's unique reference ID
-     * @see    Parser::retrieve()
+     * @see Parser::retrieve()
      */
     protected function shelve($val)
     {
@@ -4991,9 +4997,9 @@ class Parser
      * This method puts all shelved content back to the final,
      * parsed input.
      *
-     * @param  string $text The input
+     * @param string $text The input
      * @return string Processed text
-     * @see    Parser::shelve()
+     * @see Parser::shelve()
      */
     protected function retrieve($text)
     {
@@ -5010,7 +5016,7 @@ class Parser
     /**
      * Removes BOM and unifies line ending in the given input.
      *
-     * @param  string $text Input Textile
+     * @param string $text Input Textile
      * @return string Cleaned version of the input
      */
     protected function cleanWhiteSpace($text)
@@ -5029,9 +5035,9 @@ class Parser
     /**
      * Removes any unique tokens from the input.
      *
-     * @param  string $text The input to clean
+     * @param string $text The input to clean
      * @return string Cleaned input
-     * @since  3.5.5
+     * @since 3.5.5
      */
     protected function cleanUniqueTokens($text)
     {
@@ -5041,10 +5047,10 @@ class Parser
     /**
      * Uses the specified callback method to format the content between end and start nodes.
      *
-     * @param  string $text   The input to format
-     * @param  string $start  The start node to look for
-     * @param  string $end    The end node to look for
-     * @param  string $method The callback method
+     * @param string $text The input to format
+     * @param string $start The start node to look for
+     * @param string $end The end node to look for
+     * @param string $method The callback method
      * @return string Processed input
      */
     protected function doSpecial($text, $start, $end, $method)
@@ -5081,7 +5087,7 @@ class Parser
     /**
      * Parses notextile tags in the given input.
      *
-     * @param  string $text The input
+     * @param string $text The input
      * @return string Processed input
      */
     protected function noTextile($text)
@@ -5112,9 +5118,9 @@ class Parser
      *
      * This method replaces [n] instances with links.
      *
-     * @param  string $text The input
+     * @param string $text The input
      * @return string $text Processed input
-     * @see    Parser::footnoteID()
+     * @see Parser::footnoteID()
      */
     protected function footnoteRefs($text)
     {
@@ -5151,10 +5157,10 @@ class Parser
     /**
      * Parses and shelves quoted quotes in the given input.
      *
-     * @param  string $text The text to search for quoted quotes
-     * @param  string $find Pattern to search
+     * @param string $text The text to search for quoted quotes
+     * @param string $find Pattern to search
      * @return string
-     * @since  3.5.4
+     * @since 3.5.4
      */
     protected function glyphQuotedQuote($text, $find = '"?|"[^"]+"')
     {
@@ -5209,7 +5215,7 @@ class Parser
      * across HTML-like tags in order to avoid attempting glyph
      * replacements within tags.
      *
-     * @param  string $text Input Textile
+     * @param string $text Input Textile
      * @return string
      */
     protected function glyphs($text)
@@ -5342,7 +5348,7 @@ class Parser
     /**
      * Translates alignment tag into corresponding CSS text-align property value.
      *
-     * @param  string $in The Textile alignment tag
+     * @param string $in The Textile alignment tag
      * @return string CSS text-align value
      */
     protected function hAlign($in)
@@ -5363,7 +5369,7 @@ class Parser
     /**
      * Translates vertical alignment tag into corresponding CSS vertical-align property value.
      *
-     * @param  string $in The Textile alignment tag
+     * @param string $in The Textile alignment tag
      * @return string CSS vertical-align value
      */
     protected function vAlign($in)
@@ -5382,8 +5388,8 @@ class Parser
      *
      * Conversion is done according to Textile's multi-byte conversion map.
      *
-     * @param  string $text    The input
-     * @param  string $charset The character set
+     * @param string $text The input
+     * @param string $charset The character set
      * @return string Processed input
      */
     protected function encodeHigh($text, $charset = 'UTF-8')
@@ -5398,8 +5404,8 @@ class Parser
     /**
      * Converts numeric HTML character references to character code.
      *
-     * @param  string $text    The input
-     * @param  string $charset The character set
+     * @param string $text The input
+     * @param string $charset The character set
      * @return string Processed input
      */
     protected function decodeHigh($text, $charset = 'UTF-8')
@@ -5420,10 +5426,10 @@ class Parser
      * htmlspecialchars(). In Textile this is used for sanitising
      * the input.
      *
-     * @param  string $str    The string to encode
-     * @param  bool   $quotes Encode quotes
+     * @param string $str The string to encode
+     * @param bool $quotes Encode quotes
      * @return string Encoded string
-     * @see    htmlspecialchars()
+     * @see htmlspecialchars()
      */
     protected function encodeHTML($str, $quotes = true)
     {
@@ -5467,10 +5473,10 @@ class Parser
      * mode into account. When in restricted mode, only escapes
      * quotes.
      *
-     * @param  string $str    The string to encode
-     * @param  bool   $quotes Encode quotes
+     * @param string $str The string to encode
+     * @param bool $quotes Encode quotes
      * @return string Encoded string
-     * @see    Parser::encodeHTML()
+     * @see Parser::encodeHTML()
      */
     protected function rEncodeHTML($str, $quotes = true)
     {
@@ -5486,7 +5492,7 @@ class Parser
      * Whether multiple mbstring extensions is loaded.
      *
      * @return bool
-     * @since  3.5.5
+     * @since 3.5.5
      */
     protected function isMultiByteStringSupported()
     {
@@ -5501,7 +5507,7 @@ class Parser
      * Whether PCRE supports UTF-8.
      *
      * @return bool
-     * @since  3.5.5
+     * @since 3.5.5
      */
     protected function isUnicodePcreSupported()
     {
