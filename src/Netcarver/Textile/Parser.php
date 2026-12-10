@@ -325,7 +325,7 @@ namespace Netcarver\Textile;
  * This is the library's main class, hosting the parsing functionality and
  * exposing a simple public interface for you to use.
  *
- * The most basic use case would involve initialising an instance of the class
+ * The most basic use case would involve initializing an instance of the class
  * and calling the {@see Parser::parse()} method:
  *
  * bc. $parser = new \Netcarver\Textile\Parser();
@@ -336,18 +336,18 @@ namespace Netcarver\Textile;
  * bc. <h1>Hello World!</h1>
  *
  * The functionality of the parser can be customized with the available
- * setter methods:
+ * setter methods. For example, the following would turn on
+ * restricted parser mode using {@see Parser::setRestricted()} method:
  *
  * bc. $parser = new \Netcarver\Textile\Parser();
  * echo $parser
  *     ->setRestricted(true)
  *     ->parse('!image.jpg!');
  *
- * The above example would turn on restricted parser mode, allowing
- * the parser to be used on potentially unsafe user-given Textile input.
- * When restricted mode is enabled, the parser escapes any raw HTML input,
- * ignores unsafe attributes and accepts only safe whitelisted URL
- * schemes in links.
+ * In restricted mode, the parser to be used to parse potentially unsafe
+ * user-given Textile input. When restricted mode is enabled, the parser
+ * escapes any raw HTML input, ignores unsafe attributes and accepts only
+ * safe whitelisted URL schemes in links.
  *
  * The Parser class can also be extended to create pre-configured classes:
  *
