@@ -188,13 +188,6 @@ readonly final class GeneratePagesAction
         $parameters = $this->getParameterDefinitionList($arguments);
         $tags = $this->getTags($method);
 
-        /*
-         * <tag
-                name="return"
-                description="This instance"
-                                                                                                 type="\Netcarver\Textile\Parser"/>
-         */
-
         $result = [
             $this->buildPageHeaderAction->execute([
                 'title' => \sprintf('%s::%s', $class->name, $method->name),
@@ -390,11 +383,6 @@ readonly final class GeneratePagesAction
                 'types' => $types,
             ];
         }
-
-        // <tag
-        //                name="return"
-        //                description="The symbol table or the requested symbol"
-        //                                                                                                 type="array&lt;string,string|null|bool&gt;|string|bool"/>
 
         return [
             'description' => '',
