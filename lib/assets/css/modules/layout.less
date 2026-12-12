@@ -4,6 +4,30 @@ main, footer {
     margin: auto;
 }
 
+.showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-column-gap: 1em;
+    margin-top: 2em;
+
+    p {
+        order: -1;
+        margin: 0 0 1em 0;
+    }
+
+    pre {
+        margin: 0;
+        overflow: hidden;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+}
+
+.description {
+    color: darken(@text-color, 10%);
+    margin: 0;
+}
+
 .columns {
     display: grid;
     grid-template-columns: 25% minmax(0, 1fr);

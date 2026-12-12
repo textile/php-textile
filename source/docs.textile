@@ -1,8 +1,14 @@
 ---
-layout: docs
+layout: base
 title: Documentation
-name: docs
+section: docs
 header: <h1>Documentation</h1>
 ---
 
-p. API documentation
+h2. Getting started
+
+For getting things rolling, see "Getting started":/docs/getting-started/.
+
+h2. API documentation
+
+See "API documentation":/docs/api/.

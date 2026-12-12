@@ -21,3 +21,10 @@ sculpin_content_types:
     type: path
     path: _root
     permalink: :folder:basename.html
+
+sculpin_twig:
+  source_view_paths:
+    - _views
+    - _layouts
+    - _includes
+    - _partials

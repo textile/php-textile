@@ -1,0 +1,10 @@
+---
+layout: api-index
+title: API
+section: docs
+header: |
+    <h1>API documentation</h1>
+    <p class="description">The listed public application interface of PHP-Textile can be used in projects to implement and to customize Textile markup language parsing features.</p>
+use:
+    - docs
+---

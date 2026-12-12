@@ -1,8 +1,10 @@
 .*
 !.editorconfig
 !.gitignore
+!.env.template
 !.nvmrc
 /build/
+/certificates/
 /vendor/
 /output_*/
 /node_modules/

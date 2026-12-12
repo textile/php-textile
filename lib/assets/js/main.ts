@@ -1,16 +1,29 @@
-import $ from 'jquery';
 import '../css/main.less';
 import '../img/textile-logomark.svg?no-inline';
+import hljs from 'highlight.js/lib/core';
+import php from 'highlight.js/lib/languages/php';
+import xml from 'highlight.js/lib/languages/xml';
+import {searchForm} from './component/search';
 
 /**
  * Code block syntax highlighting.
  */
 const syntaxHighlighting = () => {
-    const code = $('pre[class^=language-] code');
+    const codes = [...document.querySelectorAll('pre[class^=language-] code')];
 
-    if (code.length) {
-        code.parent().addClass('prettyprint');
-        // TODO initialize highlight.js
+    if (codes.length) {
+        hljs.registerLanguage('php', php);
+        hljs.registerLanguage('xml', xml);
+    }
+
+    for (const code of codes) {
+        const language = /(language-[a-z0-9]+)/.exec(code.parentElement?.className)?.[0];
+
+        if (language) {
+            code.parentElement?.classList.remove(language);
+            code.classList.add(language);
+            hljs.highlightElement(code);
+        }
     }
 };
 
@@ -18,58 +31,29 @@ const syntaxHighlighting = () => {
  * Pin top navigation bar by clicking hamburger.
  */
 const pinNavigation = () => {
-    const toggle = $('<div class="menu-toggle"><a href="#"><i class="fa fa-bars"></i></a></div>'),
-        nav = $('nav'),
-        body = $('body');
+    const toggle = document.querySelector('.menu-toggle a');
+    const nav = document.querySelector('.navigation nav');
+    const body = document.querySelector('body');
 
-    body.append(toggle);
+    if (toggle && nav && body) {
+        toggle.parentElement?.classList.add('show');
 
-    toggle.show().find('a').on('click', function (e) {
-        e.preventDefault();
-        body.toggleClass('menu-opened');
-    });
+        toggle.addEventListener('click', (e) => {
+            e.preventDefault();
 
-    nav.find('a').click(function () {
-        body.removeClass('menu-opened');
-    });
+            if (body.classList.contains('menu-opened')) {
+                body.classList.remove('menu-opened');
+            } else {
+                body.classList.add('menu-opened');
+            }
+        });
+    }
 };
 
-/**
- * Select by clicking.
- */
-const selectByClicking = () => {
-    $('.selectable, pre').on('click', function (e) {
-        e.preventDefault();
-
-        let copy,
-            range,
-            selection,
-            $this = $(this),
-            region = $this.find('.selectable-region, code');
-
-        if (!region.length) {
-            region = $this;
-        }
-
-        copy = region.get(0);
-
-        if (typeof document.selection !== 'undefined') {
-            range = document.body.createTextRange();
-            range.moveToElementText(copy);
-            range.select();
-            return;
-        }
-
-        if (typeof window.getSelection !== 'undefined') {
-            selection = window.getSelection();
-            range = document.createRange();
-            range.selectNode(copy);
-            selection.removeAllRanges();
-            selection.addRange(range);
-        }
-    });
+const init = () => {
+    syntaxHighlighting();
+    pinNavigation();
+    searchForm();
 };
 
-syntaxHighlighting();
-pinNavigation();
-selectByClicking();
+init();

@@ -1,0 +1,26 @@
+---
+layout: docs
+title: Basic usage
+section: docs
+id: basic-usage
+---
+
+PHP-Textile parser can be accessed through the "\Netcarver\Textile\Parser":/docs/api/netcarver/textile/parser/ class.
+The class is highly configurable, and actual parsing happens with the "parse":/docs/api/netcarver/textile/parser/parse/
+method. Check out the "API documentation":/docs/api/ for more information about the library.
+Basic parsing would be done like so:
+
+bc(language-php). $parser = new \Netcarver\Textile\Parser();
+echo $parser->parse('h1. Hello World!');
+
+If you are using PHP-Textile to format untrusted user-supplied input, blog comments for instance, use the
+"setRestricted":/docs/api/netcarver/textile/parser/setrestricted/ method to turn on restricted parser mode,
+before parsing the Textile input:
+
+bc(language-php). $parser = new \Netcarver\Textile\Parser();
+echo $parser
+    ->setRestricted(true)
+    ->parse('!bad/image/not/allowed.svg!');
+
+In restricted mode, the parser doesn't allow more powerful formatting options such as inline style, and escapes
+any raw HTML mixed in the Textile markup.

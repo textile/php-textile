@@ -24,6 +24,7 @@ input[type=submit] {
     border-bottom-color: darken(@button-default-color, 15%);
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
     transition: all 0.5s;
+    cursor: pointer;
 
     &:hover,
     &:focus {
@@ -46,5 +47,19 @@ input[type=submit] {
         font-size: 0.5em;
         border-radius: @border-small-radius * 2;
         padding: 0.5em 0.7em;
+    }
+
+    &.icon-button {
+        background: transparent;
+        box-shadow: none;
+        border-radius: 0;
+        border: 0;
+        padding: 0;
+        text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+
+        &:hover,
+        &:focus {
+            color: @link-color;
+        }
     }
 }

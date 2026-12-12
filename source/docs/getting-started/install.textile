@@ -1,0 +1,12 @@
+---
+layout: docs
+title: Install
+section: docs
+id: install
+---
+
+The recommended way to install PHP-Textile is via "Composer":https://getcomposer.org/ package manager. Navigate to your project directory, and run the command:
+
+bc(language-shell). $ composer require netcarver/textile
+
+The above uses the "require":https://getcomposer.org/doc/03-cli.md#require command to install the latest stable version of "PHP-Textile":https://packagist.org/packages/netcarver/textile as listed on "Packagist":https://packagist.org/. To update your old PHP-Textile installation run "update":http://getcomposer.org/doc/03-cli.md#update command instead.

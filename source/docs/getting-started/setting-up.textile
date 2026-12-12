@@ -1,0 +1,24 @@
+---
+layout: docs
+title: Setting up
+section: docs
+id: setting-up
+---
+
+After you have installed PHP-Textile with Composer, it is ready to be used. If you are working on existing
+project that already implements "PSR-4 autoloader":https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-4-autoloader.md
+which loads Composer managed packages, the library is ready to be used in your project without any
+further actions. If you haven't before used autoloaders, or set up Composer autoloader integration to your project, see
+instructions below.
+
+h2. Include Composer autoloader
+
+If you haven't yet set up Composer for your project, you will want to include Composer's
+"autoloader file":https://getcomposer.org/doc/01-basic-usage.md#autoloading in your project bootstrap:
+
+bc(language-php). require './vendor/autoload.php';
+
+By default, the autoloader file is generated to the vendor directory, placed to the directory where you ran the
+@composer require@ command. PHP-Textile registers a
+"PSR-4 autoloader":https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-4-autoloader.md, and
+including the autoloader file allows you to access PHP-Textile library anywhere in your project.

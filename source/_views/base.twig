@@ -37,16 +37,19 @@
         <meta name="description" content="{{ site.description }}">
     {% endif %}
 
+    {% if site.url %}
+        <base href="{{ site.url }}">
+    {% endif %}
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap">
     <link rel="stylesheet" href="{{ site.assets_url }}main.css">
 </head>
-<body id="page-{{ page.name }}">
+<body id="page-{{ page.section }}">
     <div class="header">
         <header>
             <h1>
-                <a href="{{ site.url }}/">
-                    <img src="{{ site.assets_url }}/textile-logomark.svg" alt="" />
+                <a href="{{ site.url }}">
                     {{ site.title }}
                 </a>
             </h1>
@@ -54,9 +57,10 @@
             <div class="navigation">
                 <nav>
                     <ul>
-                        <li class="docs"><a href="{{ site.url }}/docs">Docs</a></li>
-                        <li class="blog"><a href="{{ site.url }}/blog">Blog</a></li>
-                        <li class="support"><a href="{{ site.url }}/support">Support</a></li>
+                        <li{% if page.section == 'home' %} class="active"{% endif %}><a href="{{ site.url }}">Home</a></li>
+                        <li{% if page.section == 'docs' %} class="active"{% endif %}><a href="docs/">Docs</a></li>
+                        <li{% if page.section == 'blog' %} class="active"{% endif %}><a href="blog/">Blog</a></li>
+                        <li{% if page.section == 'support' %} class="active"{% endif %}><a href="support/">Support</a></li>
                     </ul>
                 </nav>
             </div>
@@ -64,6 +68,7 @@
             <div class="socials">
                 <nav>
                     <ul>
+                        <li><a href="search/" aria-label="Search" title="Search"><i class="fa-solid fa-magnifying-glass"></i></a></li>
                         <li><a href="{{ site.github_url }}" aria-label="View PHP-Textile on GitHub" title="View PHP-Textile on GitHub"><i class="fa-brands fa-github"></i></a></li>
                     </ul>
                 </nav>
@@ -80,14 +85,27 @@
     {% endblock %}
 
     <main>
+        {% block breadcrumbs %}
+            {{ include('components/breadcrumbs.twig', {crumbs: page.crumbs}) }}
+        {% endblock %}
+
+        {% block content_wrapper_before %}{% endblock %}
+
         {% block content_wrapper %}
             {% block content %}{% endblock %}
         {% endblock %}
+
+        {% block content_wrapper_after %}{% endblock %}
     </main>
 
     <footer>
         <p class="copy">&copy; PHP-Textile Team. PHP-Textile is released under the <a rel="nofollow" href="{{ site.github_url }}/master/LICENSE">BSD 3-Clause License</a>.</p>
+        <p class="description">Website powered by <a rel="noopener noreferrer external" href="https://sculpin.io/">Sculpin</a> and <a rel="noopener noreferrer external" href="https://phpdoc.org/">phpDocumentor</a>, icons by <a rel="noopener noreferrer external" href="https://fontawesome.com/">FontAwesome</a>.</p>
     </footer>
+
+    <div class="menu-toggle">
+        <a href="#"><i class="fa fa-bars"></i></a>
+    </div>
 
     <script src="{{ site.assets_url }}main.js"></script>
 </body>

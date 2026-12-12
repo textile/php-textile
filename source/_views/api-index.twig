@@ -1,0 +1,22 @@
+{% extends "base.twig" %}
+
+{% set classes = data.docs|filter(item => item.type == 'class') %}
+
+{% block content_wrapper %}
+    {% block content %}{% endblock %}
+
+    {% if classes %}
+        <h2>Classes</h2>
+
+        <ul class="index-list">
+            {% for item in classes %}
+                <li class="index-list__item">
+                    <a href="{{ item.url }}">
+                        <strong class="index-list__item-title">{{ item.full_name }}</strong>
+                        <span class="description">{{ item.description }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

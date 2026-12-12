@@ -1,16 +1,36 @@
 {% extends "base-side.twig" %}
 
+{% block breadcrumbs %}
+    {% if page.crumbs %}
+        {{ include('components/breadcrumbs.twig', {crumbs: page.crumbs}) }}
+    {% else %}
+        {{ include('components/breadcrumbs.twig', {crumbs: [
+            {
+                url: 'docs',
+                title: 'Documentation',
+            },
+            {
+                url: 'docs/getting-started',
+                title: 'Getting started',
+            },
+            {
+                title: page.title,
+            }
+        ]}) }}
+    {% endif %}
+{% endblock %}
+
 {% block side %}
     <h2>Getting started</h2>
     <ul>
-        <li><a href="{{ site.url }}/docs/requirements/">Requirements</a></li>
-        <li><a href="{{ site.url }}/docs/download/">Download</a></li>
-        <li><a href="{{ site.url }}/docs/install/">Install</a></li>
-        <li><a href="{{ site.url }}/docs/basic-usage/">Basic usage</a></li>
+        <li{% if page.id == 'requirements' %} class="active"{% endif %}><a href="{{ site.url }}/docs/getting-started/requirements/">Requirements</a></li>
+        <li{% if page.id == 'install' %} class="active"{% endif %}><a href="{{ site.url }}/docs/getting-started/install/">Install</a></li>
+        <li{% if page.id == 'setting-up' %} class="active"{% endif %}><a href="{{ site.url }}/docs/getting-started/setting-up/">Settings up</a></li>
+        <li{% if page.id == 'basic-usage' %} class="active"{% endif %}><a href="{{ site.url }}/docs/getting-started/basic-usage/">Basic usage</a></li>
     </ul>
 
-    <h2>Public API</h2>
+    <h2>Advanced</h2>
     <ul>
-        <li><a href="{{ site.url }}/docs/api/netcarver/textile/parser/">Parser</a></li>
+        <li><a href="{{ site.url }}/docs/api">API documentation</a></li>
     </ul>
 {% endblock %}

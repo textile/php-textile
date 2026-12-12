@@ -1,33 +1,30 @@
 /**
  * Masthead.
  */
-
-/**
- * Masthead mixing.
- */
-
-.masthead(@color, @background-color) {
+.masthead {
     background: darken(@body-background, 15%);
-    color: @color;
+    color: @text-color;
 
     h1 {
+        margin-top: 0;
         text-shadow: 0 2px 1px rgba(0, 0, 0, 0.15);
     }
 
     .code {
         pre {
-            background: darken(@background-color, 3%);
-            border-color: darken(@background-color, 4%);
-            border-bottom-color: darken(@background-color, 6%);
-            color: lighten(@background-color, 60%);
+            background: darken(@color-accent-dark, 3%);
+            border-color: darken(@color-accent-dark, 4%);
+            border-bottom-color: darken(@color-accent-dark, 6%);
+            color: lighten(@color-accent-dark, 60%);
+            text-shadow: 0 2px 1px rgba(0, 0, 0, 0.15);
         }
 
         .caption {
-            background-image: linear-gradient(to bottom, lighten(@background-color, 2%), darken(@background-color, 5%));
-            border: 1px solid darken(@background-color, 4%);
-            border-bottom-color: darken(@background-color, 8%);
-            box-shadow: inset 0 1px 0 lighten(@background-color, 3%);
-            color: darken(@background-color, 30%);
+            background: darken(@color-accent-dark, 2%);
+            border: 1px solid darken(@color-accent-dark, 4%);
+            border-bottom-color: darken(@color-accent-dark, 8%);
+            box-shadow: inset 0 -1px 0 lighten(@color-accent-dark, 3%);
+            color: darken(@color-accent-dark, 30%);
         }
     }
 
@@ -36,18 +33,11 @@
 
         a {
             border-radius: 0 0 0.5em 0.5em;
-            background: darken(@background-color, 3%);
+            background: darken(@color-accent-dark, 3%);
             margin: 0 0.5em 0 0;
         }
     }
-}
 
-/**
- * Base styles.
- */
-
-.masthead {
-    .masthead(@text-color, darken(@brand-color, 40%));
     padding: 2em 10%;
 
     a {
@@ -55,7 +45,7 @@
         font-weight: bold;
     }
 
-    h1 {
+    &__small-heading {
         margin: 0;
         padding: 0;
         font-size: 1em;
@@ -77,6 +67,10 @@
         margin: 1em 0 0 0;
     }
 
+    h1 + p {
+        margin: 0;
+    }
+
     .code {
         margin: 1em 0 0 0;
         display: inline-block;
@@ -94,20 +88,8 @@
             margin: 0 0.5em 0 0;
         }
     }
-}
 
-#page-home .masthead {
-    text-align: center;
-}
-
-#page-docs .masthead {
-    .masthead(#fff, #999); /* Placeholder */
-}
-
-#page-blog .masthead {
-    .masthead(#fff, #666); /* Placeholder */
-}
-
-#page-support .masthead {
-    .masthead(#fff, #000); /* Placeholder */
+    &.masthead-centered {
+        text-align: center;
+    }
 }

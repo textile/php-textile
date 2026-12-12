@@ -1,65 +1,95 @@
-{% extends "base-side.twig" %}
+{% extends "base.twig" %}
 
-{% set parent = data.docs|filter(item => item.signature == page.parent)|first %}
+{% set parent = data.docs|filter(item => item.full_name == page.parent)|first %}
 {% set items = data.docs|filter(item => item.parent starts with page.parent) %}
+{% set interfaces = items|filter(item => item.type == 'interface') %}
 {% set classes = items|filter(item => item.type == 'class') %}
 {% set methods = items|filter(item => item.type == 'method') %}
 {% set constants = items|filter(item => item.type == 'constant') %}
-{% set see = data.docs|filter(item => page.see and item.signature in page.see) %}
+{% set see = data.docs|filter(item => page.see and item.full_name in page.see) %}
 
-{% block side %}
-    <div class="context-navigation">
+{% block content_wrapper %}
+    <ul class="breadcrumbs">
+        <li class="breadcrumbs__crumb"><a href="{{ site.url }}/docs">Documentation</a></li>
+        <li class="breadcrumbs__crumb"><a href="{{ site.url }}/docs/api">API</a></li>
+
         {% if parent %}
-            <h3><a href="{{ parent.url }}"><i class="fa-solid fa-arrow-left-long"></i> {{ parent.title }}</a></h3>
+            <li class="breadcrumbs__crumb"><a href="{{ parent.url }}">{{ parent.name }}</a></li>
         {% endif %}
 
-        {% if classes %}
-            <h3>Classes</h3>
+        <li class="breadcrumbs__crumb">{{ page.name }}</li>
+    </ul>
 
-            <ul>
-                {% for item in classes %}
-                    <li><a href="{{ item.url }}">{{ item.title }}</a></li>
-                {% endfor %}
-            </ul>
-        {% endif %}
+    <div class="columns">
+        <div class="side-navigation">
+            <div class="context-navigation">
+                {% if interfaces %}
+                    <h3>Interfaces</h3>
 
-        {% if constants %}
-            <h3>Constants</h3>
+                    <ul>
+                        {% for item in interfaces %}
+                            <li><a href="{{ item.url }}">{{ item.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
 
-            <ul>
-                {% for item in constants %}
-                    <li><a href="{{ item.url }}">{{ item.title }}</a></li>
-                {% endfor %}
-            </ul>
-        {% endif %}
+                {% if classes and page.type != 'class' %}
+                    <h3>Classes</h3>
 
-        {% if methods %}
-            <h3>Methods</h3>
+                    <ul>
+                        {% for item in classes %}
+                            <li><a href="{{ item.url }}">{{ item.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
 
-            <ul>
-                {% for item in methods %}
-                    <li><a href="{{ item.url }}">{{ item.title }}</a></li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-    </div>
-{% endblock %}
+                {% if constants %}
+                    <h3>Constants</h3>
 
-{% block content_before %}
-    {% if parent %}
-        <h1><a href="{{ parent.url }}">{{ parent.title }}</a> / {{ page.title }}</h1>
-    {% endif %}
-{% endblock %}
+                    <ul>
+                        {% for item in constants %}
+                            <li><a href="{{ item.url }}">{{ item.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
 
-{% block content_after %}
-    {% if see %}
-        <div class="related">
-            <h3>See</h3>
-            <ul>
-                {% for item in see %}
-                    <li><a href="{{ item.url }}">{{ item.signature }}</a></li>
-                {% endfor %}
-            </ul>
+                {% if methods %}
+                    <h3>Methods</h3>
+
+                    <ul>
+                        {% for item in methods %}
+                            <li><a href="{{ item.url }}">{{ item.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
         </div>
-    {% endif %}
+        <div class="main-content">
+            <h1>{{ page.title }}</h1>
+
+            {% if page.description %}
+                <p class="description">{{ page.description }}</p>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+
+            {% if page.return %}
+                <h2>Return</h2>
+                <p>
+                    <code>{{ page.return.types|join('|') }}</code> {{ page.return.description }}
+                </p>
+            {% endif %}
+
+            {% if see %}
+                <div class="related">
+                    <h2>See</h2>
+                    <ul>
+                        {% for item in see %}
+                            <li><a href="{{ item.url }}">{{ item.full_name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </div>
 {% endblock %}

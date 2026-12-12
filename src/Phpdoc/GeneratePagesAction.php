@@ -34,13 +34,14 @@ readonly final class GeneratePagesAction
             throw new \InvalidArgumentException('Output directory cannot be empty.');
         }
 
-        $xml = new SimpleXMLElement($filename, 0, true);
+        $document = new SimpleXMLElement($filename, 0, true);
 
         $this->filesystem->remove($outputDirectory);
         $this->filesystem->mkdir($outputDirectory);
 
-        foreach ($xml->xpath('file/class|file/interface') as $class) {
+        foreach ($document->xpath('file/class|file/interface') as $class) {
             $this->processClassNode(
+                $document,
                 $class,
                 $outputDirectory
             );
@@ -50,18 +51,23 @@ readonly final class GeneratePagesAction
     /**
      * Process class nodes.
      *
+     * @param SimpleXMLElement $document
      * @param SimpleXMLElement $class
      * @param string $outputDirectory
      *
      * @return void
      */
-    private function processClassNode(SimpleXMLElement $class, string $outputDirectory): void
-    {
+    private function processClassNode(
+        SimpleXMLElement $document,
+        SimpleXMLElement $class,
+        string $outputDirectory
+    ): void {
         $canGenerate = false;
 
         foreach ($class->xpath('method') as $method) {
             if ($this->isAllowedNode($method)) {
                 $this->processMethodNode(
+                    $document,
                     $class,
                     $method,
                     [
@@ -77,6 +83,7 @@ readonly final class GeneratePagesAction
         foreach ($class->xpath('constant') as $constant) {
             if ($this->isAllowedNode($constant)) {
                 $this->processMethodNode(
+                    $document,
                     $class,
                     $constant,
                     [
@@ -91,6 +98,7 @@ readonly final class GeneratePagesAction
 
         if ($canGenerate) {
             $this->generateClassPage(
+                $document,
                 $class,
                 [
                     'type' => 'class',
@@ -103,6 +111,7 @@ readonly final class GeneratePagesAction
     /**
      * Generates class page.
      *
+     * @param SimpleXMLElement $document
      * @param SimpleXMLElement $class
      * @param array $header
      * @param string $outputDirectory
@@ -110,26 +119,27 @@ readonly final class GeneratePagesAction
      * @return void
      */
     private function generateClassPage(
+        SimpleXMLElement $document,
         SimpleXMLElement $class,
         array $header,
         string $outputDirectory
     ): void {
-        $description = (string) $class->docblock->description;
-        $longDescription = $this->formatDescriptionAction->execute((string) $class->docblock->{'long-description'});
+        $longDescription = $this->formatDescriptionAction->execute(
+            $document,
+            (string) $class->docblock->{'long-description'}
+        );
 
         $result = [
             $this->buildPageHeaderAction->execute([
                 'title' => (string) $class->name,
-                'signature' => (string) $class->full_name,
+                'name' => (string) $class->name,
+                'full_name' => (string) $class->full_name,
                 'parent' => (string) $class['namespace'],
+                'description' => (string) $class->docblock->description,
                 ...$header,
+                ...$this->getNodeLinks($class),
             ]),
-            \sprintf('h2. %s', $class->full_name)
         ];
-
-        if ($description) {
-            $result[] = $description;
-        }
 
         if ($longDescription) {
             $result[] = $longDescription;
@@ -148,6 +158,7 @@ readonly final class GeneratePagesAction
     /**
      * Process method nodes.
      *
+     * @param SimpleXMLElement $document
      * @param SimpleXMLElement $class
      * @param SimpleXMLElement $method
      * @param array $header
@@ -156,6 +167,7 @@ readonly final class GeneratePagesAction
      * @return void
      */
     private function processMethodNode(
+        SimpleXMLElement $document,
         SimpleXMLElement $class,
         SimpleXMLElement $method,
         array $header,
@@ -167,20 +179,33 @@ readonly final class GeneratePagesAction
 
         $arguments = $this->getMethodArguments($method);
         $return = $this->getMethodReturn($method);
-        $description = (string) $method->docblock->description;
-        $longDescription = $this->formatDescriptionAction->execute((string) $method->docblock->{'long-description'});
+
+        $longDescription = $this->formatDescriptionAction->execute(
+            $document,
+            (string) $method->docblock->{'long-description'}
+        );
+
         $parameters = $this->getParameterDefinitionList($arguments);
         $tags = $this->getTags($method);
 
+        /*
+         * <tag
+                name="return"
+                description="This instance"
+                                                                                                 type="\Netcarver\Textile\Parser"/>
+         */
+
         $result = [
             $this->buildPageHeaderAction->execute([
-                'title' => (string) $method->name,
-                'signature' => (string) $method->full_name,
+                'title' => \sprintf('%s::%s', $class->name, $method->name),
+                'name' => (string) $method->name,
+                'full_name' => (string) $method->full_name,
                 'parent' => (string) $class->full_name,
+                'description' => (string) $method->docblock->description,
+                'return' => $return,
                 ...$header,
                 ...$this->getNodeLinks($method),
             ]),
-            \sprintf('h2. %s::%s', $class->name, $method->name)
         ];
 
         if ($tags) {
@@ -189,12 +214,8 @@ readonly final class GeneratePagesAction
 
         $result[] = \sprintf(
             'bc(language-php). %s',
-            $this->getMethodSignature($class, $method, $arguments, $return)
+            $this->getMethodSignature($class, $method, $arguments, $return['types'])
         );
-
-        if ($description) {
-            $result[] = $description;
-        }
 
         if ($longDescription) {
             $result[] = $longDescription;
@@ -203,6 +224,10 @@ readonly final class GeneratePagesAction
         if ($parameters) {
             $result[] = 'h2. Parameters';
             $result[] = $parameters;
+        }
+
+        if ($return) {
+
         }
 
         $path = $this->getNodePagePath($method);
@@ -322,25 +347,59 @@ readonly final class GeneratePagesAction
 
     /**
      * @param SimpleXMLElement $method
+     * @param string $type
      *
      * @return string
      */
-    private function getMethodReturn(SimpleXMLElement $method): string
-    {
-        $return = $method->xpath('docblock/tag[@name="return"]');
+    private function normalizeReturnType(
+        SimpleXMLElement $method,
+        string $type
+    ): string {
+        $type = \trim($type);
         $fullName = (string) $method->full_name;
 
-        if (\count($return)) {
-            $type = (string) $return[0]['type'];
-
-            if (\str_starts_with($fullName, \sprintf('%s::', $type))) {
-                return 'self';
-            }
-
-            return $type;
+        if (\str_starts_with($fullName, \sprintf('%s::', $type))) {
+            return 'self';
         }
 
-        return 'mixed';
+        return $type;
+    }
+
+    /**
+     * @param SimpleXMLElement $method
+     *
+     * @return array
+     */
+    private function getMethodReturn(SimpleXMLElement $method): array
+    {
+        $return = $method->xpath('docblock/tag[@name="return"]');
+
+        if (\count($return)) {
+            $types = (string) $return[0]['type'];
+            $description = (string) $return[0]['description'];
+
+            if ($types !== '') {
+                $types = \array_map(
+                    fn ($type) => $this->normalizeReturnType($method, $type),
+                    \explode('|', $types)
+                );
+            }
+
+            return [
+                'description' => $description,
+                'types' => $types,
+            ];
+        }
+
+        // <tag
+        //                name="return"
+        //                description="The symbol table or the requested symbol"
+        //                                                                                                 type="array&lt;string,string|null|bool&gt;|string|bool"/>
+
+        return [
+            'description' => '',
+            'types' => ['mixed'],
+        ];
     }
 
     /**
@@ -383,48 +442,64 @@ readonly final class GeneratePagesAction
      * @param SimpleXMLElement $class
      * @param SimpleXMLElement $method
      * @param MethodArgument[] $arguments
-     * @param string $return
+     * @param string[] $return
      *
-     * @return string
+     * @return string|null
      */
     private function getMethodSignature(
         SimpleXMLElement $class,
         SimpleXMLElement $method,
         array $arguments,
-        string $return
-    ): string {
-        $params = [];
+        array $return
+    ): ?string {
+        $name = $method->getName();
 
-        foreach ($arguments as $argument) {
-            if ($argument->getDefault() !== null) {
-                $params[] = \sprintf(
-                    '[%s %s = %s]',
-                    $argument->getType(),
-                    $argument->getName(),
-                    $argument->getDefault()
-                );
-            } else {
-                $params[] = \sprintf(
-                    '%s %s',
-                    $argument->getType(),
-                    $argument->getName(),
-                );
+        if ($name === 'constant') {
+            return \sprintf(
+                '%s %s = %s',
+                $method['visibility'] ?? 'public',
+                $method->full_name,
+                $method->value
+            );
+        }
+
+        if ($name === 'method') {
+            $params = [];
+
+            foreach ($arguments as $argument) {
+                if ($argument->getDefault() !== null) {
+                    $params[] = \sprintf(
+                        '[%s %s = %s]',
+                        $argument->getType(),
+                        $argument->getName(),
+                        $argument->getDefault()
+                    );
+                } else {
+                    $params[] = \sprintf(
+                        '%s %s',
+                        $argument->getType(),
+                        $argument->getName(),
+                    );
+                }
             }
+
+            if (\count($params) > 1) {
+                $params = "\n  " . \implode("\n  ", $params) . "\n";
+            } else {
+                $params = \implode(', ', $params);
+            }
+
+            return \sprintf(
+                '%s %s::%s(%s): %s',
+                $method['visibility'] ?? 'public',
+                $class->full_name,
+                $method->name,
+                $params,
+                \implode('|', $return)
+            );
         }
 
-        if (\count($params) > 1) {
-            $params = "\n  " . \implode("\n  ", $params) . "\n";
-        } else {
-            $params = \implode(', ', $params);
-        }
-
-        return \sprintf(
-            '%s::%s(%s): %s',
-            $class->full_name,
-            $method->name,
-            $params,
-            $return
-        );
+        return null;
     }
 
     /**

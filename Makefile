@@ -1,17 +1,25 @@
-.PHONY: all build build-once build-api-docs build-phpdoc build-frontend build-sculpin clean docker-build help shell start stop
+.PHONY: all build build-once build-api-docs build-phpdoc build-frontend build-sculpin clean create-env docker-build help hosts install shell start stop
+.ONESHELL:
+.SHELLFLAGS = -ec
 
 ENVIRONMENT ?= dev
 PROJECT_REPOSITORY ?= https://github.com/textile/php-textile.git
 PROJECT_TAG ?= 99b93d815aece1cfa2cc1b50d8e6baa1e728b4e9
 HOST_UID ?= `id -u`
 HOST_GID ?= `id -g`
-IMAGE ?= php_8_6
 PHP = docker compose run --rm -u $(HOST_UID):$(HOST_GID) php
 PHPDOC = docker compose run --rm -u $(HOST_UID):$(HOST_GID) phpdoc
 
 all: help
 
 build: build-api-docs build-sculpin build-frontend
+
+create-env:
+ifeq (,$(wildcard .env))
+	cp .env.template .env
+endif
+
+install: create-env build
 
 build-once:
 ifeq (,$(wildcard output_dev))
@@ -25,15 +33,16 @@ vendor:
 	$(PHP) composer install
 
 clean:
-	$(PHP) rm -rf build vendor
+	$(PHP) rm -rf build vendor output_dev output_prod tmp
 
 clone-project:
 ifeq (,$(wildcard build/php-textile))
 	mkdir -p build
-	cd build && git clone "$(PROJECT_REPOSITORY)" php-textile
+	cd build
+	git clone "$(PROJECT_REPOSITORY)" php-textile
+	cd php-textile
+	git checkout "$(PROJECT_TAG)" > /dev/null
 endif
-
-	cd build/php-textile && git checkout "$(PROJECT_TAG)" > /dev/null
 
 build-api-docs: vendor build-phpdoc
 	$(PHP) php bin/textile-website phpdoc:generate
@@ -46,13 +55,16 @@ build-phpdoc: clone-project
 	$(PHPDOC) -d build/php-textile/src -t build/phpdoc --visibility=public --template=xml --title=PHP-Textile
 
 build-sculpin:
-	$(PHP) composer sculpin-generate --env=$(ENVIRONMENT)
+	$(PHP) composer sculpin-generate -- --env=$(ENVIRONMENT)
+
+hosts:
+	@bash -c '. .env; echo 127.0.0.1 $$DOMAIN'
 
 shell:
 	$(PHP) bash
 
-start: stop node_modules vendor build-once
-	docker compose up -d php
+start: create-env stop node_modules vendor build-once
+	docker compose up -d --remove-orphans --build
 	@$(MAKE) watch
 
 stop:

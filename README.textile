@@ -10,13 +10,41 @@ Building the website requires:
 * Docker Compose
 * "Node.js":http://nodejs.org/
 
-h2. Building
+h2. Install
+
+To set up the project, run:
+
+bc. $ make install
+
+If you want, the project's configuration can be customized, before running the setup, through a @.env@ file. If the file does not exist yet in the project root directory, you can initialize one by running:
+
+bc. $ make create-env
+
+h3. Set up hosts mapping
+
+After setting up, run the following and add the printed mapping output to your @/etc/hosts@ file:
+
+bc. $ make hosts
+
+This will allow you to access the project by the domain defined in the project's @.env@ file.
+
+h3. Set up self-signed root certificate
+
+The project generates self-signed certificates during the setup to offer HTTPS for the local installation. To make sure the self-signed works in your OS and web browser, add the @certificates/root-ca.pem@ file to your Browser's or OS's trusted root certificates.
+
+h2. Development
+
+To start installed project, run:
+
+bc. $ make start
 
 To build the website project, run:
 
 bc. $ make build
 
-h2. Development
+To build production artifact, run:
+
+bc. $ make build ENVIRONMENT=prod
 
 For list of all available commands, run:
 

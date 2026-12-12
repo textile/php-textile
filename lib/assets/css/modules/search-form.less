@@ -1,0 +1,34 @@
+/**
+ * Search form.
+ */
+.search-form {
+    align-items: center;
+    display: flex;
+    flex: 0 1;
+    position: relative;
+
+    &__actions {
+        display: flex;
+        position: absolute;
+        right: 1em;
+        gap: 0.5em;
+    }
+
+    input {
+        width: 100%;
+        padding-right: 120px;
+    }
+
+    label {
+        display: none;
+    }
+}
+
+.message--no-results,
+.message--search-hint {
+    display: none;
+
+    &.show {
+        display: block;
+    }
+}

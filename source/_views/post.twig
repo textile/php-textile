@@ -1,4 +1,12 @@
 {% extends "base.twig" %}
+
+{% block header %}
+    <div class="masthead">
+        <h1>{{ page.title }}</h1>
+        <p class="description">{{ page.date|date('F jS, Y') }}</p>
+    </div>
+{% endblock %}
+
 {% block content_wrapper %}
     <article>
         {{ page.blocks.content|raw }}

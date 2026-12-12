@@ -1,0 +1,11 @@
+{% if crumbs %}
+    <ul class="breadcrumbs">
+        {% for crumb in crumbs %}
+            {% if crumb.url %}
+                <li class="breadcrumbs__crumb"><a href="{{ site.url }}/{{ crumb.url }}">{{ crumb.title }}</a></li>
+            {% else %}
+                <li class="breadcrumbs__crumb">{{ crumb.title }}</li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+{% endif %}
