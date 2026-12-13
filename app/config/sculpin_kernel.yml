@@ -10,7 +10,7 @@ sculpin_content_types:
   docs:
     type: path
     path: docs
-    permalink: pretty
+    permalink: :folder:basename/
 
   json:
     type: path

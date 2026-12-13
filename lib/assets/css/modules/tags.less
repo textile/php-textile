@@ -1,0 +1,30 @@
+/**
+ * Tags.
+ */
+.tags {
+    margin: 0;
+
+    &.tags--bigger .tag {
+        font-size: 0.75em;
+    }
+}
+
+/**
+ * Tag.
+ */
+.tag {
+    display: inline-block;
+    border-radius: @border-small-radius;
+    background: darken(@body-background, 5%);
+    color: darken(@brand-color, 40%);
+    font-size: 0.4em;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 0.5em;
+    line-height: 1;
+    vertical-align: middle;
+
+    &--deprecated {
+        color: #e78480;
+    }
+}

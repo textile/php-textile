@@ -84,7 +84,7 @@ readonly final class FormatDescriptionAction
     ): array {
         $replacements = [];
 
-        foreach ($document->xpath('file/class|file/interface|file/class/method') as $node) {
+        foreach ($document->xpath('file/class|file/interface|file/class/method|file/class/constant') as $node) {
             $fullName = (string) $node->full_name;
             $parts = \explode('\\', $fullName);
             $basename = \end($parts);

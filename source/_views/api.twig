@@ -23,58 +23,72 @@
     <div class="columns">
         <div class="side-navigation">
             <div class="context-navigation">
-                {% if interfaces %}
-                    <h3>Interfaces</h3>
+                {{ include('components/api/side-list.twig', {items: interfaces, title: 'Interfaces'}) }}
 
-                    <ul>
-                        {% for item in interfaces %}
-                            <li><a href="{{ item.url }}">{{ item.name }}</a></li>
-                        {% endfor %}
-                    </ul>
+                {% if page.type != 'class' %}
+                    {{ include('components/api/side-list.twig', {items: classes, title: 'Classes'}) }}
                 {% endif %}
 
-                {% if classes and page.type != 'class' %}
-                    <h3>Classes</h3>
-
-                    <ul>
-                        {% for item in classes %}
-                            <li><a href="{{ item.url }}">{{ item.name }}</a></li>
-                        {% endfor %}
-                    </ul>
-                {% endif %}
-
-                {% if constants %}
-                    <h3>Constants</h3>
-
-                    <ul>
-                        {% for item in constants %}
-                            <li><a href="{{ item.url }}">{{ item.name }}</a></li>
-                        {% endfor %}
-                    </ul>
-                {% endif %}
-
-                {% if methods %}
-                    <h3>Methods</h3>
-
-                    <ul>
-                        {% for item in methods %}
-                            <li><a href="{{ item.url }}">{{ item.name }}</a></li>
-                        {% endfor %}
-                    </ul>
-                {% endif %}
+                {{ include('components/api/side-list.twig', {items: constants, title: 'Constants'}) }}
+                {{ include('components/api/side-list.twig', {items: methods, title: 'Methods'}) }}
             </div>
         </div>
         <div class="main-content">
             <h1>{{ page.title }}</h1>
 
-            {% if page.description %}
-                <p class="description">{{ page.description }}</p>
+            <div class="subtitle-info">
+                {% if page.description %}
+                    <p class="description">{{ page.description }}</p>
+                {% endif %}
+
+                {% if page.tags %}
+                    <p class="tags tags--bigger">
+                        {% for item in page.tags %}
+                            {% if item.name == 'api' %}
+                                <span class="tag tag--api">Public API</span>
+                            {% endif %}
+
+                            {% if item.name == 'deprecated' %}
+                                <span class="tag tag--deprecated">Deprecated {{ item.description }}</span>
+                            {% endif %}
+
+                            {% if item.name == 'since' %}
+                                <span class="tag tag--since">Since {{ item.version }} {{ item.description }}</span>
+                            {% endif %}
+                        {% endfor %}
+                    </p>
+                {% endif %}
+            </div>
+
+            {% if page.signature %}
+                <pre class="language-php"><code>{{ page.signature }}</code></pre>
             {% endif %}
 
             {% block content %}{% endblock %}
 
+            {% if page.arguments %}
+                <h2>Parameters</h2>
+                <dl>
+                    {% for item in page.arguments %}
+                        <dt>{{ item.name }}</dt>
+
+                        {% if item.description %}
+                            <dd>{{ item.description }}</dd>
+                        {% endif %}
+
+                        {% if item.type %}
+                            <dd>Type: <code>{{ item.type }}</code></dd>
+                        {% endif %}
+
+                        {% if item.default %}
+                            <dd>Default: <code>{{ item.default }}</code></dd>
+                        {% endif %}
+                    {% endfor %}
+                </dl>
+            {% endif %}
+
             {% if page.return %}
-                <h2>Return</h2>
+                <h2>Returns</h2>
                 <p>
                     <code>{{ page.return.types|join('|') }}</code> {{ page.return.description }}
                 </p>

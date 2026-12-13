@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Netcarver\Textile\Website\Phpdoc;
 
-use Netcarver\Textile\Website\Phpdoc\Data\MethodArgument;
-use Netcarver\Textile\Website\Phpdoc\Data\MethodArgumentFactory;
 use SimpleXMLElement;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -16,7 +14,6 @@ readonly final class GeneratePagesAction
 {
     public function __construct(
         private FormatDescriptionAction $formatDescriptionAction,
-        private MethodArgumentFactory $methodArgumentFactory,
         private SanitizeFilePathAction $sanitizeFilePathAction,
         private Filesystem $filesystem,
         private BuildPageHeaderAction $buildPageHeaderAction,
@@ -185,9 +182,6 @@ readonly final class GeneratePagesAction
             (string) $method->docblock->{'long-description'}
         );
 
-        $parameters = $this->getParameterDefinitionList($arguments);
-        $tags = $this->getTags($method);
-
         $result = [
             $this->buildPageHeaderAction->execute([
                 'title' => \sprintf('%s::%s', $class->name, $method->name),
@@ -195,32 +189,20 @@ readonly final class GeneratePagesAction
                 'full_name' => (string) $method->full_name,
                 'parent' => (string) $class->full_name,
                 'description' => (string) $method->docblock->description,
-                'return' => $return,
+                'return' => $return ?: null,
+                'signature' => $this->getMethodSignature($class, $method, $arguments, $return['types'] ?? []),
+                'tags' => $this->getTags($method),
+                'arguments' => $arguments,
+                'api' => !!$method->xpath('docblock/tag[@name="api"]'),
+                'deprecated' => !!$method->xpath('docblock/tag[@name="deprecated"]')
+                    || !!$class->xpath('docblock/tag[@name="deprecated"]'),
                 ...$header,
                 ...$this->getNodeLinks($method),
             ]),
         ];
 
-        if ($tags) {
-            $result[] = $tags;
-        }
-
-        $result[] = \sprintf(
-            'bc(language-php). %s',
-            $this->getMethodSignature($class, $method, $arguments, $return['types'])
-        );
-
         if ($longDescription) {
             $result[] = $longDescription;
-        }
-
-        if ($parameters) {
-            $result[] = 'h2. Parameters';
-            $result[] = $parameters;
-        }
-
-        if ($return) {
-
         }
 
         $path = $this->getNodePagePath($method);
@@ -275,34 +257,25 @@ readonly final class GeneratePagesAction
     /**
      * @param SimpleXMLElement $node
      *
-     * @return string
+     * @return array
      */
-    private function getTags(SimpleXMLElement $node): string
+    private function getTags(SimpleXMLElement $node): array
     {
-        $result = [];
+        $tags = $node->xpath('docblock/tag[@name="deprecated"]|docblock/tag[@name="since"]');
 
-        $deprecated = $node->xpath('docblock/tag[@name="deprecated"]');
-
-        if (\count($deprecated)) {
-            $result[] = \sprintf('%%(deprecated)Deprecated %s%%', $deprecated[0]['description']);
-        }
-
-        $since = $node->xpath('docblock/tag[@name="since"]');
-
-        if (\count($since)) {
-            $result[] = \sprintf(
-                '%%(since)Since %s%%',
-                \implode(', ', \array_map(fn($tag) => $tag['version'], $since))
-            );
-        }
-
-        return \sprintf('p(tags). %s', \implode(' ', $result));
+        return \array_values(\array_map(static function ($tag) {
+            return [
+                'name' => (string) $tag['name'],
+                'version' => (string) $tag['version'],
+                'description' => (string) $tag['description'],
+            ];
+        }, $tags));
     }
 
     /**
      * @param SimpleXMLElement $method
      *
-     * @return MethodArgument[]
+     * @return array
      */
     private function getMethodArguments(SimpleXMLElement $method): array
     {
@@ -324,14 +297,12 @@ readonly final class GeneratePagesAction
             $default = (string) $argument->default;
 
             if ($name) {
-                $results[] = $this->methodArgumentFactory->create(
-                    $name,
-                    (string) ($types[$name] ?? $argument->type),
-                    $default === ''
-                        ? null
-                        : $default,
-                    $descriptions[$name] ?? '',
-                );
+                $results[] = [
+                    'name' => $name,
+                    'type' => (string) ($types[$name] ?? $argument->type),
+                    'default' =>  $default === '' ? null : $default,
+                    'description' => (string) ($descriptions[$name] ?? $argument->description),
+                ];
             }
         }
 
@@ -366,6 +337,7 @@ readonly final class GeneratePagesAction
     private function getMethodReturn(SimpleXMLElement $method): array
     {
         $return = $method->xpath('docblock/tag[@name="return"]');
+        $name = $method->getName();
 
         if (\count($return)) {
             $types = (string) $return[0]['type'];
@@ -384,52 +356,20 @@ readonly final class GeneratePagesAction
             ];
         }
 
-        return [
-            'description' => '',
-            'types' => ['mixed'],
-        ];
-    }
-
-    /**
-     * @param MethodArgument[] $arguments
-     *
-     * @return string
-     */
-    private function getParameterDefinitionList(array $arguments): string
-    {
-        $results = [];
-
-        foreach ($arguments as $argument) {
-            $type = $argument->getType();
-            $description = $argument->getDescription();
-            $default = $argument->getDefault();
-
-            $results[] = \sprintf(';(parameter-name) %s', $argument->getName());
-
-            if ($description) {
-                $results[] = \sprintf(':(parameter-description) %s', $description);
-            }
-
-            if ($type) {
-                $results[] = \sprintf(':(parameter-type) Type: @%s@', $type);
-            }
-
-            if ($default !== null) {
-                $results[] = \sprintf(':(parameter-default) Default: @%s@', $default);
-            }
-
-            if (\count($results) === 1) {
-                $results[] = ':(parameter-unknown) Unknown';
-            }
+        if ($name === 'constant') {
+            return [
+                'description' => '',
+                'types' => [(string) $method->value],
+            ];
         }
 
-        return \implode("\n", $results);
+        return [];
     }
 
     /**
      * @param SimpleXMLElement $class
      * @param SimpleXMLElement $method
-     * @param MethodArgument[] $arguments
+     * @param array $arguments
      * @param string[] $return
      *
      * @return string|null
@@ -455,18 +395,18 @@ readonly final class GeneratePagesAction
             $params = [];
 
             foreach ($arguments as $argument) {
-                if ($argument->getDefault() !== null) {
+                if (isset($argument['default'])) {
                     $params[] = \sprintf(
                         '[%s %s = %s]',
-                        $argument->getType(),
-                        $argument->getName(),
-                        $argument->getDefault()
+                        $argument['type'],
+                        $argument['name'],
+                        $argument['default']
                     );
                 } else {
                     $params[] = \sprintf(
                         '%s %s',
-                        $argument->getType(),
-                        $argument->getName(),
+                        $argument['type'],
+                        $argument['name'],
                     );
                 }
             }
@@ -477,13 +417,23 @@ readonly final class GeneratePagesAction
                 $params = \implode(', ', $params);
             }
 
+            if ($return) {
+                return \sprintf(
+                    '%s %s::%s(%s): %s',
+                    $method['visibility'] ?? 'public',
+                    $class->full_name,
+                    $method->name,
+                    $params,
+                    \implode('|', $return)
+                );
+            }
+
             return \sprintf(
-                '%s %s::%s(%s): %s',
+                '%s %s::%s(%s)',
                 $method['visibility'] ?? 'public',
                 $class->full_name,
                 $method->name,
-                $params,
-                \implode('|', $return)
+                $params
             );
         }
 

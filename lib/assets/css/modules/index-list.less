@@ -1,17 +1,25 @@
 /**
- * Scrollbars.
+ * Index list.
  */
-
 .index-list {
     list-style: none;
     padding: 0;
-
-    &__item > a {
-        display: block;
-        text-decoration: none;
-    }
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    margin: 2em 0 0 0;
 
     &__item-title {
-        display: block;
+        font-size: 1em;
+        margin: 0;
+
+        a {
+            text-decoration: none;
+        }
+    }
+
+    &__item-description {
+        color: darken(@text-color, 10%);
+        margin: 0;
     }
 }

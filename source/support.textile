@@ -4,7 +4,7 @@ title: Support
 section: support
 header: |
     <h1>Support</h1>
-    <p class="description">PHP-Textile is a free open source project run by volunteers. Private commercial support is not offered. Open source contributions and community help is welcomed.</p>
+    <p class="description">PHP-Textile is a free open source project run by volunteers. Private commercial support is not offered. Open source contributions and community help are welcomed.</p>
 ---
 
 h2. Getting in contact

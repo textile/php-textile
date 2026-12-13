@@ -1,0 +1,25 @@
+/**
+ * Search results.
+ */
+.search-results {
+    display: none;
+
+    &.show {
+        display: flex;
+    }
+}
+
+/**
+ * Search results summary.
+ */
+.search-results-summary {
+    color: darken(@text-color, 10%);
+    display: none;
+    border-bottom: 1px solid darken(@text-color, 10%);
+    margin: 2em 0 0 0;
+    padding-bottom: 1em;
+
+    &.show {
+        display: block;
+    }
+}

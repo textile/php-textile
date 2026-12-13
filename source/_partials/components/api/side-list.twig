@@ -1,0 +1,17 @@
+{% if items %}
+    {%  if title %}
+        <h3>{{ title }}</h3>
+    {% endif %}
+
+    <ul>
+        {% for item in items %}
+            <li{% if page.url == item.url %} class="active"{% endif %}>
+                <a href="{{ item.url }}">{{ item.name }}</a>
+
+                {% if item.deprecated %}
+                    <span class="tag tag--deprecated">Deprecated</span>
+                {%  endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}

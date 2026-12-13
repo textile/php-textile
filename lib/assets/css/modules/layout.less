@@ -55,13 +55,26 @@ main, footer {
         padding-left: 0;
 
         li {
-            padding-left: 0.8em;
+            display: flex;
+            align-items: center;
+            gap: 0.4em;
+            margin-left: -1.2em;
+
+            a {
+                text-decoration: none;
+                text-overflow: ellipsis;
+                overflow: hidden;
+
+                + span {
+                    margin-left: auto;
+                }
+            }
 
             &:before {
                 content: '\f10c';
                 font-family: FontAwesome;
                 display: inline-block;
-                margin-left: -1.6em;
+                min-width: 1.6em;
                 width: 1.6em;
                 line-height: 2;
                 font-size: 0.5em;
@@ -69,8 +82,19 @@ main, footer {
             }
 
             &.active:before {
+                color: @link-color;
                 content: '\f111';
+            }
+
+            &.active a {
+                color: @text-color;
             }
         }
     }
+}
+
+.subtitle-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 2em;
 }

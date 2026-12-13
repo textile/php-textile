@@ -8,15 +8,13 @@
     {% if classes %}
         <h2>Classes</h2>
 
-        <ul class="index-list">
+        <div class="index-list">
             {% for item in classes %}
-                <li class="index-list__item">
-                    <a href="{{ item.url }}">
-                        <strong class="index-list__item-title">{{ item.full_name }}</strong>
-                        <span class="description">{{ item.description }}</span>
-                    </a>
-                </li>
+                <article class="index-list__item">
+                    <h1 class="index-list__item-title"><a href="{{ item.url }}">{{ item.full_name }}</a></h1>
+                    <p class="index-list__item-description">{{ item.description }}</p>
+                </article>
             {% endfor %}
-        </ul>
+        </div>
     {% endif %}
 {% endblock %}
