@@ -1073,7 +1073,8 @@ class Parser
      *
      * The constructor's arguments allows configuring the target output
      * document type. To instruct the parser to return HTML5 markup
-     * instead of the default XHTML, set $doctype argument to 'html5':
+     * instead of the default XHTML, set the $doctype argument to
+     * {@see Parser::DOCTYPE_HTML5}:
      *
      * bc. use Netcarver\Textile\Parser;
      * $parser = new Parser(Parser::DOCTYPE_HTML5);
@@ -1370,16 +1371,21 @@ class Parser
      * Disables and enables images.
      *
      * If disabled, image tags are not generated. This option is ideal for
-     * minimalist output such as text-only comments.
+     * minimalist output such as text-only comments. By default, images
+     * are enabled. Passing false to the method will disable images:
      *
      * bc. $parser = new \Netcarver\Textile\Parser();
      * echo $parser
-     *     ->setImages(true)
+     *     ->setImages(false)
      *     ->parse('!image.png!');
      *
-     * Generates:
+     * The above would generate the following HTML, ignoring Textile image syntax:
      *
      * bc. <p>!image.png!</p>
+     *
+     * If images were enabled, the above would instead generate:
+     *
+     * bc. <p><img alt="" src="image.png" /></p>
      *
      * @param bool $enabled TRUE to enable, FALSE to disable
      * @return Parser This instance
@@ -1523,7 +1529,7 @@ class Parser
      * Enables raw blocks.
      *
      * When raw blocks are enabled, paragraph blocks wrapped in custom HTML-like
-     * tags  will not be parsed and are instead left as they are. This
+     * tags will not be parsed and are instead left as they are. This
      * feature is ignored in restricted parser mode.
      *
      * Paragraph blocks are considered as raw blocks, and they are skipped
@@ -1823,7 +1829,7 @@ class Parser
      *     ->parse('!images/image.jpg!');
      *
      * The above would prefix the linked images/image.jpg image with
-     * https://static.example.com/ base URL, generating in the following output:
+     * the given prefix, generating in the following output:
      *
      * bc. <p><img alt="" src="https://static.example.com/images/image.jpg" /></p>
      *
@@ -1871,7 +1877,7 @@ class Parser
      *     ->setLinkPrefix('https://example.com/')
      *     ->parse('"Hello":page');
      *
-     * The above would prefix the page link image with https://example.com/ base URL,
+     * The above would prefix the page link image with the given prefix,
      * generating in the following output:
      *
      * bc. <p><a href="https://example.com/page">Hello</a></p>
@@ -2186,9 +2192,7 @@ class Parser
      *
      * This method is deprecated, use {@see Parser::parse()} method with
      * {@see Parser::setRestricted()} and {@see Parser::setLite()} enabled, and
-     * {@see Parser::setImages()} disabled.
-     *
-     * This method's defaults are identical to:
+     * {@see Parser::setImages()} disabled. This method's defaults are identical to:
      *
      * bc. $parser = new \Netcarver\Textile\Parser();
      * echo $parser
