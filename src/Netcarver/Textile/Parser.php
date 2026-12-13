@@ -1913,7 +1913,7 @@ class Parser
     /**
      * Sets base relative image and link directory path.
      *
-     * This method been deprecated in favor of {@see Parser::setImagePrefix()}
+     * This method has been deprecated in favor of {@see Parser::setImagePrefix()}
      * and {@see Parser::setLinkPrefix()}, which allow setting different
      * prefixes for links and images.
      *
