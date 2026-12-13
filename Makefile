@@ -1,4 +1,4 @@
-.PHONY: all clean docker-build docker-images help lint lint-fix repl shell test test-static test-unit bump bump-dev process-reports
+.PHONY: all clean docker-build docker-images help lint lint-fix repl shell test test-smoke test-static test-unit bump bump-dev process-reports
 
 HOST_UID ?= `id -u`
 HOST_GID ?= `id -g`
@@ -21,6 +21,9 @@ lint-fix: vendor
 
 test: vendor
 	$(PHP) composer test
+
+test-smoke:
+	$(PHP) php test/smoke/zero-dependency.php
 
 test-static: vendor
 	$(PHP) composer test:static
@@ -66,10 +69,13 @@ help:
 	@echo "  Lint and fix code style"
 	@echo ""
 	@echo "  $$ make test"
-	@echo "  Run linter, static and unit tests"
+	@echo "  Run linter, smoke, static and unit tests"
 	@echo ""
 	@echo "  $$ make test-unit"
 	@echo "  Run unit tests"
+	@echo ""
+	@echo "  $$ make test-smoke"
+	@echo "  Run zero-dependency smoke test"
 	@echo ""
 	@echo "  $$ make test-static"
 	@echo "  Run static tests"

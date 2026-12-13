@@ -1,0 +1,42 @@
+name: Smoke test
+
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        type: choice
+        options:
+          - php_5_3
+          - php_5_6
+          - php_7_4
+          - php_8_1
+          - php_8_2
+          - php_8_3
+          - php_8_4
+          - php_8_5
+          - php_8_6
+        description: Image
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ${{ inputs.image }}
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Build image
+        run: make docker-build
+
+      - name: Run smoke tests
+        run: make test-smoke

@@ -7,10 +7,11 @@ RUN apt-get update && apt-get install -y \
     zip \
     wget
 
-RUN pecl install xdebug-3.4.0beta1
+COPY --from=composer:2.2 /usr/bin/composer /usr/bin/composer
+COPY --from=ghcr.io/php/pie:1.5-bin /pie /usr/bin/pie
 
-RUN docker-php-ext-enable xdebug
+RUN pie install xdebug/xdebug:3.5.3
 
-COPY --from=composer:2.8 /usr/bin/composer /usr/bin/composer
+RUN mkdir -p /.config/psysh && chmod 777 /.config/psysh
 
 WORKDIR /app

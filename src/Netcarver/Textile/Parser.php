@@ -1013,11 +1013,36 @@ class Parser
     protected $refIndex = 1;
 
     /**
-     * Stores references values.
+     * URL token reference index.
      *
-     * @var array<int|string, string>
+     * @var int
+     * @since 4.1.14
      */
-    protected $refCache = array();
+    protected $urlIndex = 1;
+
+    /**
+     * Stores URL references.
+     *
+     * @var array<string, array<string, string>>
+     * @since 4.1.14
+     */
+    protected $urlCache = array();
+
+    /**
+     * Tag token reference index.
+     *
+     * @var int
+     * @since 4.1.14
+     */
+    protected $tagIndex = 1;
+
+    /**
+     * Stores tag references.
+     *
+     * @var array<string, string>
+     * @since 4.1.14
+     */
+    protected $tagCache = array();
 
     /**
      * Matched open and closed quotes.
@@ -1148,6 +1173,7 @@ class Parser
             $this->ds = DIRECTORY_SEPARATOR;
         }
 
+        // @codeCoverageIgnoreStart
         if (php_sapi_name() === 'cli') {
             if (($cwd = getcwd()) !== false) {
                 $this->setDocumentRootDirectory($cwd);
@@ -1157,6 +1183,7 @@ class Parser
         } elseif (!empty($_SERVER['PATH_TRANSLATED'])) {
             $this->setDocumentRootDirectory($_SERVER['PATH_TRANSLATED']);
         }
+        // @codeCoverageIgnoreEnd
 
         $this->configure();
     }
@@ -2462,7 +2489,10 @@ class Parser
         $this->fn = array();
         $this->span_depth = 0;
         $this->refIndex = 1;
-        $this->refCache = array();
+        $this->urlIndex = 1;
+        $this->urlCache = array();
+        $this->tagIndex = 1;
+        $this->tagCache = array();
         $this->note_index = 1;
 
         if ($lite !== null) {
@@ -3129,9 +3159,11 @@ class Parser
         $lists = array();
         $litem = '';
 
+        // @codeCoverageIgnoreStart
         if ($lines === false) {
             return '';
         }
+        // @codeCoverageIgnoreEnd
 
         foreach ($lines as $line) {
             $match = preg_match(
@@ -3269,18 +3301,59 @@ class Parser
      *
      * @param string $tag The tag
      * @param string $in The input
+     * @param bool $extended Whether extended less restricted mode is used
      * @return string
      */
-    protected function doTagBr($tag, $in)
+    protected function doTagBr($tag, $in, $extended = false)
     {
-        return (string)preg_replace_callback(
-            '@<(?P<tag>'.preg_quote($tag).')'.
-            '(?P<atts>\s+[^>]*?|)>'.
-            '(?P<content>(?:(?!</\1>|<\1(?:\s+[^>]*?|)>).)*?)'.
-            '(?P<closetag></\1>)@s',
-            array($this, 'fBr'),
-            $in
-        );
+        $offset = 0;
+        $maximumOffset = strlen($in) - 1;
+
+        if ($maximumOffset >= 7) {
+            while (true) {
+                if ($offset >= $maximumOffset) {
+                    break;
+                }
+
+                $open = strpos($in, '<' . $tag, $offset);
+
+                if ($open === false) {
+                    break;
+                }
+
+                $start = strpos($in, '>', $open);
+
+                // No open tag, terminating.
+                if ($start === false) {
+                    break;
+                }
+
+                $end = strpos($in, '</' . $tag . '>', $start);
+
+                // No closing tag, terminating.
+                if ($end === false) {
+                    break;
+                }
+
+                $closing = strpos($in, '>', $end);
+                $content = substr($in, $start + 1, $end - $start - 1);
+                $before = substr($in, 0, $start + 1);
+                $after = substr($in, $end);
+                $endTagLength = $closing - $end;
+
+                if ($extended) {
+                    $content = $this->fPBr($content);
+                } else {
+                    $content = $this->fBr($content);
+                }
+
+                $offset = $start + strlen($content) + $endTagLength;
+                $in = $before . $content . $after;
+                $maximumOffset = max(0, strlen($in) - 1);
+            }
+        }
+
+        return $in;
     }
 
     /**
@@ -3291,14 +3364,13 @@ class Parser
      */
     protected function doPBr($in)
     {
-        return (string)preg_replace_callback(
-            '@<(?P<tag>p|h[1-6])'.
-            '(?P<atts>\s+[^>]*?|)>'.
-            '(?P<content>(?:(?!</\1>|<\1(?:\s+[^>]*?|)>).)*?)'.
-            '(?P<closetag></\1>)@s',
-            array($this, 'fPBr'),
-            $in
-        );
+        $tags = array('p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6');
+
+        foreach ($tags as $tag) {
+            $in = $this->doTagBr($tag, $in, true);
+        }
+
+        return $in;
     }
 
     /**
@@ -3308,46 +3380,44 @@ class Parser
      * start with a smiley or perhaps something like '#8 bolt...'
      * or '*** stars...'.
      *
-     * @param array<string|int, string> $m The input
+     * @param string $in The input
      * @return string
      */
-    protected function fPBr($m)
+    protected function fPBr($in)
     {
         if ($this->isLineWrapEnabled()) {
             // Replaces <br/>\n instances that are not followed by white-space,
             // or at end, with single LF.
-            $m['content'] = preg_replace(
+            $in = preg_replace(
                 "~<br[ ]*/?>{$this->regex_snippets['space']}*\n(?![{$this->regex_snippets['space']}|])~i",
                 "\n",
-                (string) $m['content']
+                (string) $in
             );
         }
 
         // Replaces those LFs that aren't followed by white-space, or at end, with <br /> or a space.
-        $m['content'] = preg_replace(
+        $in = preg_replace(
             "/\n(?![\s|])/",
             $this->isLineWrapEnabled() ? $this->getLineBreak() : ' ',
-            (string) $m['content']
+            (string) $in
         );
 
-        return '<'.$m['tag'].$m['atts'].'>'.$m['content'].$m['closetag'];
+        return (string) $in;
     }
 
     /**
      * Formats line breaks.
      *
-     * @param array<string|int, string> $m The input
+     * @param string $in The input
      * @return string
      */
-    protected function fBr($m)
+    protected function fBr($in)
     {
-        $content = preg_replace(
+        return (string) preg_replace(
             "@(.+)(?<!<br>|<br />|</li>|</dd>|</dt>)\n(?![\s|])@",
             $this->isLineWrapEnabled() ? '$1'.$this->getLineBreak() : '$1 ',
-            $m['content']
+            $in
         );
-
-        return '<'.$m['tag'].$m['atts'].'>'.$content.$m['closetag'];
     }
 
     /**
@@ -3367,9 +3437,11 @@ class Parser
 
         $textblocks = preg_split('/(\n{2,})/', $text, -1, PREG_SPLIT_DELIM_CAPTURE);
 
+        // @codeCoverageIgnoreStart
         if ($textblocks === false) {
             return '';
         }
+        // @codeCoverageIgnoreEnd
 
         $eatWhitespace = false;
         $whitespace = '';
@@ -3739,32 +3811,211 @@ class Parser
      */
     protected function spans($text)
     {
-        $span_tags = array_keys($this->span_tags);
-        $pnct = ".,\"'?!;:‹›«»„“”‚‘’";
         $this->span_depth++;
 
         if ($this->span_depth <= $this->max_span_depth) {
-            foreach ($span_tags as $tag) {
-                $tag = preg_quote($tag);
-                $text = (string)preg_replace_callback(
-                    "/
-                    (?P<before>^|(?<=[\s>$pnct\(])|[{[])
-                    (?P<tag>$tag)(?!$tag|{$this->regex_snippets['space']})
-                    (?P<atts>{$this->cls})
-                    (?!$tag)
-                    (?::(?P<cite>\S+[^$tag]{$this->regex_snippets['space']}))?
-                    (?P<content>
-                    (?:(?!$tag{$this->regex_snippets['space']}|{$this->regex_snippets['space']}$tag|{$tag}[}\]]).)+
-                    )
-                    (?P<end>[$pnct]*)
-                    $tag
-                    (?P<after>$|[\[\]}<]|(?=[$pnct]{1,2}[^0-9]|\s|\)))
-                    /x".$this->regex_snippets['mod'],
-                    array($this, "fSpan"),
-                    $text
+            $spanTags = array_keys($this->span_tags);
+            $m = array();
+            $brackets = array(
+                '}' => '{',
+                ']' => '[',
+                ')' => '(',
+            );
+
+            foreach ($spanTags as $tag) {
+                $regex = preg_quote($tag);
+
+                $components = preg_split(
+                    "/({$regex})/",
+                    $text,
+                    -1,
+                    PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY
                 );
+
+                // @codeCoverageIgnoreStart
+                if (!$components) {
+                    continue;
+                }
+                // @codeCoverageIgnoreEnd
+
+                $count = count($components);
+                $maxIndex = $count - 1;
+                $openIndex = null;
+                $closeIndex = null;
+                $before = '';
+                $after = '';
+
+                foreach ($components as $index => $component) {
+                    // This component is not a span tag, skip it.
+                    if ($component !== $tag) {
+                        continue;
+                    }
+
+                    // Get previous component.
+                    if ($index >= 1) {
+                        $previous = $components[$index - 1];
+                    } else {
+                        $previous = null;
+                    }
+
+                    // Get next component.
+                    if ($index < $maxIndex) {
+                        $next = $components[$index + 1];
+                    } else {
+                        $next = null;
+                    }
+
+                    // There is no content between the two matching tags, reset and use the current one as new opening.
+                    if ($openIndex !== null
+                        && $openIndex === $index - 1
+                    ) {
+                        $openIndex = null;
+                    }
+
+                    // Check whether this component could be an opening tag.
+                    if ($openIndex === null) {
+                        $before = '';
+
+                        if ($previous !== null && $previous !== '') {
+                            if (!preg_match(
+                                "/(?P<before>[\s>.,\"'?!;:‹›«»„“”‚‘’{\[\(])$/{$this->regex_snippets['mod']}",
+                                $previous,
+                                $m
+                            )) {
+                                continue;
+                            }
+
+                            $before = $m['before'];
+                        }
+
+                        $openIndex = $index;
+                        continue;
+                    }
+
+                    // Check if the span could be the closing span based on the surrounding content.
+                    if ($closeIndex === null) {
+                        $after = '';
+
+                        if ($next !== null && $next !== '') {
+                            if (!preg_match(
+                                "/^(?P<after>[\s<.,\"'?!;:‹›«»„“”‚‘’}\[\]\)])/{$this->regex_snippets['mod']}",
+                                $next,
+                                $m
+                            )) {
+                                continue;
+                            }
+
+                            $after = $m['after'];
+                        }
+
+                        $closeIndex = $index;
+                    }
+
+                    // We have a span with opening and closing, render the tag and replace the content in the
+                    // components.
+                    if ($closeIndex !== null) {
+                        // Build content from the encapsulated components.
+                        $content = join('', array_slice(
+                            $components,
+                            $openIndex + 1,
+                            $closeIndex - $openIndex - 1
+                        ));
+
+                        // Check whether the content is accepted.
+                        if (preg_match('/\n|^\s|\s$/', $content)) {
+                            $openIndex = null;
+                            $closeIndex = null;
+                            continue;
+                        }
+
+                        $attributes = '';
+                        $cite = '';
+                        $end = '';
+                        $lastCharacter = null;
+                        $openingBracket = null;
+                        $contentLength = strlen($content);
+
+                        if ($contentLength >= 1) {
+                            $lastCharacter = $content[strlen($content) - 1];
+                        }
+
+                        if (isset($brackets[$lastCharacter])) {
+                            $openingBracket = strrpos($content, $brackets[$lastCharacter]);
+                        }
+
+                        if ($openingBracket === 0) {
+                            $attributeSection = '';
+                        } elseif ($openingBracket) {
+                            $attributeSection = substr($content, 0, $openingBracket);
+                        } else {
+                            $attributeSection = $content;
+                        }
+
+                        // Parse attributes from the content.
+                        if ($attributeSection
+                            && preg_match(
+                                "/^
+                                (?P<atts>{$this->cls})
+                                (?::(?P<cite>\S+[^$tag]{$this->regex_snippets['space']}))?
+                                /x" . $this->regex_snippets['mod'],
+                                $attributeSection,
+                                $m
+                            )
+                        ) {
+                            $matchLength = strlen($m[0]);
+
+                            // Remove matched attributes from the content.
+                            if ($matchLength < strlen($content)) {
+                                $attributes = $m['atts'];
+                                $content = substr($content, $matchLength);
+                            }
+
+                            if (isset($m['cite'])) {
+                                $cite = $m['cite'];
+                            }
+                        }
+
+                        // Merge content into one component, content is parsed recursively.
+                        for ($i = $openIndex; $i <= $closeIndex; $i++) {
+                            $components[$i] = '';
+                        }
+
+                        // Remove before sequence from the previous component. It is now part of the span.
+                        if ($before !== '') {
+                            $components[$openIndex - 1] = substr(
+                                $components[$openIndex - 1],
+                                0,
+                                strlen($components[$index - 1]) - strlen($before)
+                            );
+                        }
+
+                        // Remove after sequence from the next component. It is now part of the span.
+                        if ($after !== '') {
+                            $components[$index + 1] = substr(
+                                $components[$index + 1],
+                                strlen($after)
+                            );
+                        }
+
+                        $components[$index] = $this->fSpan(array(
+                            'before' => $before,
+                            'tag' => $tag,
+                            'atts' => $attributes,
+                            'cite' => $cite,
+                            'content' => $content,
+                            'end' => $end,
+                            'after' => $after,
+                        ));
+
+                        $openIndex = null;
+                        $closeIndex = null;
+                    }
+                }
+
+                $text = join('', $components);
             }
         }
+
         $this->span_depth--;
         return $text;
     }
@@ -3806,15 +4057,15 @@ class Parser
      */
     protected function storeTags($opentag, $closetag = '')
     {
-        $tags = array();
+        $tags = array(
+            'open' => $this->uid.$this->tagIndex.':ospan ',
+            'close' => ' '.$this->uid.$this->tagIndex.':cspan',
+        );
 
-        $this->refCache[$this->refIndex] = $opentag;
-        $tags['open'] = $this->uid.$this->refIndex.':ospan ';
-        $this->refIndex++;
+        $this->tagIndex++;
 
-        $this->refCache[$this->refIndex] = $closetag;
-        $tags['close'] = ' '.$this->uid.$this->refIndex.':cspan';
-        $this->refIndex++;
+        $this->tagCache[$tags['open']] = $opentag;
+        $this->tagCache[$tags['close']] = $closetag;
 
         return $tags;
     }
@@ -3831,31 +4082,11 @@ class Parser
      */
     protected function retrieveTags($text)
     {
-        $text = (string)preg_replace_callback(
-            '/'.$this->uid.'(?P<token>[0-9]+):ospan /',
-            array($this, 'fRetrieveTags'),
-            $text
-        );
-
-        $text = (string)preg_replace_callback(
-            '/ '.$this->uid.'(?P<token>[0-9]+):cspan/',
-            array($this, 'fRetrieveTags'),
-            $text
-        );
+        if ($this->tagCache) {
+            return strtr($text, $this->tagCache);
+        }
 
         return $text;
-    }
-
-    /**
-     * Retrieves a tag from the tag cache.
-     *
-     * @param array<string|int, string> $m Options
-     * @return string
-     * @see Parser::retrieveTags()
-     */
-    protected function fRetrieveTags($m)
-    {
-        return $this->refCache[$m['token']];
     }
 
     /**
@@ -3989,12 +4220,14 @@ class Parser
             foreach ($items as $id) {
                 $out[] = '<sup><a href="#noteref'.$id.'">'. (($decode) ? $this->decodeHigh($i_) : $i_) .'</a></sup>';
                 if ($allow_inc) {
+                    // @codeCoverageIgnoreStart
                     if (function_exists('str_increment')) {
                         // @phpstan-ignore-next-line
                         $i_ = str_increment($i_);
                     } else {
                         $i_++;
                     }
+                    // @codeCoverageIgnoreEnd
                 }
             }
 
@@ -4225,9 +4458,11 @@ class Parser
         $mod = $this->regex_snippets['mod'];
         $slices = preg_split('/":(?='.$this->regex_snippets['char'].')/'.$mod, $text);
 
+        // @codeCoverageIgnoreStart
         if ($slices === false) {
             return '';
         }
+        // @codeCoverageIgnoreEnd
 
         if (count($slices) > 1) {
             // There are never any start of links in the last slice, so pop it
@@ -4351,9 +4586,11 @@ class Parser
                 $text
             );
 
+            // @codeCoverageIgnoreStart
             if ($prev === $text) {
                 break;
             }
+            // @codeCoverageIgnoreEnd
 
             $prev = $text;
         }
@@ -4671,8 +4908,12 @@ class Parser
             $type = 'url';
         }
 
-        $this->refCache[$this->refIndex] = $text;
-        return $this->uid.($this->refIndex++).':'.$type;
+        $referenceId = $this->uid.($this->urlIndex++).':'.$type;
+        $this->urlCache[$referenceId] = array(
+            'url' => $text,
+            'type' => $type,
+        );
+        return $referenceId;
     }
 
     /**
@@ -4687,32 +4928,23 @@ class Parser
      */
     protected function retrieveURLs($text)
     {
-        return (string)preg_replace_callback(
-            '/'.$this->uid.'(?P<token>[0-9]+):(?P<type>url|image)/',
-            array($this, 'retrieveURL'),
-            $text
-        );
-    }
+        $replacements = array();
 
-    /**
-     * Retrieves an URL from the shelf.
-     *
-     * @param array<string|int, string> $m Options
-     * @return string The URL
-     */
-    protected function retrieveURL($m)
-    {
-        if (!isset($this->refCache[$m['token']])) {
-            return '';
+        foreach ($this->urlCache as $referenceId => $item) {
+            $url = $item['url'];
+
+            if (isset($this->urlrefs[$url])) {
+                $url = $this->urlrefs[$url];
+            }
+
+            $replacements[$referenceId] = $this->rEncodeHTML($this->relURL($url, $item['type']));
         }
 
-        $url = $this->refCache[$m['token']];
-
-        if (isset($this->urlrefs[$url])) {
-            $url = $this->urlrefs[$url];
+        if ($replacements) {
+            return strtr($text, $replacements);
         }
 
-        return $this->rEncodeHTML($this->relURL($url, $m['type']));
+        return $text;
     }
 
     /**
@@ -5010,8 +5242,8 @@ class Parser
         if ($this->shelf) {
             do {
                 $old = $text;
-                $text = str_replace(array_keys($this->shelf), $this->shelf, $text);
-            } while ($text != $old);
+                $text = strtr($text, $this->shelf);
+            } while ($text !== $old);
         }
 
         return $text;
@@ -5229,9 +5461,11 @@ class Parser
         }
 
         // Fix: hackish -- adds a space if final char of text is a double quote.
+        // @codeCoverageIgnoreStart
         if (($text = preg_replace('/"\z/', "\" ", $text)) === null) {
             return '';
         }
+        // @codeCoverageIgnoreEnd
 
         $text = preg_split(
             "@(<[\w/!?].*>)@Us".$this->regex_snippets['mod'],
@@ -5240,9 +5474,11 @@ class Parser
             PREG_SPLIT_DELIM_CAPTURE
         );
 
+        // @codeCoverageIgnoreStart
         if ($text === false) {
             return '';
         }
+        // @codeCoverageIgnoreEnd
 
         $i = 0;
         $glyph_out = array();
@@ -5319,15 +5555,71 @@ class Parser
     protected function caps($line)
     {
         if ($this->symbols['caps'] !== false) {
-            $line = (string) preg_replace_callback(
-                '/('.$this->regex_snippets['space'].'|^|[>(;-])'.
-                '(['.$this->regex_snippets['abr'].']{3,})'.
-                '(['.$this->regex_snippets['nab'].']*)(?='.
-                $this->regex_snippets['space'].'|[[:punct:]]|<|$)'.
-                '/'.$this->regex_snippets['mod'],
-                array($this, 'fCaps'),
-                $line
+            $components = preg_split(
+                '/(['.$this->regex_snippets['abr'].']{3,})/'.$this->regex_snippets['mod'],
+                $line,
+                -1,
+                PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY
             );
+
+            if (!$components) {
+                return $line;
+            }
+
+            $count = count($components);
+            $maxIndex = $count - 1;
+            $isCaps = false;
+
+            foreach ($components as $index => &$component) {
+                $previousIsCap = $isCaps;
+
+                $isCaps = preg_match(
+                    '/^['.$this->regex_snippets['abr'].']{3,}$/'.$this->regex_snippets['mod'],
+                    $component
+                );
+
+                if ($isCaps) {
+                    if ($index > 0 && !$previousIsCap) {
+                        $previous = $components[$index - 1];
+
+                        if ($previous &&
+                            !preg_match(
+                                '/('.$this->regex_snippets['space'].'|[>(;-])$/'. $this->regex_snippets['mod'],
+                                $previous
+                            )
+                        ) {
+                            continue;
+                        }
+                    }
+
+                    if ($index < $maxIndex) {
+                        $next = $components[$index + 1];
+
+                        if ($next &&
+                            !preg_match(
+                                "/^(
+                                    [{$this->regex_snippets['nab']}]+{$this->regex_snippets['space']}
+                                    |{$this->regex_snippets['space']}
+                                    |[[:punct:]]
+                                    |<
+                                )/x". $this->regex_snippets['mod'],
+                                $next
+                            )
+                        ) {
+                            continue;
+                        }
+                    }
+
+                    $component = $this->fCaps(array(
+                        '',
+                        '',
+                        $component,
+                        '',
+                    ));
+                }
+            }
+
+            return join('', $components);
         }
 
         return $line;
