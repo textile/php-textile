@@ -1,0 +1,19 @@
+Span tag at the start of a line, after punctuation and a line break:
+  input: |
+    Hello,
+    *World*
+
+    Hello.
+    _World_
+
+    Hello!
+    %World%
+  expect: |
+    <p>Hello,<br />
+    <strong>World</strong></p>
+
+    <p>Hello.<br />
+    <em>World</em></p>
+
+    <p>Hello!<br />
+    <span>World</span></p>
