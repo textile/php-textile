@@ -2,7 +2,9 @@ h1. Changelog
 
 Here's a summary of changes in each release. The list doesn't include some small changes or updates to test cases.
 
-h2. Version 4.1.15 - upcoming
+h2. "Version 4.1.15 - 2026/12/15":https://github.com/textile/php-textile/releases/tag/v4.1.15
+
+* Fixed: Regression introduced in 4.1.14, where a span would following right after punctuation and line-break, would eat the line break and repat the punctuation ("#237":https://github.com/textile/php-textile/pull/237).
 
 h2. "Version 4.1.14 - 2026/12/15":https://github.com/textile/php-textile/releases/tag/v4.1.14
 
