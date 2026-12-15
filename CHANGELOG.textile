@@ -6,7 +6,7 @@ h2. Version 4.1.16 - upcoming
 
 h2. "Version 4.1.15 - 2026/12/15":https://github.com/textile/php-textile/releases/tag/v4.1.15
 
-* Fixed: Regression introduced in 4.1.14, where a span would following right after punctuation and line-break, would eat the line break and repat the punctuation ("#237":https://github.com/textile/php-textile/pull/237).
+* Fixed: Regression introduced in v4.1.14, where a span following right after a punctuation symbol and a line-break, would eat the line-break and repeat the punctuation ("#237":https://github.com/textile/php-textile/pull/237, thank you "BenMorel":https://github.com/BenMorel).
 
 h2. "Version 4.1.14 - 2026/12/15":https://github.com/textile/php-textile/releases/tag/v4.1.14
 
