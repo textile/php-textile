@@ -2,6 +2,8 @@ h1. Changelog
 
 Here's a summary of changes in each release. The list doesn't include some small changes or updates to test cases.
 
+h2. Version 4.1.15 - upcoming
+
 h2. "Version 4.1.14 - 2026/12/15":https://github.com/textile/php-textile/releases/tag/v4.1.14
 
 * This release contains optimizations and performance improvements, allowing processing of larger Textile documents.
