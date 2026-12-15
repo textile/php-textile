@@ -3878,7 +3878,7 @@ class Parser
 
                         if ($previous !== null && $previous !== '') {
                             if (!preg_match(
-                                "/(?P<before>[\s>.,\"'?!;:‹›«»„“”‚‘’{\[\(])$/{$this->regex_snippets['mod']}",
+                                "/(?P<before>[\s>.,\"'?!;:‹›«»„“”‚‘’{\[\(])$/D{$this->regex_snippets['mod']}",
                                 $previous,
                                 $m
                             )) {
