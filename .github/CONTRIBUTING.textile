@@ -46,6 +46,24 @@ $ make test-static
 
 Tests should pass before the changes can be merged to the codebase. If you create a pull requests that does not pass tests, CI will complain in the pull request thread. To get your changes merged, you should rework the code or tests until everything works smoothly.
 
+h2. Step debugging and using breakpoints
+
+The PHP image comes with Xdebug pre-installed, and Xdebug's configuration environment variables are transmitted from the host system into the container, which enables the use of breakpoints in your IDE. To configure Xdebug's debugger and breakpoint support, first create @.env@ file to the project's root directory with following type of contents:
+
+bc. XDEBUG_CONFIG="client_host=host.docker.internal client_port=9003 log=/tmp/xdebug.log"
+XDEBUG_MODE=debug
+PHP_IDE_CONFIG="serverName=php-textile"
+XDEBUG_TRIGGER=yes
+
+Adjust the included @client_host@ hostname to match your system. The @client_host@ should be the address where your IDE is running and must be reachable from within the container. The above example uses WSL2 as the Docker backend, and thus it uses the built in @host.docker.internal@ hostname, which resolves to the host system. After you have configured the container side, then in your IDE of choice, configure matching debugger connection settings:
+
+* Create a new Xdebug debugging server with @php-textile@ as it's accepted name.
+* Set IDE's Xdebug port as 9003.
+* Allow remote connections, if they are disabled.
+* Configure path mappings. The project directory is located in @/app@ inside the container, so the local project root directory should be set to map to @/app@.
+
+Then in your IDE, enable debugging connections, add a breakpoint to a some source code file and execute some code inside the container. When you run something with the included REPL, or execute unit tests, it will trigger the breakpoint, displaying information in your IDE.
+
 h2. Running tests on different PHP versions and platforms
 
 The project comes with multiple different PHP versions that can be used to run the test suite. To run tests on different PHP version, first build the target image and then run tests using it:

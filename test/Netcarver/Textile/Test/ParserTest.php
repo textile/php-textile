@@ -309,6 +309,22 @@ class ParserTest extends TestCase
         );
     }
 
+    public function testSpanWithLongStyles()
+    {
+        $input = '_{animation: '. str_repeat('a', 3000) . ' 0.5s}Content_';
+        $expect = '<p><em style="animation: '. str_repeat('a', 3000) . ' 0.5s;">Content</em></p>';
+
+        $this->assertSame(
+            $expect,
+            $this->parser->parse($input)
+        );
+
+        $this->assertSame(
+            '<p><em>Content</em></p>',
+            $this->parser->setRestricted(true)->parse($input)
+        );
+    }
+
     public function testLongParagraphWithManyRawBrTags()
     {
         $input = '_emphasis_' . str_repeat('<br>', 5000) . '*strong*';
