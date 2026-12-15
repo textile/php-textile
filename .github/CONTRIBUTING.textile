@@ -53,6 +53,11 @@ The project comes with multiple different PHP versions that can be used to run t
 bc. $ make docker-build IMAGE=php_8_3
 $ make test IMAGE=php_8_3
 
+Note that old PHP versions might not be supported by the test suite and it's dependencies. You can still run smoke tests, which do not have any external dependencies:
+
+bc. $ make docker-build IMAGE=php_5_6
+make test-smoke IMAGE=php_5_6
+
 List of available images can be found by running:
 
 bc. $ make docker-images

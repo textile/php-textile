@@ -37,6 +37,7 @@
     "scripts": {
         "test": [
             "@composer lint",
+            "@composer test:smoke",
             "@composer test:static",
             "@composer test:unit"
         ],
@@ -45,6 +46,7 @@
         "lint": "phpcs",
         "lint-fix": "phpcbf",
         "repl": "psysh",
+        "test:smoke": "@php ./test/smoke/zero-dependency.php",
         "test:static": "phpstan analyse --level 8 src",
         "test:unit": "XDEBUG_MODE=coverage phpunit"
     },

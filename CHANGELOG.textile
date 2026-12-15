@@ -4,6 +4,12 @@ Here's a summary of changes in each release. The list doesn't include some small
 
 h2. Version 4.1.14 - upcoming
 
+* This release contains optimizations and performance improvements, allowing processing of larger Textile documents.
+* Improve processing of larger individual paragraphs with reduced server load. Historically, PHP-Textile parses given documents one paragraph block at a time. Previously, individual paragraph block could only be so long, until the regular expression based parsing system would swallow the paragraph block due to it's length, rendering it as a set of empty paragraph tags. Now individual paragraph can be tens of thousands of words long, with thousands of span tags.
+* Span tag parsing no longer uses individual complex regular expression, but scans document lines for potential candidates and evaluates each one-by-one, avoiding issues with regular expression capture, lookahead and lookbehind limits.
+* Shelving and shelf retrieval post-pass no longer uses regular expressions, but strict token replacements. This improves performance if the document contains thousands of shelved tokens, such as URLs or span tags' HTML fragments.
+* Line-break post pass' enclosing HTML element lookup no longer uses regular expressions, but simplified tag-pair token scanning.
+
 h2. "Version 4.1.13 - 2026/12/04":https://github.com/textile/php-textile/releases/tag/v4.1.13
 
 * Fix closing span tag handling regression introduced in PHP-Textile version 4.1.10. If a line contains two or more instances of the same span tag, the span tag will terminate on the next closing tag instance, rather than on the first one, like it did before version 4.1.10 (closes "#235":https://github.com/textile/php-textile/issues/235).

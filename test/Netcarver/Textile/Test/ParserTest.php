@@ -246,8 +246,10 @@ class ParserTest extends TestCase
     public function testParsingDeeplyNestedSpans()
     {
         $input = str_repeat('*_@[]"', 15400);
+        $expect = '<p>' . str_repeat('*_@[]&#8221;', 15400) . '</p>';
 
-        $this->assertIsString(
+        $this->assertSame(
+            $expect,
             $this->parser->parse($input)
         );
     }
@@ -255,9 +257,89 @@ class ParserTest extends TestCase
     public function testLongUppercaseWordLine()
     {
         $input = str_repeat('ABCD ', 32000);
+        $expect = '<p>' . str_repeat('<span class="caps">ABCD</span> ', 32000) . '</p>';
 
-        $this->assertIsString(
+        $this->assertSame(
+            $expect,
             $this->parser->parse($input)
+        );
+    }
+
+    public function testSingleLongUppercaseWord()
+    {
+        $input = str_repeat('A', 32000);
+        $expect = '<p><span class="caps">' . str_repeat('A', 32000) . '</span></p>';
+
+        $this->assertSame(
+            $expect,
+            $this->parser->parse($input)
+        );
+    }
+
+    public function testOpenSpanWithLongGlyphString()
+    {
+        $input = '_' . str_repeat(',', 60000);
+        $expect = '<p>_' . str_repeat(',', 60000) . '</p>';
+
+        $this->assertSame(
+            $expect,
+            $this->parser->parse($input)
+        );
+    }
+
+    public function testLongParagraphWithManySpans()
+    {
+        $input = str_repeat('*strong* ', 5000) . '_emphasis_';
+        $expect = '<p>' . str_repeat('<strong>strong</strong> ', 5000) . '<em>emphasis</em></p>';
+
+        $this->assertSame(
+            $expect,
+            $this->parser->parse($input)
+        );
+    }
+
+    public function testLongParagraphWithManyLines()
+    {
+        $input = str_repeat("line\n", 5000) . '*strong*';
+        $expect = '<p>' . str_repeat("line<br />\n", 5000) . '<strong>strong</strong></p>';
+
+        $this->assertSame(
+            $expect,
+            $this->parser->parse($input)
+        );
+    }
+
+    public function testLongParagraphWithManyRawBrTags()
+    {
+        $input = '_emphasis_' . str_repeat('<br>', 5000) . '*strong*';
+        $expect = '<p><em>emphasis</em>' . str_repeat("<br />\n", 5000) . '<strong>strong</strong></p>';
+
+        $this->assertSame(
+            $expect,
+            $this->parser->parse($input)
+        );
+    }
+
+    public function testParseEmptyInput()
+    {
+        $this->assertSame(
+            '',
+            $this->parser->parse('')
+        );
+    }
+
+    public function testDisableCaps()
+    {
+        $input = 'ABC';
+
+        $this->assertSame(
+            '<p><span class="caps">ABC</span></p>',
+            $this->parser->parse($input)
+        );
+
+        $this->assertSame(
+            '<p>ABC</p>',
+            $this->parser->setSymbol('caps', false)->parse($input)
         );
     }
 }
