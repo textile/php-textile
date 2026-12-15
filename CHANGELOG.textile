@@ -2,7 +2,7 @@ h1. Changelog
 
 Here's a summary of changes in each release. The list doesn't include some small changes or updates to test cases.
 
-h2. Version 4.1.14 - upcoming
+h2. "Version 4.1.14 - 2026/12/15":https://github.com/textile/php-textile/releases/tag/v4.1.14
 
 * This release contains optimizations and performance improvements, allowing processing of larger Textile documents.
 * Improve processing of larger individual paragraphs with reduced server load. Historically, PHP-Textile parses given documents one paragraph block at a time. Previously, individual paragraph block could only be so long, until the regular expression based parsing system would swallow the paragraph block due to it's length, rendering it as a set of empty paragraph tags. Now individual paragraph can be tens of thousands of words long, with thousands of span tags.
