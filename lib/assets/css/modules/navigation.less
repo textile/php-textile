@@ -1,8 +1,7 @@
 /**
  * Top navigation bar.
  */
-
-.header {
+.navigation {
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 0.05em 0.2em rgba(0, 0, 0, 0.1);
     position: absolute;
     top: 0;
@@ -11,11 +10,8 @@
     background: darken(@body-background, 5%);
     z-index: 5;
     padding: 0 10%;
-
-    header {
-        display: flex;
-        column-gap: 2em;
-    }
+    display: flex;
+    column-gap: 2em;
 
     h1 {
         font-size: 1em;
@@ -23,15 +19,11 @@
         margin-top: 0;
         white-space: nowrap;
 
-        img {
-            border: 0;
-            width: auto;
-            height: 1.2em;
-            padding: 0;
-            vertical-align: middle;
-            display: inline-block;
-            margin-right: 1em;
-            fill-color: @brand-color;
+        a {
+            background: url(../logo.svg) no-repeat 0 50%;
+            background-size: 64px 64px;
+            min-height: calc(64px + 1em);
+            padding-left: calc(64px + 1em);
         }
     }
 
@@ -61,10 +53,6 @@
             display: inline-block;
             margin: 0;
 
-            &.active a {
-                box-shadow: inset 0 -0.5em 0 @brand-color;
-            }
-
             a {
                 margin: 0 1em 0 0;
 
@@ -76,17 +64,21 @@
         }
     }
 
-    .socials {
+    .active a {
+        box-shadow: inset 0 -0.25em 0 @brand-color;
+    }
+
+    &__secondary {
         margin-left: auto;
+    }
+
+    &-opened & {
+        display: flex;
+        position: fixed;
     }
 }
 
-.menu-opened .header {
-    display: block;
-    position: fixed;
-}
-
-.menu-toggle {
+.navigation-toggle {
     user-select: none;
     display: none;
     position: fixed;
@@ -99,7 +91,7 @@
     text-align: center;
     width: 10%;
 
-    &.show {
+    &--show {
         display: block;
     }
 
@@ -112,9 +104,24 @@
         border-radius: 0 0 0.25em 0.25em;
         padding: 0.4125em 0.5em;
         transition: padding 0.5s;
+
+        .navigation-opened & {
+            padding-top: 5.250em;
+        }
     }
 }
 
-.menu-opened .menu-toggle a {
-    padding-top: 5.250em;
+@media screen and (width < 1097px) {
+    .navigation h1 a {
+        padding: 0;
+        min-width: 64px;
+        width: 64px;
+        text-indent: -9000px;
+    }
+}
+
+@media screen and (width < 861px) {
+    .navigation {
+        padding: 0 1em;
+    }
 }

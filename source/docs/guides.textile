@@ -1,0 +1,12 @@
+---
+layout: docs/index
+title: Guides
+section: docs
+header: |
+    <h1>Guides</h1>
+    <p class="description">Got things started with PHP-Textile? Here are more in-depth articles and guides.</p>
+use:
+    - docs
+filter:
+    group: guides
+---

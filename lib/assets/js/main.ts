@@ -1,8 +1,8 @@
 import '../css/main.less';
-import '../img/textile-logomark.svg?no-inline';
-import {searchForm} from './component/search';
-import {syntaxHighlighting} from './component/syntax-highlighting';
-import {pinNavigation} from './component/pin-navigation';
+import '../img/logo.svg?no-inline';
+import { searchForm } from './component/search';
+import { syntaxHighlighting } from './component/syntax-highlighting';
+import { pinNavigation } from './component/pin-navigation';
 
 const init = async () => {
     searchForm();

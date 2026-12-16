@@ -2,13 +2,19 @@
 layout: base
 title: Documentation
 section: docs
-header: <h1>Documentation</h1>
+header: |
+    <h1>Documentation</h1>
+    <p class="description">Documentation and information about PHP-Textile and it's usage.</p>
 ---
 
 h2. Getting started
 
-For getting things rolling, see "Getting started":/docs/getting-started/.
+For getting things rolling, see "Getting started":docs/getting-started/, and "Guides":docs/guides/ for further topics.
 
 h2. API documentation
 
 See "API documentation":/docs/api/.
+
+h2. Textile markup language
+
+For Textile markup language reference, see "textile-lang.com":https://textile-lang.com/.

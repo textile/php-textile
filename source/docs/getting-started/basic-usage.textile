@@ -1,17 +1,27 @@
 ---
 layout: docs
 title: Basic usage
+description: Using PHP-Textile library in a project
 section: docs
-id: basic-usage
+ownid: basic-usage
+group: getting-started
+order: 40
+use:
+    - docs
 ---
 
 PHP-Textile parser can be accessed through the "\Netcarver\Textile\Parser":/docs/api/netcarver/textile/parser/ class.
 The class is highly configurable, and actual parsing happens with the "parse":/docs/api/netcarver/textile/parser/parse/
-method. Check out the "API documentation":/docs/api/ for more information about the library.
-Basic parsing would be done like so:
+method. Check out the "API documentation":/docs/api/ for more information about the library. Basic parsing would be
+done like so:
 
 bc(language-php). $parser = new \Netcarver\Textile\Parser();
 echo $parser->parse('h1. Hello World!');
+
+The above would parse the given Textile input in full unrestricted feature mode, printing out the following
+well-formed HTML:
+
+bc(language-html). <h1>Hello World!</h1>
 
 If you are using PHP-Textile to format untrusted user-supplied input, blog comments for instance, use the
 "setRestricted":/docs/api/netcarver/textile/parser/setrestricted/ method to turn on restricted parser mode,

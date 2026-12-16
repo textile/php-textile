@@ -1,15 +1,12 @@
 ---
-layout: docs
+layout: docs/index
 title: Getting started
 section: docs
-crumbs:
-    - url: docs/
-      title: Documentation
-    - title: Getting started
+use:
+    - docs
+filter:
+    group: getting-started
+header: |
+    <h1>Getting started</h1>
+    <p class="description">To get started using <strong>PHP-Textile</strong>, first check that your server environment meets the necessary, but basic, <a href="docs/getting-started/requirements">requirements</a>. For installation instructions, see <a href="docs/getting-started/install">installing</a> and <a href="docs/getting-started/setting-up/">setting up</a>. For quick usage instructions, see <a href="docs/getting-started/basic-usage/">basic usage</a> or full <a href="docs/api"><span class="caps">API</span> documentation</a>.</p>
 ---
-
-To get started using *PHP-Textile*, first check that your server environment meets the necessary, but basic,
-"requirements":/docs/getting-started/requirements. For installation instructions, see
-"installing":/docs/getting-started/install and "setting up":/docs/getting-started/setting-up/. For quick
-usage instructions, see "basic usage":/docs/getting-started/basic-usage/ or full
-"API documentation":/docs/api.

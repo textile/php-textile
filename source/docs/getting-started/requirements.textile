@@ -1,13 +1,26 @@
 ---
 layout: docs
 title: Requirements
+description: Base system requirements from the PHP runtime
 section: docs
-id: requirements
+ownid: requirements
+group: getting-started
+order: 10
+use:
+    - docs
 ---
 
-PHP-Textile library requires:
+PHP-Textile library does not have any hard requirements, and can be run in all sorts for host platforms
+and PHP runtimes. The library has zero 3rd-party dependencies, and drives to be compatible with all
+frameworks, projects and major PHP versions and runtimes.
+
+h2. Minimum requirements
+
+The minimum requirements are:
 
 * PHP 5.3.0 or newer. PHP 8.3.0 or newer is recommended.
+
+h2. Recommended
 
 Optional, but highly recommended:
 

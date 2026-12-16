@@ -1,16 +1,41 @@
 import Fuse from 'fuse.js'
 
 /**
+ * Search result.
+ */
+interface SearchResult {
+    /**
+     * Result title.
+     */
+    title: string
+
+    /**
+     * Result page URL.
+     */
+    url: string
+
+    /**
+     * Description.
+     */
+    description?: string
+
+    /**
+     * An array of keywords.
+     */
+    keywords?: string[]
+}
+
+/**
  * Stores search index data.
  */
-let searchIndex: Fuse|null = null;
+let searchIndex: Fuse<SearchResult> | null = null;
 
 /**
  * Returns fuse index.
  */
-const getFuseIndex = async (): Promise<Fuse> => {
+const getFuseIndex = async (): Promise<Fuse<SearchResult>> => {
     if (searchIndex === null) {
-        const index = document.querySelector('.search-form')?.dataset.url;
+        const index = document.querySelector<HTMLFormElement>('.search-form')?.dataset.url;
         let data = [];
 
         if (index) {
@@ -67,16 +92,16 @@ const render = async (term: string) => {
             item.innerHTML = `<h1 class="index-list__item-title"><a></a></h1>
                 <p class="index-list__item-description"></p>`;
 
-            const title = item.querySelector('.index-list__item-title a');
+            const title = item.querySelector<HTMLAnchorElement>('.index-list__item-title a');
 
             if (title) {
                 title.innerText = result.item.title;
                 title.setAttribute('href', result.item.url);
             }
 
-            const description = item.querySelector('.index-list__item-description');
+            const description = item.querySelector<HTMLElement>('.index-list__item-description');
 
-            if (description) {
+            if (description && result.item.description) {
                 description.innerText = result.item.description;
             }
 
@@ -100,13 +125,13 @@ const render = async (term: string) => {
             document.querySelector('.search-results-summary')?.classList.add('show');
             resultsContainer.classList.add('show');
 
-            const count = document.querySelector('.search-results-summary__count');
+            const count = document.querySelector<HTMLElement>('.search-results-summary__count');
 
             if (count) {
-                count.innerText = results.length;
+                count.innerText = String(results.length);
             }
 
-            const query = document.querySelector('.search-results-summary__query');
+            const query = document.querySelector<HTMLElement>('.search-results-summary__query');
 
             if (query) {
                 query.innerText = term;
@@ -118,7 +143,7 @@ const render = async (term: string) => {
 /**
  * Gets search term.
  */
-const getSearchTerm = (): string|null => {
+const getSearchTerm = (): string | null => {
     const search = document.location.search;
 
     if (search) {
@@ -156,30 +181,32 @@ export const searchForm = async () => {
     }
 
     for (const form of forms) {
-        const input = form.querySelector('input[name=q]');
+        const input = form.querySelector<HTMLInputElement>('input[name=q]');
 
-        if (term !== null && input && input.value === '') {
-            input.value = term;
+        if (input) {
+            if (term !== null && input.value === '') {
+                input.value = term;
+            }
+
+            input.addEventListener('input', async (e) => {
+                render(input?.value || '');
+            });
+
+            input.addEventListener('change', async (e) => {
+                render(input?.value || '');
+                setSearchTerm(input?.value || '');
+            });
+
+            form.addEventListener('reset', async (e) => {
+                render('');
+                setSearchTerm('');
+            });
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                render(input?.value || '');
+                setSearchTerm(input?.value || '');
+            });
         }
-
-        input.addEventListener('input', async (e) => {
-            render(input?.value || '');
-        });
-
-        input.addEventListener('change', async (e) => {
-            render(input?.value || '');
-            setSearchTerm(input?.value || '');
-        });
-
-        form.addEventListener('reset', async (e) => {
-            render('');
-            setSearchTerm('');
-        });
-
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            render(input?.value || '');
-            setSearchTerm(input?.value || '');
-        });
     }
 };

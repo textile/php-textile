@@ -1,14 +1,15 @@
 {
     "compilerOptions": {
-        "rootDir": "src",
+        "rootDir": ".",
         "outDir": "dist",
         "strict": true,
         "target": "es6",
         "module": "commonjs",
         "sourceMap": true,
         "esModuleInterop": true,
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "declaration": true,
-        "resolveJsonModule": true
+        "resolveJsonModule": true,
+        "noUncheckedSideEffectImports": false
     }
 }

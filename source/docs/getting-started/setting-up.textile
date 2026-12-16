@@ -1,8 +1,13 @@
 ---
 layout: docs
 title: Setting up
+description: Setting up autoloader
 section: docs
-id: setting-up
+ownid: setting-up
+group: getting-started
+order: 30
+use:
+    - docs
 ---
 
 After you have installed PHP-Textile with Composer, it is ready to be used. If you are working on existing

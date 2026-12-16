@@ -11,6 +11,8 @@ PHP runtime or the host system.
 
 h1. What is Textile?
 
+p(description). Short summary about Textile markup language
+
 p. Textile is a humane web text generator that takes lightweight, readable, plaintext-like markup language and converts
 it into well-formed HTML. The language has been around since 2002. **PHP-Textile** implements it's full specification,
 supporting all of it's features.

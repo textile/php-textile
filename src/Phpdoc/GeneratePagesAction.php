@@ -147,7 +147,7 @@ readonly final class GeneratePagesAction
         if ($path) {
             $this->filesystem->dumpFile(
                 $outputDirectory . '/' . $path,
-                \implode("\n\n", $result)."\n"
+                \implode("\n\n", $result) . "\n"
             );
         }
     }
@@ -210,7 +210,7 @@ readonly final class GeneratePagesAction
         if ($path) {
             $this->filesystem->dumpFile(
                 $outputDirectory . '/' . $path,
-                implode("\n\n", $result)."\n"
+                implode("\n\n", $result) . "\n"
             );
         }
     }
@@ -300,7 +300,7 @@ readonly final class GeneratePagesAction
                 $results[] = [
                     'name' => $name,
                     'type' => (string) ($types[$name] ?? $argument->type),
-                    'default' =>  $default === '' ? null : $default,
+                    'default' => $default === '' ? null : $default,
                     'description' => (string) ($descriptions[$name] ?? $argument->description),
                 ];
             }
@@ -345,7 +345,7 @@ readonly final class GeneratePagesAction
 
             if ($types !== '') {
                 $types = \array_map(
-                    fn ($type) => $this->normalizeReturnType($method, $type),
+                    fn($type) => $this->normalizeReturnType($method, $type),
                     \explode('|', $types)
                 );
             }
@@ -384,7 +384,7 @@ readonly final class GeneratePagesAction
 
         if ($name === 'constant') {
             return \sprintf(
-                '%s %s = %s',
+                '%s const %s = %s',
                 $method['visibility'] ?? 'public',
                 $method->full_name,
                 $method->value

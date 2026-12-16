@@ -1,0 +1,21 @@
+{% extends "base.twig" %}
+
+{% set items = data.docs|filter(item => item.group == page.filter.group)|sort((a, b) => a.order <=> b.order) %}
+
+{% block content_wrapper %}
+    {% block content %}{% endblock %}
+
+    {% if items %}
+        <h2>Index</h2>
+        <div class="index-list">
+            {% for item in items %}
+                <article class="index-list__item">
+                    <h1 class="index-list__item-title"><a href="{{ item.url }}">{{ item.title }}</a></h1>
+                    {% if item.description %}
+                        <p class="index-list__item-description">{{ item.description }}</p>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

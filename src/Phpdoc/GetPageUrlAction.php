@@ -32,7 +32,7 @@ readonly final class GetPageUrlAction
             );
 
             if ($name) {
-                return \sprintf('docs/api/%s', $name);
+                return \sprintf('docs/api/%s/', $name);
             }
         }
 

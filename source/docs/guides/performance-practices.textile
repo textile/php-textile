@@ -1,0 +1,45 @@
+---
+layout: docs
+title: Performance practices
+description: Considerations for performance optimizations
+section: docs
+ownid: performance-practices
+group: guides
+order: 10
+use:
+    - docs
+---
+
+p(description). Considerations for performance optimizations
+
+While PHP-Textile is efficient and fast, consider caching the generated resulting HTML markup,
+rather than generating it again on-demand on each request. You could store both the original Textile
+document, so that it can be referenced when the content needs to be edited, and the resulting
+generated HTML markup, so that it does not need to be generated again on-demand. After all, the
+original Textile markup needs to be parsed only if the content changes. If the Textile document stays
+same, the resulting generated HTML would also be the same.
+
+h2. Immutability
+
+You can safely re-use the same generated HTML result. The generated HTML is safe to serve to multiple
+users, and contains no embedded unique identifiable information about the generation process. For
+the same Textile document, between generations, the only things that will change are the pseudo-randomly
+generated footnote reference links, and if linked external images have changed, the image's potential
+embededded pixel dimensions.
+
+Internally, in the PHP-Textile project we up keep immutability by running all changes and released versions
+against comprehensive set of fixture tests, that try to ensure to our best ability that the generated
+HTML stays same, and does not change between parsing runs, or minor and patch releases.
+
+h2. Implementation options
+
+For storing the result, you have many options and what best suites your case, can vary. One simple
+way could be to just leave it to a caching proxy server, where the cache is invalidated when the
+content changes and then the resulting generated HTML is cached. This way the generation would
+happen once on the first request, where the cache is generated, or when the cache is pre-warmed.
+
+One other option, would be to do the Textile markup parsing when the content is being saved to the
+database. During the saving process, the generated HTML could be saved along side the original
+Textile markup. Saving the original Textile allows you to reference it, if the content need to
+be edited later on, and you can serve the pre-generated HTML from your database without having
+to do generation on-demand.
