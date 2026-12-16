@@ -2,14 +2,46 @@ Ampersand is considered part of the URL in restricted mode:
   setup:
     - setRestricted: true
   input: |
-    "text":http://example.com/?a=1&
+    "text":https://example.com/?a=1&
+    
+    "text":https://example.com/?a=1&&
+
+    "text":https://example.com/?a=1&!
+
+    "text":https://example.com/?a=1!&!
+
+    "text":https://example.com/?a=1!&;
 
   expect: |
-    <p><a href="http://example.com/?a=1&amp;">text</a></p>
+    <p><a href="https://example.com/?a=1&amp;">text</a></p>
+    
+    <p><a href="https://example.com/?a=1&amp;&amp;">text</a></p>
+
+    <p><a href="https://example.com/?a=1&amp;">text</a>!</p>
+
+    <p><a href="https://example.com/?a=1!&amp;">text</a>!</p>
+
+    <p><a href="https://example.com/?a=1!&amp;">text</a>;</p>
 
 Ampersand is considered part of the URL in unrestricted mode:
   input: |
-    "text":http://example.com/?a=1&
+    "text":https://example.com/?a=1&
+
+    "text":https://example.com/?a=1&&
+
+    "text":https://example.com/?a=1&!
+
+    "text":https://example.com/?a=1!&!
+
+    "text":https://example.com/?a=1!&;
 
   expect: |
-    <p><a href="http://example.com/?a=1&amp;">text</a></p>
+    <p><a href="https://example.com/?a=1&amp;">text</a></p>
+
+    <p><a href="https://example.com/?a=1&amp;&amp;">text</a></p>
+
+    <p><a href="https://example.com/?a=1&amp;">text</a>!</p>
+
+    <p><a href="https://example.com/?a=1!&amp;">text</a>!</p>
+
+    <p><a href="https://example.com/?a=1!&amp;">text</a>;</p>
