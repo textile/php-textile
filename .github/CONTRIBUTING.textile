@@ -35,7 +35,7 @@ h2. Versioning
 * Minor versions can add backwards-compatible features and changes.
 * Patch versions should only contain fixes.
 
-Keep backwards compatibility in mind when you do changes to the Textile language, its processing or to the application interface.
+Keep backwards compatibility in mind when you do changes to the Textile language, its processing or to the application interface. In the source code, members of public facing API are marked with ==@api== annotations. Anything, such as a method, without the annotation, is not considered part of the public API and does not need to maintain backwards compatibility across minor or patch versions.
 
 h2. Testing and code coverage
 
