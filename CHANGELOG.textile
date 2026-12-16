@@ -4,6 +4,8 @@ Here's a summary of changes in each release. The list doesn't include some small
 
 h2. Version 4.1.16 - upcoming
 
+* Fixed: In restricted mode, keeps a link URL's trailing ampersand intact. Previously, in restricted mode, if the ampersand was the last character of the used URL, the encoded @&amp;@ entity would be split by the semicolon between the link URL and the text rendered after the link, generating different result than in unrestricted mode ("#238":https://github.com/textile/php-textile/pull/238, thank you "shaurya703":https://github.com/shaurya703).
+
 h2. "Version 4.1.15 - 2026/12/15":https://github.com/textile/php-textile/releases/tag/v4.1.15
 
 * Fixed: Regression introduced in v4.1.14, where a span following right after a punctuation symbol and a line-break, would eat the line-break and repeat the punctuation ("#237":https://github.com/textile/php-textile/pull/237, thank you "BenMorel":https://github.com/BenMorel).

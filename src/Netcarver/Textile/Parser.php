@@ -4738,8 +4738,9 @@ class Parser
                 case ';':
                     $urlLeft = implode('', $url_chars);
 
-                    // A semicolon that ends an encoded ampersand belongs to the URL.
-                    if ($c === ';' && substr($urlLeft, -4) === '&amp') {
+                    // In restricted mode, raw HTML is encoded; keep the ampersand part of the URL
+                    // to match unresticted mode.
+                    if ($this->isRestrictedModeEnabled() && substr($urlLeft, -4) === '&amp') {
                         $url_chars[] = $c;
                         break;
                     }

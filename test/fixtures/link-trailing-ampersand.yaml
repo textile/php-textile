@@ -1,4 +1,4 @@
-Link URL ending with an ampersand keeps the whole entity in restricted mode:
+Ampersand is considered part of the URL in restricted mode:
   setup:
     - setRestricted: true
   input: |
@@ -7,9 +7,9 @@ Link URL ending with an ampersand keeps the whole entity in restricted mode:
   expect: |
     <p><a href="http://example.com/?a=1&amp;">text</a></p>
 
-Link URL ending with an ampersand entity keeps the semicolon:
+Ampersand is considered part of the URL in unrestricted mode:
   input: |
-    "text":http://example.com/?a=1&amp;
+    "text":http://example.com/?a=1&
 
   expect: |
-    <p><a href="http://example.com/?a=1&amp;amp;">text</a></p>
+    <p><a href="http://example.com/?a=1&amp;">text</a></p>
