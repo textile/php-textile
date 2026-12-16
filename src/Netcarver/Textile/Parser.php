@@ -4737,6 +4737,13 @@ class Parser
                 case '>':
                 case ';':
                     $urlLeft = implode('', $url_chars);
+
+                    // A semicolon that ends an encoded ampersand belongs to the URL.
+                    if ($c === ';' && substr($urlLeft, -4) === '&amp') {
+                        $url_chars[] = $c;
+                        break;
+                    }
+
                     $popped = true;
 
                     if (preg_match('@(?P<tag>(?:<|&lt;)/?[^\s<>&/]+/?|&lt|&gt)$@', $urlLeft, $m)) {
