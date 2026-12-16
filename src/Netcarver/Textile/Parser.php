@@ -2042,7 +2042,7 @@ class Parser
      * HTML encodes ampersands in the given text.
      *
      * The method HTML encodes any ampersands (&) that are not
-     * already encoded or path of HTML entities.
+     * already encoded or part of HTML entities.
      *
      * Normally, there should not be any reason to use
      * this method. This simply exists for backwards
