@@ -787,6 +787,16 @@ class Parser
     );
 
     /**
+     * Stores span tag regular expression fragments.
+     *
+     * Key is the Textile tag, value is the regular expression.
+     *
+     * @var array<string, string>
+     * @since 4.1.17
+     */
+    protected $spanTagPatterns = array();
+
+    /**
      * Span wrappers.
      *
      * @var array<string, string>
@@ -2537,6 +2547,12 @@ class Parser
             );
         }
 
+        if (!$this->spanTagPatterns) {
+            foreach (array_keys($this->span_tags) as $tag) {
+                $this->spanTagPatterns[$tag] = preg_quote($tag);
+            }
+        }
+
         $this->prepGlyphs();
     }
 
@@ -3814,7 +3830,6 @@ class Parser
         $this->span_depth++;
 
         if ($this->span_depth <= $this->max_span_depth) {
-            $spanTags = array_keys($this->span_tags);
             $m = array();
             $brackets = array(
                 '}' => '{',
@@ -3822,9 +3837,7 @@ class Parser
                 ')' => '(',
             );
 
-            foreach ($spanTags as $tag) {
-                $regex = preg_quote($tag);
-
+            foreach ($this->spanTagPatterns as $tag => $regex) {
                 $components = preg_split(
                     "/({$regex})/",
                     $text,
