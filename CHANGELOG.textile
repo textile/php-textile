@@ -2,6 +2,8 @@ h1. Changelog
 
 Here's a summary of changes in each release. The list doesn't include some small changes or updates to test cases.
 
+h2. Version 4.1.17 - upcoming
+
 h2. "Version 4.1.16 - 2026/12/17":https://github.com/textile/php-textile/releases/tag/v4.1.16
 
 * Fixed: In restricted mode, keeps a link URL's trailing ampersand intact. Previously, in restricted mode, if the ampersand was the last character of the used URL, the encoded @&amp;@ entity would be split by the semicolon between the link URL and the text rendered after the link, generating different result than in unrestricted mode ("#238":https://github.com/textile/php-textile/pull/238, thank you "shaurya703":https://github.com/shaurya703).
