@@ -407,7 +407,7 @@ class Parser
      *
      * @var string
      */
-    protected $ver = '4.1.17';
+    protected $ver = '4.1.18-dev';
 
     /**
      * Regular expression snippets.
