@@ -2,7 +2,7 @@ h1. Changelog
 
 Here's a summary of changes in each release. The list doesn't include some small changes or updates to test cases.
 
-h2. Version 4.1.17 - upcoming
+h2. "Version 4.1.17 - 2026/12/17":https://github.com/textile/php-textile/releases/tag/v4.1.17
 
 * Cache span tag regular expression fragments to avoid rebuilding them on each recursive span tag parsing call.
 * Improve parsing performance when the parser is given a malicious document containing a large repeating noteref link opening syntax (fixes "GHSA-8cx9-2gr4-3qcj":https://github.com/textile/php-textile/security/advisories/GHSA-8cx9-2gr4-3qcj).
