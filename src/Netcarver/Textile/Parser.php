@@ -445,7 +445,7 @@ class Parser
      *
      * @var string
      */
-    protected $lnge = "(?:\[[^]\n]+\])";
+    protected $lnge = "(?:\[[^\[\]\n]+\])";
 
     /**
      * Pattern for style attribute.
@@ -1136,7 +1136,7 @@ class Parser
         $this->linkPrefix = $uid.'-';
         $this->a = "(?:$this->hlgn|$this->vlgn)*";
         $this->s = "(?:$this->cspn|$this->rspn)*";
-        $this->c = "(?:$this->clas|$this->styl|$this->lnge|$this->hlgn)*";
+        $this->c = "(?:$this->clas|$this->styl|$this->lnge|$this->hlgn){0,4}";
 
         $this->cls = '(?:'.
             "$this->clas(?:".
@@ -4293,7 +4293,7 @@ class Parser
     protected function noteRefs($text)
     {
         return (string)preg_replace_callback(
-            "/\[(?P<atts>{$this->c})\#(?P<label>[^\]!]+?)(?P<nolink>[!]?)\]/Ux",
+            "/\[(?P<atts>{$this->c})\#(?P<label>[^\[\]!]+?)(?P<nolink>!?)\]/Ux",
             array($this, "fParseNoteRefs"),
             $text
         );
@@ -4881,7 +4881,7 @@ class Parser
         }
 
         $pattern =
-            '/^\[(?P<alias>.+)\]'.
+            '/^\[(?P<alias>[^\[\]\n]+)\]'.
             '(?P<url>(?:'.join('|', $pattern).'|\/)\S+)'.
             '(?='.$this->regex_snippets['space'].'|$)/Um';
 

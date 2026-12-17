@@ -358,4 +358,24 @@ class ParserTest extends TestCase
             $this->parser->setSymbol('caps', false)->parse($input)
         );
     }
+
+    public function testLongInvalidNoteRefLink()
+    {
+        $input = str_repeat('[', 256000) . ']';
+        $expect = '<p>' . str_repeat('[', 256000) . ']</p>';
+        $this->assertSame(
+            $expect,
+            $this->parser->parse($input)
+        );
+    }
+
+    public function testRepeatingNoteRefLinkLanguage()
+    {
+        $input = '[' . str_repeat('[en]', 256000) . '#test]';
+        $expect = '<p>[' . str_repeat('[en]', 256000) . '#test]</p>';
+        $this->assertSame(
+            $expect,
+            $this->parser->parse($input)
+        );
+    }
 }

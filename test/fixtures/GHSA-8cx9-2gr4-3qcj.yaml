@@ -1,0 +1,15 @@
+Language code in a note reference:
+  setup:
+    - setRestricted: true
+  input: |
+    [[ru-Cyrl-BY]#note1]
+    
+    note#note1. This is a note.
+    
+    notelist.
+  expect : |
+    <p><sup lang="ru-Cyrl-BY"><a><span>1</span></a></sup></p>
+
+    <ol>
+    	<li><sup><a>a</a></sup><span> </span>This is a note.</li>
+    </ol>
