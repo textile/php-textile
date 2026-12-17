@@ -4751,8 +4751,8 @@ class Parser
                 case ';':
                     $urlLeft = implode('', $url_chars);
 
-                    // In restricted mode, raw HTML is encoded; keep the ampersand part of the URL
-                    // to match unresticted mode.
+                    // In restricted mode, raw HTML is encoded; keep the ampersand as part of the URL
+                    // to match unrestricted mode.
                     if ($this->isRestrictedModeEnabled() && substr($urlLeft, -4) === '&amp') {
                         $url_chars[] = $c;
                         break;
