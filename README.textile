@@ -27,9 +27,9 @@ If you are using PHP-Textile to format user-supplied input, blog comments for in
 bc. $parser = new \Netcarver\Textile\Parser();
 echo $parser
     ->setRestricted(true)
-    ->parse('!bad/image/not/allowed.svg!');
+    ->parse('<a href="#">Would be sanitized.</a>');
 
-In restricted mode PHP-Textile doesn't allow more powerful formatting options such as inline styles, and removes any raw HTML.
+In restricted mode, PHP-Textile doesn't allow more powerful formatting options such as inline styles, and removes any raw HTML.
 
 h3. Parsing single-line fields
 
