@@ -4,7 +4,7 @@ Here's a summary of changes in each release. The list doesn't include some small
 
 h2. Version 4.1.18 - upcoming
 
-* Improve large paragraph handling, if it starts with thousands of hyphens. Previously, the paragraph would be swallowed if it contained too many leading hyphens, due to the hyphens being matched as a potential table's starting alignment attribute.
+* Improve large paragraph handling, in cases where the paragraph starts with thousands of hyphens. Previously, the paragraph would be swallowed if it contained too many leading hyphens, due to the hyphens being matched as a potential table's starting vertical alignment attribute.
 
 h2. "Version 4.1.17 - 2026/12/17":https://github.com/textile/php-textile/releases/tag/v4.1.17
 

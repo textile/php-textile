@@ -1,0 +1,50 @@
+Basic paragraph alignment is one character long:
+  input: |
+    p<. Left
+    
+    p>. Right
+    
+    p=. Center
+  expect: |
+    <p style="text-align:left;">Left</p>
+    
+    <p style="text-align:right;">Right</p>
+    
+    <p style="text-align:center;">Center</p>
+
+Too many repeated paragraph alignment characters will be ignored:
+  notes: |
+    This may change, but limits are enforced to avoid potential PCRE performance issues.
+  input: |
+    p<<<<<<. Text
+  expect: |
+    <p>p&lt;&lt;&lt;&lt;&lt;&lt;. Text</p>
+
+Basic table cell alignment can be three characters long:
+  notes: |
+    Note that the alignment characters are ordered and vertical alignment needs to be the first character
+    in the attribute list.
+  input: |
+    |^<>. cell|
+    |-<>. cell|
+  expect: |
+    <table>
+    		<tr>
+    			<td style="text-align:justify;vertical-align:top;">cell</td>
+    		</tr>
+    		<tr>
+    			<td style="text-align:justify;vertical-align:middle;">cell</td>
+    		</tr>
+    </table>
+
+Too many repeated table cell alignmnet characters will be ignored:
+  notes: |
+    This may change, but limits are enforced to avoid potential PCRE performance issues.
+  input: |
+    |<<<<<<. cell|
+  expect: |
+    <table>
+    		<tr>
+    			<td>&lt;&lt;&lt;&lt;&lt;&lt;. cell</td>
+    		</tr>
+    </table>
