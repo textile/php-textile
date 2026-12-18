@@ -2,7 +2,7 @@ h1. Changelog
 
 Here's a summary of changes in each release. The list doesn't include some small changes or updates to test cases.
 
-h2. Version 4.1.19 - upcoming
+h2. "Version 4.1.19 - 2026/12/18":https://github.com/textile/php-textile/releases/tag/v4.1.19
 
 * Improve processing of needlessly deeply nested ordered or unordered lists. Limits the maximum ordered and unordered list nesting depth to 32 layers, giving it to safe bailout limit. This avoids the parser from trying to process a list that is thousands of layers deep.
 
