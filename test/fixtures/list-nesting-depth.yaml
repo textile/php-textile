@@ -1,0 +1,21 @@
+Unordered list nesting depth is limited to 32:
+  input: |
+    * line 1
+    ********************************* line 2
+
+  expect: |
+    <ul>
+    	<li>line 1<br />
+    ********************************* line 2</li>
+    </ul>
+
+Ordered list nesting depth is limited to 32:
+  input: |
+    # line 1
+    ################################# line 2
+
+  expect: |
+    <ol>
+    	<li>line 1<br />
+    ################################# line 2</li>
+    </ol>

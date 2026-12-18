@@ -388,4 +388,14 @@ class ParserTest extends TestCase
             $this->parser->parse($input)
         );
     }
+
+    public function testOverlyDeeplyNestedUnorderedList()
+    {
+        $input = "* line 1\n" . str_repeat('*', 6000).' line 2';
+        $expect = "<ul>\n\t<li>line 1<br />\n" . str_repeat('*', 6000) . " line 2</li>\n</ul>";
+        $this->assertSame(
+            $expect,
+            $this->parser->parse($input)
+        );
+    }
 }
