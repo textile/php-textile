@@ -1134,8 +1134,8 @@ class Parser
         $uid = uniqid((string) rand());
         $this->uid = 'textileRef:'.$uid.':';
         $this->linkPrefix = $uid.'-';
-        $this->a = "(?:$this->hlgn|$this->vlgn)*";
-        $this->s = "(?:$this->cspn|$this->rspn)*";
+        $this->a = "(?:$this->hlgn|$this->vlgn){0,2}";
+        $this->s = "(?:$this->cspn|$this->rspn){0,2}";
         $this->c = "(?:$this->clas|$this->styl|$this->lnge|$this->hlgn){0,4}";
 
         $this->cls = '(?:'.

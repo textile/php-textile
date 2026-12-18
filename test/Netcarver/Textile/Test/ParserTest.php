@@ -378,4 +378,14 @@ class ParserTest extends TestCase
             $this->parser->parse($input)
         );
     }
+
+    public function testParagraphStartsWithALongRepeatingHyphen()
+    {
+        $input = str_repeat('-', 60000);
+        $expect = '<p>' . str_repeat('&#8212;', 30000) . '</p>';
+        $this->assertSame(
+            $expect,
+            $this->parser->parse($input)
+        );
+    }
 }
