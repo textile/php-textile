@@ -14,7 +14,7 @@ require dirname(dirname(__DIR__)) . '/src/Netcarver/Textile/Parser.php';
 
 $options = getopt('h', array(
     'help',
-    'size',
+    'size:',
 ));
 
 $help = isset($options['h']) || isset($options['help']);
