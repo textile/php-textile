@@ -4,10 +4,10 @@ title: Textile markup language parser for PHP
 section: home
 ---
 
-**PHP-Textile** is a modern "Textile markup language":https://textile-lang.com/ parser library for PHP.
-Efficient, zero-dependency, and can be used in any framework or a project. It supports all current major PHP versions,
-and can be installed with Composer and used out-of-the-box without any special configuration, or requirements from the
-PHP runtime or the host system.
+**PHP-Textile** is a modern Textile markup language parser library for PHP.
+Efficient, zero-dependency, and can be used with any framework or in any project. Supports all current major PHP versions,
+installable with Composer and useable out-of-the-box without any special configuration or requirements from the
+PHP runtime.
 
 h1. What is Textile?
 
@@ -21,30 +21,29 @@ supporting all of it's features.
 
 The following *Textile* input:
 
-bc.. h1. "Heading":/page
+bc(language-textile).. h1. "Textile":https://textile-lang.com/
 
-* is a _shorthand syntax_ used to generate valid HTML
-* is *easy* to read and **easy** to write
-* can generate complex pages, including: headings, quotes, lists, tables and figures
+Is *easy* to _read_ and **easy** to __write__. Can also generate complex pages, including: headings, quotes, lists, tables and figures.
 
 p. Generates the following well formed *HTML*:
 
-bc(language-html).. <h1><a href="/page">Heading</a></h1>
+bc(language-html).. <h1><a href="https://textile-lang.com/">Textile</a></h1>
 
-<ul>
-    <li>is a <em>shorthand syntax</em> used to generate valid <span class="caps">HTML</span></li>
-    <li>is <strong>easy</strong> to read and <b>easy</b> to write</li>
-    <li>can generate complex pages, including: headings, quotes, lists, tables and figures</li>
-</ul>
+<p>Is <strong>easy</strong> to <em>read</em> and <b>easy</b> to <i>write</i>. Can also generate complex pages, including: headings, quotes, lists, tables and figures.</p>
 
 notextile. </div>
 
-For more information about *Textile markup language*, see "textile-lang.com":https://textile-lang.com/.
+p=. For more information about *Textile markup language*, see "textile-lang.com":https://textile-lang.com/.
 
 h1. Getting things rolling
 
-p(description). composer require netcarver/textile
+p(description). <i class="fa fa-terminal"></i> <code>composer require netcarver/textile</code>
 
 PHP-Textile can be installed with Composer package manager, and you can start using it with out any special
-configuration. To get started, see "getting started":docs/getting-started/ introduction, or jump to
-"basic usage":docs/getting-started/basic-usage/.
+configuration.
+
+bc(language-php). $parser = new \Netcarver\Textile\Parser();
+echo $parser->parse('Your *Textile* markup');
+
+For more information, see "Getting started":docs/getting-started/ introduction, or jump right to
+"Basic usage":docs/getting-started/basic-usage/.

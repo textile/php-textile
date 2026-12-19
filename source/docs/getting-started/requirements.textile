@@ -3,7 +3,6 @@ layout: docs
 title: Requirements
 description: Base system requirements from the PHP runtime
 section: docs
-ownid: requirements
 group: getting-started
 order: 10
 use:

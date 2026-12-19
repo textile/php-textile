@@ -1,4 +1,4 @@
-{% extends "base.twig" %}
+{% extends "base-side.twig" %}
 
 {% set parent = data.docs|filter(item => item.full_name == page.parent)|first %}
 {% set items = data.docs|filter(item => item.parent starts with page.parent) %}
@@ -8,102 +8,116 @@
 {% set constants = items|filter(item => item.type == 'constant') %}
 {% set see = data.docs|filter(item => page.see and item.full_name in page.see) %}
 
-{% block content_wrapper %}
-    <ul class="breadcrumbs">
-        <li class="breadcrumbs__crumb"><a href="{{ site.url }}/docs">Documentation</a></li>
-        <li class="breadcrumbs__crumb"><a href="{{ site.url }}/docs/api">API</a></li>
+{% block breadcrumbs %}
+    {% if parent %}
+        {{ include('components/breadcrumbs.twig', {crumbs: [
+            {
+                url: 'docs/',
+                title: 'Documentation',
+            },
+            {
+                url: 'docs/api/',
+                title: 'API',
+            },
+            {
+                url: parent.url,
+                title: parent.name,
+            },
+            {
+                title: page.name,
+            }
+        ]}) }}
+    {% else %}
+        {{ include('components/breadcrumbs.twig', {crumbs: [
+            {
+                url: 'docs/',
+                title: 'Documentation',
+            },
+            {
+                title: page.name,
+            }
+        ]}) }}
+    {% endif %}
+{% endblock %}
 
-        {% if parent %}
-            <li class="breadcrumbs__crumb"><a href="{{ parent.url }}">{{ parent.name }}</a></li>
+{% block side %}
+    {{ include('components/api/side-list.twig', {items: interfaces, title: 'Interfaces'}) }}
+
+    {% if page.type != 'class' %}
+        {{ include('components/api/side-list.twig', {items: classes, title: 'Classes'}) }}
+    {% endif %}
+
+    {{ include('components/api/side-list.twig', {items: constants, title: 'Constants'}) }}
+    {{ include('components/api/side-list.twig', {items: methods, title: 'Methods'}) }}
+{% endblock %}
+
+{% block content_before %}
+    <h1>{{ page.title }}</h1>
+
+    <div class="subtitle-info">
+        {% if page.description %}
+            <p class="description">{{ page.description }}</p>
         {% endif %}
 
-        <li class="breadcrumbs__crumb">{{ page.name }}</li>
-    </ul>
+        {% if page.tags %}
+            <p class="tags tags--bigger">
+                {% for item in page.tags %}
+                    {% if item.name == 'api' %}
+                        <span class="tag tag--api">Public API</span>
+                    {% endif %}
 
-    <div class="columns">
-        <div class="side-navigation">
-            <div class="context-navigation">
-                {{ include('components/api/side-list.twig', {items: interfaces, title: 'Interfaces'}) }}
+                    {% if item.name == 'deprecated' %}
+                        <span class="tag tag--deprecated">Deprecated {{ item.description }}</span>
+                    {% endif %}
 
-                {% if page.type != 'class' %}
-                    {{ include('components/api/side-list.twig', {items: classes, title: 'Classes'}) }}
-                {% endif %}
-
-                {{ include('components/api/side-list.twig', {items: constants, title: 'Constants'}) }}
-                {{ include('components/api/side-list.twig', {items: methods, title: 'Methods'}) }}
-            </div>
-        </div>
-        <div class="main-content">
-            <h1>{{ page.title }}</h1>
-
-            <div class="subtitle-info">
-                {% if page.description %}
-                    <p class="description">{{ page.description }}</p>
-                {% endif %}
-
-                {% if page.tags %}
-                    <p class="tags tags--bigger">
-                        {% for item in page.tags %}
-                            {% if item.name == 'api' %}
-                                <span class="tag tag--api">Public API</span>
-                            {% endif %}
-
-                            {% if item.name == 'deprecated' %}
-                                <span class="tag tag--deprecated">Deprecated {{ item.description }}</span>
-                            {% endif %}
-
-                            {% if item.name == 'since' %}
-                                <span class="tag tag--since">Since {{ item.version }} {{ item.description }}</span>
-                            {% endif %}
-                        {% endfor %}
-                    </p>
-                {% endif %}
-            </div>
-
-            {% if page.signature %}
-                <pre class="language-php"><code>{{ page.signature }}</code></pre>
-            {% endif %}
-
-            {% block content %}{% endblock %}
-
-            {% if page.arguments %}
-                <h2>Parameters</h2>
-                <dl>
-                    {% for item in page.arguments %}
-                        <dt>{{ item.name }}</dt>
-
-                        {% if item.description %}
-                            <dd>{{ item.description }}</dd>
-                        {% endif %}
-
-                        {% if item.type %}
-                            <dd>Type: <code>{{ item.type }}</code></dd>
-                        {% endif %}
-
-                        {% if item.default %}
-                            <dd>Default: <code>{{ item.default }}</code></dd>
-                        {% endif %}
-                    {% endfor %}
-                </dl>
-            {% endif %}
-
-            {% if page.return %}
-                <h2>Returns</h2>
-                <p>
-                    <code>{{ page.return.types|join('|') }}</code> {{ page.return.description }}
-                </p>
-            {% endif %}
-
-            {% if see %}
-                <div class="related">
-                    <h2>See</h2>
-                    <ul>
-                        {% for item in see %}
-                            <li><a href="{{ item.url }}">{{ item.full_name }}</a></li>
-                        {% endfor %}
-                    </ul>
-                </div>
-            {% endif %}
-        </div>
+                    {% if item.name == 'since' %}
+                        <span class="tag tag--since">Since {{ item.version }} {{ item.description }}</span>
+                    {% endif %}
+                {% endfor %}
+            </p>
+        {% endif %}
     </div>
+
+    {% if page.signature %}
+        <pre class="language-php"><code>{{ page.signature }}</code></pre>
+    {% endif %}
+{% endblock %}
+
+{% block content_after %}
+    {% if page.arguments %}
+        <h2>Parameters</h2>
+        <dl>
+            {% for item in page.arguments %}
+                <dt>{{ item.name }}</dt>
+
+                {% if item.description %}
+                    <dd>{{ item.description }}</dd>
+                {% endif %}
+
+                {% if item.type %}
+                    <dd>Type: <code>{{ item.type }}</code></dd>
+                {% endif %}
+
+                {% if item.default %}
+                    <dd>Default: <code>{{ item.default }}</code></dd>
+                {% endif %}
+            {% endfor %}
+        </dl>
+    {% endif %}
+
+    {% if page.return %}
+        <h2>Returns</h2>
+        <p>
+            <code>{{ page.return.types|join('|') }}</code> {{ page.return.description }}
+        </p>
+    {% endif %}
+
+    {% if see %}
+        <h2>See</h2>
+        <ul>
+            {% for item in see %}
+                <li><a href="{{ item.url }}">{{ item.full_name }}</a></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
 {% endblock %}

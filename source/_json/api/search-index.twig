@@ -1,0 +1,55 @@
+---
+layout: json.twig
+use:
+    - posts
+    - docs
+---
+
+{% set results = [] %}
+{% set items = [] %}
+
+{% set items = items|merge(data.posts)|merge(data.docs) %}
+
+{% for item in items %}
+    {% if 'blog/' in item.url %}
+        {% set parent = [
+            { url: 'blog/', title: 'Blog' }
+        ] %}
+    {% elseif 'docs/api/' in item.url %}
+        {% set parent = [
+            { url: 'docs/', title: 'Documentation' },
+            { url: 'docs/api/', title: 'API' },
+        ] %}
+    {% elseif 'docs/getting-started/' in item.url %}
+        {% set parent = [
+            { url: 'docs/', title: 'Documentation' },
+            { url: 'docs/getting-started/', title: 'Getting started' },
+        ] %}
+    {% elseif 'docs/guides/' in item.url %}
+        {% set parent = [
+            { url: 'docs/', title: 'Documentation' },
+            { url: 'docs/guides/', title: 'Guides' },
+        ] %}
+    {% elseif 'docs/examples/' in item.url %}
+        {% set parent = [
+            { url: 'docs/', title: 'Documentation' },
+            { url: 'docs/examples/', title: 'Examples' },
+        ] %}
+    {% elseif 'docs/' in item.url %}
+        {% set parent = [
+            { url: 'docs/', title: 'Docs' }
+        ] %}
+    {% else %}
+        {% set parent = [] %}
+    {% endif %}
+
+    {% set results = results|merge([{
+        date: item.date|date('F jS, Y'),
+        title: item.title,
+        description: item.description,
+        url: item.url,
+        parent: parent,
+    }]) %}
+{% endfor %}
+
+{{ results|json_encode|raw }}

@@ -3,19 +3,22 @@ layout: docs
 title: Backwards compatibility
 description: What is considered as public API
 section: docs
-ownid: backwards-compatibility
 group: guides
-order: 20
+order: 10
 use:
     - docs
 ---
 
-PHP-Textile follows "Semantic Versioning":https://semver.org/, and applies it when it comes
-the library's public facing API(Application Programming Interface). Each major version, such
-as 3.x or 4.x, will keep generating the identical HTML from the same Textile document, apart
-from bug fixes, that could change output in cases where the output was not intended.
+PHP-Textile follows "Semantic Versioning":https://semver.org/, it's major.minor.path version numbering
+format, and applies it to the library's public API(Application Programming Interface), Textile markup
+support and generated HTML.
 
-h2. What is considered as public API
+Minor and patch version will keep generating identical HTML from the same
+Textile document, apart from bug fixes, that could change output in cases where the output was
+not intended. Minor versions can also introduce new supported Textile parsing options and Textile
+tags, but avoid affecting existing syntaxes and tags, generated markup and library's usage.
+
+h2. Public API
 
 Internally, within PHP-Textile's source code, classes, methods and other members that are part of
 the public API, are marked with *[==@api==]* annotations.

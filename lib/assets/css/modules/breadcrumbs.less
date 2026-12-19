@@ -1,12 +1,21 @@
+/**
+ * Breadcrumbs.
+ */
 .breadcrumbs {
+    background: darken(@body-background, 15%);
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5em;
     list-style: none;
     margin: 0;
-    padding: 2em 0 0 0;
+    padding: 2em 10%;
 
     a {
         text-decoration: none;
+    }
+
+    &__crumb {
+        display: flex;
     }
 
     &__crumb:not(:last-child)::after {

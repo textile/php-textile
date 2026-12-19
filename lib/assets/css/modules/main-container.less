@@ -1,0 +1,26 @@
+/**
+ * Main container.
+ */
+.main-container {
+    padding: 2em 10%;
+    display: block;
+    margin: auto;
+
+    &--fullwidth {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    &--inner-padded {
+        >* {
+            padding: 0 10%;
+        }
+
+        >pre {
+            border-radius: 0;
+            border: 0;
+            padding-top: 1em;
+            padding-bottom: 1em;
+        }
+    }
+}

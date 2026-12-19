@@ -2,6 +2,7 @@ import hljs from 'highlight.js/lib/core';
 import php from 'highlight.js/lib/languages/php';
 import shell from 'highlight.js/lib/languages/shell';
 import xml from 'highlight.js/lib/languages/xml';
+import { textile } from './syntax-highlighting/language/textile';
 
 /**
  * Apply code block syntax highlighting.
@@ -14,6 +15,7 @@ export const syntaxHighlighting = () => {
     if (wrapped.length || codes.length) {
         hljs.registerLanguage('php', php);
         hljs.registerLanguage('shell', shell);
+        hljs.registerLanguage('textile', textile);
         hljs.registerLanguage('xml', xml);
     }
 

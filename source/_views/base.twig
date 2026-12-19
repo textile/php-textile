@@ -13,6 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="Sculpin">
     <meta name="application-name" content="{{ site.title }}">
+    <meta name="apple-mobile-web-app-title" content="{{ site.title }}">
 
     <meta property="og:site_name" content="{{ site.title }}">
     <meta property="og:title" content="{{ page.title }} &mdash; {{ site.title }}">
@@ -26,7 +27,7 @@
     {% if page.og_image %}
         <meta property="og:image" content="{{ page.og_image }}">
     {% else %}
-        <meta property="og:image" content="{{ site.assets_url }}img/site-tile.png">
+        <meta property="og:image" content="{{ site.url }}assets/og-image.png">
     {% endif %}
 
     {% if page.description %}
@@ -41,10 +42,14 @@
         <base href="{{ site.url }}">
     {% endif %}
 
+    {% set timestamp = "now"|date("U") %}
+
+    <link rel="manifest" href="{{ site.url }}manifest.json" />
+    <link rel="apple-touch-icon" href="{{ site.url }}apple-touch-icon.png">
     <link rel="icon" href="{{ site.url }}favicon.ico">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap">
-    <link rel="stylesheet" href="{{ site.assets_url }}main.css">
+    <link rel="stylesheet" href="{{ site.url }}assets/main.css?v={{ timestamp }}">
 </head>
 <body id="page-{{ page.section }}">
     <header class="navigation">
@@ -67,6 +72,7 @@
             <ul>
                 <li{% if page.section == 'search' %} class="active"{% endif %}><a href="search/" aria-label="Search" title="Search"><i class="fa-solid fa-magnifying-glass"></i></a></li>
                 <li><a href="{{ site.github_url }}" aria-label="View PHP-Textile on GitHub" title="View PHP-Textile on GitHub"><i class="fa-brands fa-github"></i></a></li>
+                <li class="mobile hide"><a href="#" class="js-navigation-toggle"><i class="fa fa-bars"></i></a></li>
             </ul>
         </nav>
     </header>
@@ -79,29 +85,31 @@
         {% endif %}
     {% endblock %}
 
-    <main>
-        {% block breadcrumbs %}
-            {{ include('components/breadcrumbs.twig', {crumbs: page.crumbs}) }}
-        {% endblock %}
+    {% block breadcrumbs %}
+        {{ include('components/breadcrumbs.twig', {crumbs: page.crumbs}) }}
+    {% endblock %}
 
-        {% block content_wrapper_before %}{% endblock %}
+    {% block main %}
+        <main class="main-container">
+            {% block content_wrapper_before %}{% endblock %}
 
-        {% block content_wrapper %}
-            {% block content %}{% endblock %}
-        {% endblock %}
+            {% block content_wrapper %}
+                {% block content %}{% endblock %}
+            {% endblock %}
 
-        {% block content_wrapper_after %}{% endblock %}
-    </main>
+            {% block content_wrapper_after %}{% endblock %}
+        </main>
+    {% endblock %}
 
     <footer>
-        <p class="copy">&copy; PHP-Textile Team. PHP-Textile is released under the <a rel="nofollow" href="{{ site.github_url }}/master/LICENSE">BSD 3-Clause License</a>.</p>
+        <p class="copy">&copy; {{ "now"|date("Y") }} PHP-Textile Team. PHP-Textile is released under the <a rel="nofollow" href="{{ site.github_url }}/master/LICENSE">BSD 3-Clause License</a>.</p>
         <p class="description">Website powered by <a rel="noopener noreferrer external" href="https://sculpin.io/">Sculpin</a> and <a rel="noopener noreferrer external" href="https://phpdoc.org/">phpDocumentor</a>, icons by <a rel="noopener noreferrer external" href="https://fontawesome.com/">FontAwesome</a>.</p>
     </footer>
 
-    <div class="navigation-toggle">
-        <a href="#"><i class="fa fa-bars"></i></a>
+    <div class="navigation-toggle hide">
+        <a href="#" class="js-navigation-toggle"><i class="fa fa-bars"></i></a>
     </div>
 
-    <script src="{{ site.assets_url }}main.js"></script>
+    <script src="{{ site.url }}assets/main.js?v={{ timestamp }}"></script>
 </body>
 </html>

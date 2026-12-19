@@ -1,4 +1,5 @@
 {% extends "base.twig" %}
+
 {% block header %}
     <section class="masthead masthead-centered">
         <h1 class="masthead__small-heading"><a title="{{ site.textile_slogan }}" href="{{ site.textile_url }}">Textile</a> markup language parser for PHP</h1>
@@ -8,4 +9,10 @@
             <p class="notes"><a href="{{ site.github_url }}/releases">Changelog</a> &mdash; <a href="{{ site.url }}docs/getting-started/">What next?</a></p>
         </div>
     </section>
+{% endblock %}
+
+{% block main %}
+    <main class="main-container main-container--fullwidth main-container--inner-padded">
+        {% block content %}{% endblock %}
+    </main>
 {% endblock %}

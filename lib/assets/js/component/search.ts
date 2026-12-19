@@ -1,9 +1,29 @@
 import Fuse from 'fuse.js'
 
 /**
+ * Breadcrumb.
+ */
+interface Breadcrumb {
+    /**
+     * URL.
+     */
+    url: string
+
+    /**
+     * Title.
+     */
+    title: string
+}
+
+/**
  * Search result.
  */
 interface SearchResult {
+    /**
+     * Date.
+     */
+    date?: string
+
     /**
      * Result title.
      */
@@ -20,9 +40,9 @@ interface SearchResult {
     description?: string
 
     /**
-     * An array of keywords.
+     * Parent.
      */
-    keywords?: string[]
+    parent: Breadcrumb[]
 }
 
 /**
@@ -89,8 +109,14 @@ const render = async (term: string) => {
         for (const result of results) {
             const item = document.createElement('article');
             item.classList.add('index-list__item');
-            item.innerHTML = `<h1 class="index-list__item-title"><a></a></h1>
-                <p class="index-list__item-description"></p>`;
+            item.innerHTML = `
+                <h1 class="index-list__item-title">
+                    <a class="index-list__item-link"></a>
+                    <span class="index-list__item-parent hide">
+                        in <a class="index-list__item-parent-link"></a>
+                    </span>
+                </h1>
+                <p class="index-list__item-description hide"></p>`;
 
             const title = item.querySelector<HTMLAnchorElement>('.index-list__item-title a');
 
@@ -101,8 +127,31 @@ const render = async (term: string) => {
 
             const description = item.querySelector<HTMLElement>('.index-list__item-description');
 
-            if (description && result.item.description) {
-                description.innerText = result.item.description;
+            if (description) {
+                if (result.item.date) {
+                    description.innerText = `on ${result.item.date} `;
+                    description.classList.add('show');
+                }
+
+                if (result.item.description) {
+                    description.innerText = result.item.description;
+                    description.classList.add('show');
+                }
+            }
+
+            const parentLink = item.querySelector<HTMLAnchorElement>('.index-list__item-parent-link');
+
+            if (parentLink) {
+                const last = [...result.item.parent].pop();
+
+                if (last) {
+                    console.log('here');
+                    console.log(result.item.parent);
+
+                    parentLink.innerText = last.title;
+                    parentLink.href = last.url;
+                    parentLink.parentElement?.classList.add('show');
+                }
             }
 
             resultsContainer.append(item);
@@ -170,6 +219,20 @@ const setSearchTerm = (term: string): void => {
 };
 
 /**
+ * Render search form options based on current state.
+ */
+const renderFormOptions = (
+    input?: HTMLInputElement,
+    reset?: HTMLButtonElement | null
+) => {
+    if (input?.value) {
+        reset?.classList.add('show');
+    } else {
+        reset?.classList.remove('show');
+    }
+};
+
+/**
  * Search form.
  */
 export const searchForm = async () => {
@@ -182,30 +245,37 @@ export const searchForm = async () => {
 
     for (const form of forms) {
         const input = form.querySelector<HTMLInputElement>('input[name=q]');
+        const reset = form.querySelector<HTMLButtonElement>('button[type=reset]');
 
         if (input) {
             if (term !== null && input.value === '') {
                 input.value = term;
             }
 
+            renderFormOptions(input, reset);
+
             input.addEventListener('input', async (e) => {
                 render(input?.value || '');
+                renderFormOptions(input, reset);
             });
 
             input.addEventListener('change', async (e) => {
                 render(input?.value || '');
                 setSearchTerm(input?.value || '');
+                renderFormOptions(input, reset);
             });
 
             form.addEventListener('reset', async (e) => {
                 render('');
                 setSearchTerm('');
+                renderFormOptions(undefined, reset);
             });
 
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 render(input?.value || '');
                 setSearchTerm(input?.value || '');
+                renderFormOptions(input, reset);
             });
         }
     }

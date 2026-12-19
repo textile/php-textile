@@ -1,0 +1,28 @@
+---
+layout: docs
+title: Single line
+description: Parsing a field containing a single line
+section: docs
+group: examples
+order: 10
+use:
+    - docs
+---
+
+With default configuration, PHP-Textile will wrap given Textile input in paragraphs. If you are using
+PHP-Textile as a single line field formatter, where the content should be rendered as a single line,
+you can use "setBlockTags":docs/api/netcarver/textile/parser/setblocktags/ method to disable block tags:
+
+bc(language-php). $parser = new \Netcarver\Textile\Parser();
+echo $parser
+    ->setBlockTags(false)
+    ->parse('Hello *strong* world!');
+
+When setBlockTags is set to @false@, given Textile input is not wrapped in paragraph tags, and only
+Textile's inline spans and glyps are parsed. For example, the above would output:
+
+bc(language-html). Hello <strong>strong</strong> world!
+
+Instead of the usual, if block tags were enabled:
+
+bc(language-html). <p>Hello <strong>strong</strong> world!</p>

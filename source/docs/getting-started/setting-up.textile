@@ -3,7 +3,6 @@ layout: docs
 title: Setting up
 description: Setting up autoloader
 section: docs
-ownid: setting-up
 group: getting-started
 order: 30
 use:

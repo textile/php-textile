@@ -1,0 +1,28 @@
+---
+layout: docs
+title: Parsing untrusted input
+description: How to handle blog comments, forum posts and other user provided content
+section: docs
+group: examples
+order: 10
+use:
+    - docs
+---
+
+If you are using PHP-Textile to format untrusted user-supplied input, blog comments for instance,
+enable retricted parser mode before parsing the given Textile input. Restricted parser mode
+can be enabled with the "setRestricted":docs/api/netcarver/textile/parser/setrestricted/ method:
+
+bc(language-php). $parser = new \Netcarver\Textile\Parser();
+echo $parser
+    ->setRestricted(true)
+    ->parse('<a href="#">Would *be* sanitized</a>');
+
+In restricted mode, PHP-Textile doesn’t allow more powerful formatting options such as inline styles,
+and removes any raw HTML, sanitizing the input into a safe well-formed HTML. For example, the above
+would escape the given HTML, rendering it as regular plain text:
+
+bc(language-html). <p>&lt;a href=&#8221;#&#8221;&gt;Would <strong>be</strong> sanitized&lt;/a&gt;</p>
+
+If restricted mode is left disabled, which is the default configuration, Textile sytanx will allow the
+use of inline styles, and mixing Textile with raw HTML.

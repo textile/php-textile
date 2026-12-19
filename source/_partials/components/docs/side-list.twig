@@ -1,0 +1,13 @@
+{% if items %}
+    {%  if title %}
+        <h2>{{ title }}</h2>
+    {% endif %}
+
+    <ul>
+        {% for item in items %}
+            <li{% if page.url == item.url %} class="active"{% endif %}>
+                <a href="{{ item.url }}">{{ item.title }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}

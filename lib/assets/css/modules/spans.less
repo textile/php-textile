@@ -5,16 +5,18 @@
 a {
     color: @link-color;
     transition: color 0.5s;
+    outline: 0;
 
     &:hover {
-        color: darken(@link-color, 15%);
+        color: lighten(@brand-color, 5%);
     }
 
     &:focus {
-        color: darken(@link-color, 50%);
+        color: @brand-color;
     }
 }
 
-strong, b {
+strong,
+b {
     font-weight: bold;
 }

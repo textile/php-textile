@@ -4,7 +4,7 @@ title: Support
 section: support
 header: |
     <h1>Support</h1>
-    <p class="description">PHP-Textile is a free open source project run by volunteers. Private commercial support is not offered. Open source contributions and community help are welcomed.</p>
+    <p class="description">PHP-Textile is a free open source project run by volunteers. Open source contributions and community help are welcomed.</p>
 ---
 
 h2. Getting in contact
@@ -21,6 +21,6 @@ see "SECURITY.md":https://github.com/textile/php-textile/blob/master/SECURITY.md
 h2. Contributing
 
 We also welcome code contributions and pull requests. For more information, see our source repository on
-"Github":https://github.com/textile/php-textile and
+"GitHub":https://github.com/textile/php-textile and
 "CONTRIBUTING.textile":https://github.com/textile/php-textile/blob/master/.github/CONTRIBUTING.textile for brief
 introduction.

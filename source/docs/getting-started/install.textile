@@ -3,7 +3,6 @@ layout: docs
 title: Install
 description: Installing PHP-Textile with Composer
 section: docs
-ownid: install
 group: getting-started
 order: 20
 use:

@@ -3,7 +3,6 @@ layout: docs
 title: Basic usage
 description: Using PHP-Textile library in a project
 section: docs
-ownid: basic-usage
 group: getting-started
 order: 40
 use:
@@ -30,7 +29,7 @@ before parsing the Textile input:
 bc(language-php). $parser = new \Netcarver\Textile\Parser();
 echo $parser
     ->setRestricted(true)
-    ->parse('!bad/image/not/allowed.svg!');
+    ->parse('This would be **sanitized**');
 
 In restricted mode, the parser doesn't allow more powerful formatting options such as inline style, and escapes
 any raw HTML mixed in the Textile markup.

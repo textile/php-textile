@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: base
 title: Blog
 section: blog
 generator: pagination
@@ -24,10 +24,15 @@ header: |
 {% if page.pagination.previous_page or page.pagination.next_page %}
     <nav class="pagination">
         {% if page.pagination.previous_page %}
-            <a class="previous" href="{{ site.url }}{{ page.pagination.previous_page.url }}" title="Previous Page"><span class="title">Previous Page</span></a>
+            <a class="pagination__previous" href="{{ page.pagination.previous_page.url }}" title="Previous Page">
+                Previous page
+            </a>
         {% endif %}
+
         {% if page.pagination.next_page %}
-            <a class="next" href="{{ site.url }}{{ page.pagination.next_page.url }}" title="Next Page"><span class="title">Next Page</span></a>
+            <a class="pagination__next" href="{{ site.url }}{{ page.pagination.next_page.url }}" title="Next Page">
+                Next page
+            </a>
         {% endif %}
     </nav>
 {% endif %}

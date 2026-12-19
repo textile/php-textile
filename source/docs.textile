@@ -9,7 +9,8 @@ header: |
 
 h2. Getting started
 
-For getting things rolling, see "Getting started":docs/getting-started/, and "Guides":docs/guides/ for further topics.
+For getting things rolling, see "Getting started":docs/getting-started/. For further topics, see "Guides":docs/guides/ 
+and "Examples":docs/examples/.
 
 h2. API documentation
 

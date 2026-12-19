@@ -29,7 +29,7 @@
             {% if page.related %}
                 <div class="related">
                     {% for items in page.related %}
-                        <h3>{{ items.name }}</h3>
+                        <h2>{{ items.name }}</h2>
                         <ul>
                             {% for item in items.value %}
                                 <li><a href="{{ site.url }}/{{ item.href }}">{{ item.name }}</a></li>
