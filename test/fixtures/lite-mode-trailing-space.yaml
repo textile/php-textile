@@ -1,0 +1,7 @@
+In lite mode, do not insert extra trailing space if the paragraph ends to a glyph replacement:
+  setup:
+    - setLite: true
+  input: |
+    "Example"
+  expect: |
+    <p>&#8220;Example&#8221;</p>

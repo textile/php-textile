@@ -4,6 +4,8 @@ Here's a summary of changes in each release. The list doesn't include some small
 
 h2. Version 4.1.20 - upcoming
 
+* In lite mode, do not insert extra trailing space at the end of a paragraph, if the paragraph ends to substitution glyph symbol, such as double quotes. Now the generated result matches non-lite mode.
+
 h2. "Version 4.1.19 - 2026/12/18":https://github.com/textile/php-textile/releases/tag/v4.1.19
 
 * Improve processing of needlessly deeply nested ordered or unordered lists. Limits the maximum ordered and unordered list nesting depth to 32 layers, giving it to safe bailout limit. This avoids the parser from trying to process a list that is thousands of layers deep.

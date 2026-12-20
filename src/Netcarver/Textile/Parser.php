@@ -2938,7 +2938,6 @@ class Parser
      */
     protected function tables($text)
     {
-        $text = $text . "\n\n";
         return (string)preg_replace_callback(
             "/^(?:table(?P<tatts>_?{$this->s}{$this->a}{$this->cls})\.".
             "(?P<summary>.*)?\n)?^(?P<rows>{$this->a}{$this->cls}\.? ?\|.*\|){$this->regex_snippets['space']}*\n\n/smU",
@@ -3862,6 +3861,8 @@ class Parser
         if ($this->isImageTagEnabled()) {
             $text = $this->images($text);
         }
+
+        $text = $text . "\n\n";
 
         if (!$this->isLiteModeEnabled()) {
             // Handle tables
