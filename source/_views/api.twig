@@ -1,6 +1,6 @@
 {% extends "base-side.twig" %}
 
-{% set parent = data.docs|filter(item => item.full_name == page.parent)|first %}
+{% set parent = data.docs|filter(item => item.full_name == page.parent and item.type not in ['namespace'])|first %}
 {% set items = data.docs|filter(item => item.parent starts with page.parent) %}
 {% set interfaces = items|filter(item => item.type == 'interface') %}
 {% set classes = items|filter(item => item.type == 'class') %}
@@ -32,6 +32,10 @@
             {
                 url: 'docs/',
                 title: 'Documentation',
+            },
+            {
+                url: 'docs/api/',
+                title: 'API',
             },
             {
                 title: page.name,
@@ -116,7 +120,7 @@
         <h2>See</h2>
         <ul>
             {% for item in see %}
-                <li><a href="{{ item.url }}">{{ item.full_name }}</a></li>
+                <li><a href="{{ site.url }}{{ item.url }}">{{ item.full_name }}</a></li>
             {% endfor %}
         </ul>
     {% endif %}

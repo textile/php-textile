@@ -1,7 +1,6 @@
 ---
 layout: docs/index
 title: Getting started
-section: docs
 use:
     - docs
 filter:

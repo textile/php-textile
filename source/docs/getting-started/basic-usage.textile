@@ -2,7 +2,6 @@
 layout: docs
 title: Basic usage
 description: Using PHP-Textile library in a project
-section: docs
 group: getting-started
 order: 40
 use:

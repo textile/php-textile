@@ -1,7 +1,6 @@
 ---
 layout: default
 title: 404
-section: 404
 ---
 
 h1. 404

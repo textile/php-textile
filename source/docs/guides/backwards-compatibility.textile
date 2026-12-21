@@ -2,7 +2,6 @@
 layout: docs
 title: Backwards compatibility
 description: What is considered as public API
-section: docs
 group: guides
 order: 10
 use:

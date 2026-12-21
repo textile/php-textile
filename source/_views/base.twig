@@ -27,7 +27,7 @@
     {% if page.og_image %}
         <meta property="og:image" content="{{ page.og_image }}">
     {% else %}
-        <meta property="og:image" content="{{ site.url }}assets/og-image.png">
+        <meta property="og:image" content="{{ site.url }}/assets/og-image.png">
     {% endif %}
 
     {% if page.description %}
@@ -39,38 +39,38 @@
     {% endif %}
 
     {% if site.url %}
-        <base href="{{ site.url }}">
+        <base href="{{ site.url }}/">
     {% endif %}
 
     {% set timestamp = "now"|date("U") %}
 
-    <link rel="manifest" href="{{ site.url }}manifest.json" />
-    <link rel="apple-touch-icon" href="{{ site.url }}apple-touch-icon.png">
-    <link rel="icon" href="{{ site.url }}favicon.ico">
+    <link rel="manifest" href="{{ site.url }}/manifest.json" />
+    <link rel="apple-touch-icon" href="{{ site.url }}/apple-touch-icon.png">
+    <link rel="icon" href="{{ site.url }}/favicon.ico">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap">
-    <link rel="stylesheet" href="{{ site.url }}assets/main.css?v={{ timestamp }}">
+    <link rel="stylesheet" href="{{ site.url }}/assets/main.css?v={{ timestamp }}">
 </head>
 <body id="page-{{ page.section }}">
     <header class="navigation">
         <h1>
-            <a href="{{ site.url }}">
+            <a href="{{ site.url }}/">
                 {{ site.title }}
             </a>
         </h1>
 
         <nav class="navigation__primary">
             <ul>
-                <li{% if page.section == 'home' %} class="active"{% endif %}><a href="{{ site.url }}">Home</a></li>
-                <li{% if page.section == 'docs' %} class="active"{% endif %}><a href="docs/">Docs</a></li>
-                <li{% if page.section == 'blog' %} class="active"{% endif %}><a href="blog/">Blog</a></li>
-                <li{% if page.section == 'support' %} class="active"{% endif %}><a href="support/">Support</a></li>
+                <li{% if page.url starts with '/.' %} class="active"{% endif %}><a href="{{ site.url }}/">Home</a></li>
+                <li{% if page.url starts with '/docs' %} class="active"{% endif %}><a href="docs/">Docs</a></li>
+                <li{% if page.url starts with '/blog' %} class="active"{% endif %}><a href="blog/">Blog</a></li>
+                <li{% if page.url starts with '/support' %} class="active"{% endif %}><a href="support/">Support</a></li>
             </ul>
         </nav>
 
         <nav class="navigation__secondary">
             <ul>
-                <li{% if page.section == 'search' %} class="active"{% endif %}><a href="search/" aria-label="Search" title="Search"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+                <li{% if page.url starts with '/search' %} class="active"{% endif %}><a href="search/" aria-label="Search" title="Search"><i class="fa-solid fa-magnifying-glass"></i></a></li>
                 <li><a href="{{ site.github_url }}" aria-label="View PHP-Textile on GitHub" title="View PHP-Textile on GitHub"><i class="fa-brands fa-github"></i></a></li>
                 <li class="mobile hide"><a href="#" class="js-navigation-toggle"><i class="fa fa-bars"></i></a></li>
             </ul>
@@ -110,6 +110,6 @@
         <a href="#" class="js-navigation-toggle"><i class="fa fa-bars"></i></a>
     </div>
 
-    <script src="{{ site.url }}assets/main.js?v={{ timestamp }}"></script>
+    <script src="{{ site.url }}/assets/main.js?v={{ timestamp }}"></script>
 </body>
 </html>

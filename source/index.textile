@@ -1,7 +1,6 @@
 ---
 layout: home
 title: Textile markup language parser for PHP
-section: home
 ---
 
 **PHP-Textile** is a modern Textile markup language parser library for PHP.

@@ -1,0 +1,11 @@
+{% if items %}
+    <h2>{{ title }}</h2>
+    <div class="index-list">
+        {% for item in items %}
+            <article class="index-list__item">
+                <h1 class="index-list__item-title"><a href="{{ site.url }}{{ item.url }}">{{ item.full_name }}</a></h1>
+                <p class="index-list__item-description">{{ item.description }}</p>
+            </article>
+        {% endfor %}
+    </div>
+{% endif %}

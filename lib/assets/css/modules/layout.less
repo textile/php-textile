@@ -5,16 +5,11 @@ footer {
     margin: auto;
 }
 
-.description {
-    color: darken(@text-color, 10%);
-    margin: 0;
-}
-
 .columns {
     display: grid;
     grid-template-columns: 25% minmax(0, 1fr);
     grid-template-rows: auto;
-    grid-column-gap: 2em;
+    gap: 2em;
 
     .side-navigation {
         grid-column: 1;
@@ -69,8 +64,15 @@ footer {
     }
 }
 
-.subtitle-info {
-    display: flex;
-    justify-content: space-between;
-    gap: 2em;
+@media screen and (width < 1200px) {
+    .columns {
+        display: flex;
+        flex-direction: column;
+
+        .side-navigation {
+            border-top: 5px solid darken(@body-background, 15%);
+            padding-top: 2em;
+            order: 2;
+        }
+    }
 }

@@ -24,7 +24,6 @@ EOF;
         array $data
     ): string {
         $data['layout'] = $data['layout'] ?? 'api';
-        $data['section'] = $data['section'] ?? 'docs';
         $data['use'] = $data['use'] ?? ['docs'];
 
         return strtr(self::TEMPLATE, [

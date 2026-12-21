@@ -1,7 +1,6 @@
 ---
 layout: base
 title: Documentation
-section: docs
 header: |
     <h1>Documentation</h1>
     <p class="description">Documentation and information about PHP-Textile and it's usage.</p>
@@ -9,7 +8,7 @@ header: |
 
 h2. Getting started
 
-For getting things rolling, see "Getting started":docs/getting-started/. For further topics, see "Guides":docs/guides/ 
+For getting things rolling, see "Getting started":docs/getting-started/. For further topics, see "Guides":docs/guides/
 and "Examples":docs/examples/.
 
 h2. API documentation

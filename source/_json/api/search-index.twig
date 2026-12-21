@@ -47,7 +47,7 @@ use:
         date: item.date|date('F jS, Y'),
         title: item.title,
         description: item.description,
-        url: item.url,
+        url: site.url ~ item.url,
         parent: parent,
     }]) %}
 {% endfor %}

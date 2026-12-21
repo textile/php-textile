@@ -2,7 +2,6 @@
 layout: docs
 title: Lite mode
 description: Rendering text-only content, with limited formatting options
-section: docs
 group: examples
 order: 10
 use:
@@ -11,8 +10,8 @@ use:
 
 PHP-Textile allows disabling many of it's features, limiting what can be done with
 Textile markup and what the generated HTML markup will contain. The main methods
-that allow restricting Textile markup language features are 
-"setLite":docs/api/netcarver/textile/parser/setlite/ and 
+that allow restricting Textile markup language features are
+"setLite":docs/api/netcarver/textile/parser/setlite/ and
 "setImages":docs/api/netcarver/textile/parser/setimages/,
 and also "setRestricted":docs/api/netcarver/textile/parser/setrestricted/.
 

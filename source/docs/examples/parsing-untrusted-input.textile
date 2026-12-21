@@ -2,7 +2,6 @@
 layout: docs
 title: Parsing untrusted input
 description: How to handle blog comments, forum posts and other user provided content
-section: docs
 group: examples
 order: 10
 use:

@@ -1,7 +1,6 @@
 ---
 layout: base
 title: Blog
-section: blog
 generator: pagination
 use:
     - posts
@@ -14,7 +13,7 @@ header: |
     <div class="index-list">
         {% for post in page.pagination.items %}
             <article class="index-list__item">
-                <h1 class="index-list__item-title"><a href="{{ post.url }}">{{ post.title }}</a></h1>
+                <h1 class="index-list__item-title"><a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a></h1>
                 <p class="index-list__item-description">on {{ post.date|date('F jS, Y') }}</p>
             </article>
         {% endfor %}
@@ -24,7 +23,7 @@ header: |
 {% if page.pagination.previous_page or page.pagination.next_page %}
     <nav class="pagination">
         {% if page.pagination.previous_page %}
-            <a class="pagination__previous" href="{{ page.pagination.previous_page.url }}" title="Previous Page">
+            <a class="pagination__previous" href="{{ site.url }}{{ page.pagination.previous_page.url }}" title="Previous Page">
                 Previous page
             </a>
         {% endif %}

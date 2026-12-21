@@ -2,7 +2,6 @@
 layout: docs
 title: Single line
 description: Parsing a field containing a single line
-section: docs
 group: examples
 order: 10
 use:

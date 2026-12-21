@@ -2,7 +2,6 @@
 layout: docs
 title: Requirements
 description: Base system requirements from the PHP runtime
-section: docs
 group: getting-started
 order: 10
 use:

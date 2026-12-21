@@ -2,7 +2,6 @@
 layout: docs
 title: Best practices
 description: Considerations for performance optimizations
-section: docs
 group: guides
 order: 10
 use:

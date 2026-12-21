@@ -1,20 +1,13 @@
 {% extends "base.twig" %}
 
 {% set classes = data.docs|filter(item => item.type == 'class') %}
+{% set interfaces = data.docs|filter(item => item.type == 'interface') %}
+{% set enums = data.docs|filter(item => item.type == 'enum') %}
 
 {% block content_wrapper %}
     {% block content %}{% endblock %}
 
-    {% if classes %}
-        <h2>Classes</h2>
-
-        <div class="index-list">
-            {% for item in classes %}
-                <article class="index-list__item">
-                    <h1 class="index-list__item-title"><a href="{{ item.url }}">{{ item.full_name }}</a></h1>
-                    <p class="index-list__item-description">{{ item.description }}</p>
-                </article>
-            {% endfor %}
-        </div>
-    {% endif %}
+    {{ include('components/api/index-list.twig', {items: classes, title: 'Classes'}) }}
+    {{ include('components/api/index-list.twig', {items: interfaces, title: 'Interfaces'}) }}
+    {{ include('components/api/index-list.twig', {items: enums, title: 'Enum'}) }}
 {% endblock %}

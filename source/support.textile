@@ -1,7 +1,6 @@
 ---
 layout: default
 title: Support
-section: support
 header: |
     <h1>Support</h1>
     <p class="description">PHP-Textile is a free open source project run by volunteers. Open source contributions and community help are welcomed.</p>

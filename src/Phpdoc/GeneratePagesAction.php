@@ -36,25 +36,25 @@ readonly final class GeneratePagesAction
         $this->filesystem->remove($outputDirectory);
         $this->filesystem->mkdir($outputDirectory);
 
-        foreach ($document->xpath('file/class|file/interface') as $class) {
-            $this->processClassNode(
+        foreach ($document->xpath('file/class|file/interface|file/enum') as $class) {
+            $this->processFileMainNode(
                 $document,
                 $class,
                 $outputDirectory
             );
         }
+
+        $this->processNamespaces($document, $outputDirectory);
     }
 
     /**
-     * Process class nodes.
-     *
      * @param SimpleXMLElement $document
      * @param SimpleXMLElement $class
      * @param string $outputDirectory
      *
      * @return void
      */
-    private function processClassNode(
+    private function processFileMainNode(
         SimpleXMLElement $document,
         SimpleXMLElement $class,
         string $outputDirectory
@@ -94,7 +94,7 @@ readonly final class GeneratePagesAction
         }
 
         if ($canGenerate) {
-            $this->generateClassPage(
+            $this->processClassNode(
                 $document,
                 $class,
                 [
@@ -106,8 +106,6 @@ readonly final class GeneratePagesAction
     }
 
     /**
-     * Generates class page.
-     *
      * @param SimpleXMLElement $document
      * @param SimpleXMLElement $class
      * @param array $header
@@ -115,7 +113,7 @@ readonly final class GeneratePagesAction
      *
      * @return void
      */
-    private function generateClassPage(
+    private function processClassNode(
         SimpleXMLElement $document,
         SimpleXMLElement $class,
         array $header,
@@ -143,6 +141,74 @@ readonly final class GeneratePagesAction
         }
 
         $path = $this->getNodePagePath($class);
+
+        if ($path) {
+            $this->filesystem->dumpFile(
+                $outputDirectory . '/' . $path,
+                \implode("\n\n", $result) . "\n"
+            );
+        }
+    }
+
+    /**
+     * @param SimpleXMLElement $document
+     * @param string $outputDirectory
+     *
+     * @return void
+     */
+    private function processNamespaces(
+        SimpleXMLElement $document,
+        string $outputDirectory
+    ): void {
+        $namespaces = [];
+
+        foreach ($document->xpath('file/namespace-alias') as $namespaceAlias) {
+            $name = (string) $namespaceAlias['name'];
+
+            if ($name) {
+                $components = \explode('\\', trim($name, '\\'));
+
+                foreach ($components as $index => $component) {
+                    $namespaces[] = $index === 0
+                        ? \sprintf('\\%s', \implode('\\', $components))
+                        : \sprintf('\\%s', \implode('\\', \array_slice($components, 0, $index * -1)));
+                }
+            }
+        }
+
+        foreach (\array_unique($namespaces) as $namespace) {
+            $this->processNamespace(
+                $namespace,
+                $outputDirectory
+            );
+        }
+    }
+
+    /**
+     * @param string $namespace
+     * @param string $outputDirectory
+     *
+     * @return void
+     */
+    private function processNamespace(
+        string $namespace,
+        string $outputDirectory
+    ): void {
+        $components = \explode('\\', '\\' . \trim($namespace, '\\'));
+        $name = $components[\count($components) - 1] ?? '';
+
+        $result = [
+            $this->buildPageHeaderAction->execute([
+                'title' => $name,
+                'name' => $name,
+                'full_name' => $namespace,
+                'parent' => \implode('\\', \array_slice($components, 0, -1)),
+                'type' => 'namespace',
+                'layout' => 'api/namespace',
+            ]),
+        ];
+
+        $path = $this->getPagePath($namespace);
 
         if ($path) {
             $this->filesystem->dumpFile(
@@ -190,7 +256,7 @@ readonly final class GeneratePagesAction
                 'parent' => (string) $class->full_name,
                 'description' => (string) $method->docblock->description,
                 'return' => $return ?: null,
-                'signature' => $this->getMethodSignature($class, $method, $arguments, $return['types'] ?? []),
+                'signature' => $this->getSignature($class, $method, $arguments, $return['types'] ?? []),
                 'tags' => $this->getTags($method),
                 'arguments' => $arguments,
                 'api' => !!$method->xpath('docblock/tag[@name="api"]'),
@@ -224,8 +290,18 @@ readonly final class GeneratePagesAction
      */
     private function getNodePagePath(SimpleXMLElement $node): ?string
     {
-        $name = (string) $node->full_name;
+        return $this->getPagePath((string) $node->full_name);
+    }
 
+    /**
+     * Gets page path.
+     *
+     * @param string $name
+     *
+     * @return string|null
+     */
+    private function getPagePath(string $name): ?string
+    {
         if ($name) {
             $name = $this->sanitizeFilePathAction->execute(
                 \trim(
@@ -368,26 +444,26 @@ readonly final class GeneratePagesAction
 
     /**
      * @param SimpleXMLElement $class
-     * @param SimpleXMLElement $method
+     * @param SimpleXMLElement $member
      * @param array $arguments
      * @param string[] $return
      *
      * @return string|null
      */
-    private function getMethodSignature(
+    private function getSignature(
         SimpleXMLElement $class,
-        SimpleXMLElement $method,
+        SimpleXMLElement $member,
         array $arguments,
         array $return
     ): ?string {
-        $name = $method->getName();
+        $name = $member->getName();
 
         if ($name === 'constant') {
             return \sprintf(
                 '%s const %s = %s',
-                $method['visibility'] ?? 'public',
-                $method->full_name,
-                $method->value
+                $member['visibility'] ?? 'public',
+                $member->full_name,
+                $member->value
             );
         }
 
@@ -397,14 +473,14 @@ readonly final class GeneratePagesAction
             foreach ($arguments as $argument) {
                 if (isset($argument['default'])) {
                     $params[] = \sprintf(
-                        '[%s %s = %s]',
+                        '%s $%s = %s',
                         $argument['type'],
                         $argument['name'],
                         $argument['default']
                     );
                 } else {
                     $params[] = \sprintf(
-                        '%s %s',
+                        '%s $%s',
                         $argument['type'],
                         $argument['name'],
                     );
@@ -417,22 +493,46 @@ readonly final class GeneratePagesAction
                 $params = \implode(', ', $params);
             }
 
+            $keywords = [];
+
+            if (($member['final'] ?? 'false') === 'true') {
+                $keywords[] = 'final';
+            }
+
+            if (($member['abstract'] ?? 'false') === 'true') {
+                $keywords[] = 'abstract';
+            }
+
+            $keywords[] = $member['visibility'] ?? 'public';
+
+            if (($member['static'] ?? 'false') === 'true') {
+                $keywords[] = 'static';
+            }
+
+            if (($member['returnByReference'] ?? 'false') === 'true') {
+                $returnByReference = '&';
+            } else {
+                $returnByReference = '';
+            }
+
             if ($return) {
                 return \sprintf(
-                    '%s %s::%s(%s): %s',
-                    $method['visibility'] ?? 'public',
+                    '%s %s::%s%s(%s): %s',
+                    \implode(' ', $keywords),
                     $class->full_name,
-                    $method->name,
+                    $member->name,
+                    $returnByReference,
                     $params,
                     \implode('|', $return)
                 );
             }
 
             return \sprintf(
-                '%s %s::%s(%s)',
-                $method['visibility'] ?? 'public',
+                '%s %s::%s%s(%s)',
+                \implode(' ', $keywords),
                 $class->full_name,
-                $method->name,
+                $member->name,
+                $returnByReference,
                 $params
             );
         }

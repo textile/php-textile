@@ -1,7 +1,6 @@
 ---
 layout: docs/index
 title: Guides
-section: docs
 header: |
     <h1>Examples</h1>
     <p class="description">Collection of few code examples and PHP-Textile use cases.</p>
