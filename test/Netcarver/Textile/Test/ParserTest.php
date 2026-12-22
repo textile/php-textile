@@ -398,4 +398,14 @@ class ParserTest extends TestCase
             $this->parser->parse($input)
         );
     }
+
+    public function testLongLineMiddleOfParagraph()
+    {
+        $input = str_repeat('word ', 250000)."\nline 2";
+        $expect = '<p>' . str_repeat('word ', 250000) . "<br />\nline 2</p>";
+        $this->assertSame(
+            $expect,
+            $this->parser->parse($input)
+        );
+    }
 }
