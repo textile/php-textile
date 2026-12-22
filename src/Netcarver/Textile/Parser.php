@@ -3501,7 +3501,7 @@ class Parser
     protected function fBr($in)
     {
         return (string) preg_replace(
-            "@(.+)(?<!<br>|<br />|</li>|</dd>|</dt>)\n(?![\s|])@",
+            "@(.)(?<!<br>|<br />|</li>|</dd>|</dt>)\n(?![\s|])@",
             $this->isLineWrapEnabled() ? '$1'.$this->getLineBreak() : '$1 ',
             $in
         );
