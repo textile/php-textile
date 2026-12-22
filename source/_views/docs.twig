@@ -5,43 +5,16 @@
 {% set examples = data.docs|filter(item => item.group == 'examples')|sort((a, b) => a.order <=> b.order)  %}
 {% set api = data.docs|filter(item => item.group == 'api')|sort((a, b) => a.order <=> b.order)  %}
 
-{% if page.group == 'guides' %}
-    {% set parentCrumb = {url: 'docs/guides/', title: 'Guides'} %}
-{% endif %}
-
-{% if page.group == 'examples' %}
-    {% set parentCrumb = {url: 'docs/examples/', title: 'Examples'} %}
-{% endif %}
-
-{% if page.group == 'getting-started' %}
-    {% set parentCrumb = {url: 'docs/getting-started/', title: 'Getting started'} %}
-{% endif %}
-
 {% block breadcrumbs %}
-    {% if page.crumbs %}
-        {{ include('components/breadcrumbs.twig', {crumbs: page.crumbs}) }}
-    {% elseif parentCrumb %}
-        {{ include('components/breadcrumbs.twig', {crumbs: [
+    {{ include('components/breadcrumbs.twig', {
+        prepend: [
             {
                 url: 'docs/',
                 title: 'Documentation',
             },
-            parentCrumb,
-            {
-                title: page.title,
-            }
-        ]}) }}
-    {% else %}
-        {{ include('components/breadcrumbs.twig', {crumbs: [
-            {
-                url: 'docs/',
-                title: 'Documentation',
-            },
-            {
-                title: page.title,
-            }
-        ]}) }}
-    {% endif %}
+        ],
+        items: data.docs,
+    }) }}
 {% endblock %}
 
 {% block side %}

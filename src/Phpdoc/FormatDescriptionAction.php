@@ -50,20 +50,25 @@ readonly final class FormatDescriptionAction
         string $description,
         array $replacements
     ): string {
-        $paragraphs = explode("\n\n", $description);
+        $paragraphs = \explode("\n\n", $description);
 
         foreach ($paragraphs as &$paragraph) {
-            if (str_starts_with($paragraph, 'bc. <')) {
+            if (\str_starts_with($paragraph, 'bc. <')) {
                 $paragraph = 'bc(language-html). ' . \trim(\substr($paragraph, 3));
                 continue;
             }
 
-            if (str_starts_with($paragraph, 'bc. ')) {
+            if (\str_starts_with($paragraph, 'bc.. <')) {
+                $paragraph = 'bc(language-html).. ' . \trim(\substr($paragraph, 4));
+                continue;
+            }
+
+            if (\str_starts_with($paragraph, 'bc. ')) {
                 $paragraph = 'bc(language-php). ' . \trim(\substr($paragraph, 3));
                 continue;
             }
 
-            if (str_starts_with($paragraph, 'bc.. ')) {
+            if (\str_starts_with($paragraph, 'bc.. ')) {
                 $paragraph = 'bc(language-php).. ' . \trim(\substr($paragraph, 4));
                 continue;
             }
@@ -71,7 +76,7 @@ readonly final class FormatDescriptionAction
             $paragraph = \strtr($paragraph, $replacements);
         }
 
-        return implode("\n\n", $paragraphs);
+        return \implode("\n\n", $paragraphs);
     }
 
     /**

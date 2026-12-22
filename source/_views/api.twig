@@ -1,6 +1,5 @@
 {% extends "base-side.twig" %}
 
-{% set parent = data.docs|filter(item => item.full_name == page.parent and item.type not in ['namespace'])|first %}
 {% set items = data.docs|filter(item => item.parent starts with page.parent) %}
 {% set interfaces = items|filter(item => item.type == 'interface') %}
 {% set classes = items|filter(item => item.type == 'class') %}
@@ -9,39 +8,16 @@
 {% set see = data.docs|filter(item => page.see and item.full_name in page.see) %}
 
 {% block breadcrumbs %}
-    {% if parent %}
-        {{ include('components/breadcrumbs.twig', {crumbs: [
+    {{ include('components/breadcrumbs.twig', {
+        items: data.docs,
+        page: {url: page.url},
+        prepend: [
             {
                 url: 'docs/',
                 title: 'Documentation',
             },
-            {
-                url: 'docs/api/',
-                title: 'API',
-            },
-            {
-                url: parent.url,
-                title: parent.name,
-            },
-            {
-                title: page.name,
-            }
-        ]}) }}
-    {% else %}
-        {{ include('components/breadcrumbs.twig', {crumbs: [
-            {
-                url: 'docs/',
-                title: 'Documentation',
-            },
-            {
-                url: 'docs/api/',
-                title: 'API',
-            },
-            {
-                title: page.name,
-            }
-        ]}) }}
-    {% endif %}
+        ],
+    }, with_context: false) }}
 {% endblock %}
 
 {% block side %}

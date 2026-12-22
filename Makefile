@@ -52,7 +52,7 @@ build-frontend: node_modules
 
 build-phpdoc: clone-project
 	mkdir -p build/phpdoc
-	$(PHPDOC) -d build/php-textile/src -t build/phpdoc --visibility=public --template=xml --title=PHP-Textile
+	$(PHPDOC) -d build/php-textile/src -t build/phpdoc --template=xml --title=PHP-Textile
 
 build-sculpin:
 	$(PHP) composer sculpin-generate -- --env=$(ENVIRONMENT)

@@ -1,6 +1,5 @@
 {% extends "base.twig" %}
 
-{% set parent = data.docs|filter(item => page.parent and item.full_name in page.parent)|first %}
 {% set items = data.docs|filter(item => item.parent == page.full_name) %}
 {% set namespaces = items|filter(item => item.type == 'namespace') %}
 {% set classes = items|filter(item => item.type == 'class') %}
@@ -8,45 +7,19 @@
 {% set enums = items|filter(item => item.type == 'enum') %}
 
 {% block breadcrumbs %}
-    {% if parent %}
-        {{ include('components/breadcrumbs.twig', {crumbs: [
+    {{ include('components/breadcrumbs.twig', {
+        items: data.docs,
+        prepend: [
             {
                 url: 'docs/',
                 title: 'Documentation',
             },
-            {
-                url: 'docs/api/',
-                title: 'API',
-            },
-            {
-                url: parent.url,
-                title: parent.name,
-            },
-            {
-                title: page.name,
-            }
-        ]}) }}
-    {% else %}
-        {{ include('components/breadcrumbs.twig', {crumbs: [
-            {
-                url: 'docs/',
-                title: 'Documentation',
-            },
-            {
-                url: 'docs/api/',
-                title: 'API',
-            },
-            {
-                title: page.name,
-            }
-        ]}) }}
-    {% endif %}
+        ],
+    }) }}
 {% endblock %}
 
 {% block content_wrapper %}
-
     {% block content %}{% endblock %}
-
     {{ include('components/api/index-list.twig', {items: namespaces, title: 'Namespaces'}) }}
     {{ include('components/api/index-list.twig', {items: classes, title: 'Classes'}) }}
     {{ include('components/api/index-list.twig', {items: interfaces, title: 'Interfaces'}) }}

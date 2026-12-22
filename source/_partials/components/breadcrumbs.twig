@@ -1,10 +1,43 @@
+{% if not crumbs %}
+    {% set crumbs = [] %}
+{% endif %}
+
+{% if not prepend %}
+    {% set prepend = [] %}
+{% endif %}
+
+{% if not append %}
+    {% set append = [] %}
+{% endif %}
+
+{% if items %}
+    {% set components = page.url|split('/') %}
+    {% set parentUrls = [] %}
+
+    {% for component in components %}
+        {% if loop.index == 0 %}
+            {% set url = components|join('/') %}
+        {% else %}
+            {% set url = components|slice(0, loop.index * -1)|join('/') %}
+        {% endif %}
+
+        {% if url  %}
+            {% set parentUrls = parentUrls|merge([url ~ '/']) %}
+        {% endif %}
+    {% endfor %}
+
+    {% set crumbs = crumbs|merge(items|filter(item => item.url in parentUrls)|sort((a, b) => a.url <=> b.url)) %}
+{% endif %}
+
+{% set crumbs = prepend|merge(crumbs)|merge(append) %}
+
 {% if crumbs %}
     <ul class="breadcrumbs">
         {% for crumb in crumbs %}
-            {% if crumb.url %}
-                <li class="breadcrumbs__crumb"><a href="{{ crumb.url }}">{{ crumb.title }}</a></li>
+            {% if crumb.url and crumb.url != page.url %}
+                <li class="breadcrumbs__crumb"><a href="{{ crumb.url }}">{{ crumb.name|default(crumb.title) }}</a></li>
             {% else %}
-                <li class="breadcrumbs__crumb">{{ crumb.title }}</li>
+                <li class="breadcrumbs__crumb">{{ crumb.name|default(crumb.title) }}</li>
             {% endif %}
         {% endfor %}
     </ul>
