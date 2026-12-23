@@ -2,6 +2,8 @@ h1. Changelog
 
 Here's a summary of changes in each release. The list doesn't include some small changes or updates to test cases.
 
+h2. Version 4.1.21 - upcoming
+
 h2. "Version 4.1.20 - 2026/12/23":https://github.com/textile/php-textile/releases/tag/v4.1.20
 
 * In lite mode, do not insert extra trailing space at the end of a paragraph, if the paragraph ends to substitution glyph symbol, such as a double quote. Now the generated result matches non-lite mode.
